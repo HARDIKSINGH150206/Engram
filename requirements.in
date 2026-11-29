@@ -30,3 +30,4 @@ rich
 orjson
 tenacity
 python-ulid
+pypdf

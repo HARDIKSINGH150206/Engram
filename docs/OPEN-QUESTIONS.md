@@ -9,9 +9,9 @@
 | Q3 | Eval size N after the throughput gate. | 100 if projected ingest ≤ 6 h, else 60, else 40. | Claude Code | H0.8 |
 | Q4 | Teacher endpoint for labels (which hosted provider/model, API key available?). | Local Qwen2.5-7B teacher, 600 examples. | Hardik | H3 |
 | Q5 | Judge model: Llama-3.1-8B or gemma-2-9b (both different families from Qwen). | Llama-3.1-8B-Instruct Q4_K_M. | Claude Code after hand-check | H24 |
-| Q6 | LongMemEval file names, field names (evidence session ids, question_date) and licence. | As in doc 08 §2.1; commit only question ids. | Claude Code | H1.5 |
-| Q7 | Official LongMemEval judge prompt text. | Our adapted prompt (08 §3.3), clearly labelled as adapted. | Claude Code | H14 |
-| Q8 | `mcp` 2.x high-level server API (FastMCP equivalent). | Pin last 1.x if 2.x differs and time is short. | Claude Code | H26 |
+| ~~Q6~~ | ~~LongMemEval file/field names, licence~~ — **resolved: doc 08 §2.1 (longmemeval-cleaned, MIT).** | — | — | — |
+| ~~Q7~~ | ~~Official LongMemEval judge prompt text~~ — **resolved: copied verbatim (doc 08 §3.3).** | — | — | — |
+| ~~Q8~~ | ~~`mcp` 2.x high-level server API~~ — **resolved: `mcp.server.mcpserver.MCPServer` (doc 19 §1).** | — | — | — |
 | ~~Q9~~ | ~~Guardrails AI constructor~~ — **resolved: `Guard.for_pydantic` in 0.11.0; telemetry must be disabled (ADR-0018).** | — | — | — |
 | Q10 | Kickoff time (H0) and submission deadline, IST. | H0 = first commit time. | Hardik | H0 |
 | Q11 | OS on the laptop: native Windows or WSL2 for Python? | Native Windows + Git Bash for `make`. | Hardik | H0 |

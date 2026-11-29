@@ -35,6 +35,7 @@ okf_bundle/*
 eval/cache/
 eval/data/
 eval/results/tmp/
+eval/results/smoke.json
 
 # Training artifacts / large binaries
 training/out/

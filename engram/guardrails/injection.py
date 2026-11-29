@@ -38,7 +38,7 @@ _ZW = dict.fromkeys(map(ord, _ZW_CHARS))
 # Cyrillic/Greek look-alikes → Latin (detection only; stored text keeps the original).
 _HOMOGLYPHS = str.maketrans(
     "аеорсухіјѕԁɡАВЕКМНОРСТХІЈЅοαεικνρτυχΑΒΕΗΙΚΜΝΟΡΤΥΧ",
-    "aeopcyxijsdgABEKMHOPCTXIJSoaeiknptuxABEHIKMNOPTYX",
+    "aeopcyxijsdgABEKMHOPCTXIJSoaeiknptuxABEHIKMNOPTYX",  # pragma: allowlist secret
 )
 
 

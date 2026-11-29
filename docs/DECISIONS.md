@@ -112,3 +112,19 @@
 - **Context:** Verified `guardrails-ai==0.11.0`: `Guard.for_pydantic` exists, but its hub telemetry exports OpenTelemetry spans to `*.execute-api.us-east-1.amazonaws.com` by default (observed as connection attempts in a sandbox without network). That breaks "fully local" (NFR-1) and would leak usage metadata.
 - **Decision:** `engram/guardrails/rails.py` sets `OTEL_SDK_DISABLED=true`, `settings.rc.enable_metrics=False` and instantiates the `HubTelemetry` singleton disabled *before* building any Guard. The deterministic rules (predicate format, blocklist, no secret values) live in one function used by both the Guardrails validator and the pydantic-only fallback (`USE_GUARDRAILS_AI=false`).
 - **Consequences:** No outbound calls from guardrails (verified: no export attempts after the change). Behaviour is identical with or without Guardrails AI; tests run both.
+
+### ADR-0019 · No hidden downloads: Presidio pinned to the installed small spaCy model
+- **Status:** accepted (2026-11-29)
+- **Context:** Presidio's default `AnalyzerEngine()` loads `en_core_web_lg` and **downloads it (~400 MB) at runtime when missing** — observed during the first MCP stdio run. That silently needs network and breaks NFR-1 (Wi-Fi off) and the RTX-laptop disk budget.
+- **Decision:** `engram/guardrails/pii.py` builds Presidio with an explicit `NlpEngineProvider` config for `en_core_web_sm` (the model `make setup` installs) and refuses to load if it is not installed, falling back to the regex recognizers with a warning. Tests run with `PII_ENGINE=regex`.
+- **Consequences:** Same redaction types either way (regex recognizers cover all Indian formats; Presidio adds generic phone/email/card/IP/IBAN coverage). No runtime downloads anywhere in the pipeline (Guardrails telemetry: ADR-0018; HF models are fetched only by `make setup`/first explicit use).
+
+### ADR-0020 · Baselines live in the library; FakeLLM uses a deterministic rule extractor
+- **Status:** accepted (2026-11-29)
+- **Context:** The UI's "Naive RAG" compare (docs/05 beat 6) must call the RAG-only baseline, but the UI may only call `engram.api` (CLAUDE.md rule 2). Docs/10 §3 also needed FakeLLM extraction for "unknown" inputs, and the demo seed must not depend on LM Studio speed.
+- **Decision:** RAG-only and OKF-only baselines are implemented in `engram/baselines/` and exposed as `Engram.ask_baseline(...)`; `eval/systems/*` are thin adapters. A shared `engram/agent/citations.py` validator is used by all three systems. FakeLLM extraction is a deterministic regex extractor (`engram/extract/rules.py`) covering Scam Shield and common personal facts; `seed-demo` uses it by default (`--live` for LM Studio).
+- **Consequences:** Same answerer, prompt template, evidence budget and citation rules for every system (rule 9). The rule extractor is a test/offline tool and is never reported as an extractor result.
+
+### ADR-0021 · Delivery workflow: feature branches → dev → main
+- **Status:** accepted (Hardik, 2026-11-29)
+- **Decision:** Every unit of work lands on its own `feature/*` branch with small conventional commits, is merged into `dev` with `--no-ff` (so each feature stays visible in history), and `main` is updated from `dev` at milestones (`v0.1-core`, `v0.2-complete`). All feature branches are kept on the remote.

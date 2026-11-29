@@ -13,7 +13,7 @@ NS ?= scamshield
 
 .PHONY: help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
         eval eval-ingest eval-answer eval-judge eval-report eval-smoke ablate redteam \
-        export-okf reindex clean-state
+        export-okf reindex clean-state demo-cache scan disjoint
 
 help:  ## list targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -26,6 +26,7 @@ setup:  ## create venv, install pinned deps, spaCy model, pre-commit
 	$(PY) -m ensurepip --upgrade >/dev/null 2>&1 || true
 	$(PY) -m pip install -U pip uv
 	$(BIN)/uv pip install --python $(PY) -r requirements.txt -r requirements-dev.txt $(TORCH_INDEX)
+	$(BIN)/uv pip install --python $(PY) -e . --no-deps
 	$(PY) -m spacy download en_core_web_sm
 	$(BIN)/pre-commit install
 	@test -f .env || cp .env.example .env
@@ -83,16 +84,25 @@ eval-report:  ## tables + bootstrap CIs -> eval/results/summary.md
 	$(PY) eval/run_eval.py report
 eval: eval-ingest eval-answer eval-judge eval-report  ## full benchmark
 
-eval-smoke:  ## 20-question smoke eval
-	$(PY) eval/run_eval.py smoke --n 20
+eval-smoke:  ## 20-question smoke eval (add FAKE=1 for the offline FakeLLM pipeline check)
+	$(PY) eval/run_eval.py smoke --n 20 $(if $(FAKE),--fake,)
 
 ablate:  ## Engram ablations on the same questions
 	$(PY) eval/run_eval.py answer --systems engram --ablations no_graph,no_rerank,no_supersession,no_trust
 	$(PY) eval/run_eval.py judge
 	$(PY) eval/run_eval.py report
 
-redteam:  ## guardrail block rate / false-positive rate
-	$(PY) -m eval.redteam
+redteam:  ## guardrail block rate / false-positive rate (LIVE=1 adds LM Studio extraction)
+	$(PY) -m eval.redteam $(if $(LIVE),--live,)
+
+demo-cache:  ## pre-compute cached demo answers (real models loaded)
+	$(PY) scripts/cache_demo_answers.py --ns $(NS)
+
+scan:  ## pre-push scan: synthetic numbers / no real bank names (docs/11 §7)
+	bash scripts/scan_names.sh
+
+disjoint:  ## training vs eval overlap check
+	$(PY) eval/check_disjoint.py
 
 export-okf:  ## regenerate the OKF bundle for NS
 	$(PY) -m engram export-okf --ns $(NS)

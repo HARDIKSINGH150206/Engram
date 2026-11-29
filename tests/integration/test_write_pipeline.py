@@ -95,7 +95,9 @@ def test_user_pii_redacted_before_storage(pipe, store, ns) -> None:
         speaker="user",
     )
     ep = store.get_episode(ns, r.episode_id)
-    assert "98765" not in ep.text_redacted and "ABCDE1234F" not in ep.text_redacted
+    assert (
+        "98765" not in ep.text_redacted and "ABCDE1234F" not in ep.text_redacted
+    )  # pragma: allowlist secret
     assert set(r.redactions) == {"PHONE_NUMBER", "IN_PAN"}
 
 

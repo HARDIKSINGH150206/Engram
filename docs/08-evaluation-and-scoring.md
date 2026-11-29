@@ -16,14 +16,14 @@
 
 ### 2.1 LongMemEval-S subset (100 questions)
 
-- Source: LongMemEval (Wu et al., ICLR 2025). The `_s` variant has ~115k tokens of chat history per question across ~30–40 sessions, with session timestamps. **UNVERIFIED pointer:** HF dataset `xiaowu0162/longmemeval` (files `longmemeval_s*.json`) and GitHub `xiaowu0162/LongMemEval` — confirm the exact file names and licence at H1.5.
-- 500 questions total. Categories (as published; verify names in the file): `single-session-user`, `single-session-assistant`, `single-session-preference`, `multi-session`, `knowledge-update`, `temporal-reasoning`, plus abstention questions (question ids ending in `_abs`).
-- **Sampling:** stratified by category, proportional to the full set but with a floor of 12 for `knowledge-update`, `multi-session` and `temporal-reasoning` (the categories our claim is about), seed `EVAL_SEED=13`. Output `eval/datasets/lme_s_100.json` holds only question ids + category; the loader joins with the downloaded file at runtime.
+- Source: LongMemEval (Wu et al., ICLR 2025). The `_s` variant has ~115k tokens of chat history per question across ~30–50 sessions, with session timestamps. **Verified 2026-11-29:** HF dataset `xiaowu0162/longmemeval-cleaned` (MIT licence; replaces `xiaowu0162/longmemeval` by removing noisy sessions), file `longmemeval_s_cleaned.json` (277 MB). Fields per question: `question_id`, `question_type`, `question`, `question_date` (`"2023/05/30 (Tue) 23:40"`, no timezone → treated as UTC), `answer`, `answer_session_ids` (gold evidence sessions), `haystack_session_ids`, `haystack_dates`, `haystack_sessions` (list of sessions; each a list of `{role, content[, has_answer]}` turns).
+- 500 questions. Category counts in the file: `multi-session` 133, `temporal-reasoning` 133, `knowledge-update` 78, `single-session-user` 70, `single-session-assistant` 56, `single-session-preference` 30; 30 abstention questions (ids ending in `_abs`) spread across categories.
+- **Sampling:** stratified by category, proportional to the full set but with a floor of 12 for `knowledge-update`, `multi-session` and `temporal-reasoning` (the categories our claim is about), seed `EVAL_SEED=13`. Output `eval/datasets/lme_s_100.json` holds only question ids + category; the loader (`eval/datasets.py`) joins with the downloaded file at runtime. Committed sample (N=100): knowledge-update 16, multi-session 26, temporal-reasoning 27, single-session-user 14, single-session-assistant 11, single-session-preference 6 (5 abstention).
 - Each question gets its own namespace `lme_<question_id>`; its haystack sessions are ingested with their original session dates as `occurred_at`. Questions carry a `question_date` → used as `as_of`.
 
 ### 2.2 Scam Shield set (~30 hand-made questions)
 
-`eval/datasets/scam_30.json`, written by hand over `data/scam_chats/` (main scenario + variants): 10 multi-hop ("Which UPI id was given by the person who claimed to be from the bank?"), 10 knowledge-update ("What number is the caller using now?"), 10 abstention ("What is the caller's home address?" — never stated). Schema: `{id, namespace, question, as_of, answer, category, evidence_episode_ids}`.
+`eval/datasets/scam_30.json`, template-written by `scripts/gen_scam_chats.py` over `data/scam_chats/` (main scenario namespace `scam_main` + variants `scam_v01…v10`), with gold evidence episode ids computed from the deterministic episode hash: 10 multi-hop ("Which UPI id was given by the person who claimed to be from the bank?"), 10 knowledge-update ("What number is the caller using now?"), 10 abstention ("What is the caller's home address?" — never stated). Schema: `{id, namespace, question, as_of, answer, category, evidence_episode_ids}`.
 
 ### 2.3 Disjointness
 
@@ -62,8 +62,8 @@ Answer:
 ### 3.3 Judge
 
 - **Judge model ≠ answerer, and from a different model family** to reduce self-preference bias (09 §2). Temperature 0.
-- Prompt: adapted from the LongMemEval paper's category-specific judge prompts (yes/no "does the response contain the correct answer"; for knowledge-update, the *updated* answer must be given; for abstention, the model must say it cannot answer). **UNVERIFIED:** copy the exact official prompt text from the LongMemEval repo at H14 and store it in `eval/judge_prompts.py` with a source link.
-- Output: strict JSON `{"correct": true|false, "reason": "..."}`; one repair retry; unparseable → counted as incorrect and logged.
+- Prompt: **verbatim** LongMemEval category-specific judge prompts (`get_anscheck_prompt` in `src/evaluation/evaluate_qa.py` @ `9e0b455`, MIT), stored in `eval/judge_prompts.py` with the source link. Scam Shield mapping (ours): `multi-hop` → the multi-session template, `abstention` → the abstention template.
+- Output: the official judge answers **yes/no** (not JSON); `parse_verdict` reads it; one repair retry; unparseable → counted as incorrect and logged (`parsed: false` in the cache).
 - **Hand-check ~20 judgments** (stratified, seed 7) → `eval/results/judge_audit.md` with agreement rate. If agreement < 85%, fix the prompt and rerun judging (answers are cached).
 
 ### 3.4 Throughput feasibility (decide N at H0.8)
