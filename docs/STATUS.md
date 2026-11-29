@@ -62,3 +62,4 @@
 - 2026-11-29 — Colab T4 bf16 crash in trl's chunked log-prob backward: precision now from compute capability (fp16 on T4, bf16 on 8.0+), chunked kernel forced to fp32 upcast below 8.0 (ADR-0025).
 - 2026-11-29 — T4 optimizer-step crash (GradScaler on bf16 params): trl 1.19 casts quantized models' trainable params to bf16 in `SFTTrainer.__init__`; `train.py` now wraps with `get_peft_model` itself, restores trainable params to fp32 on fp16 GPUs, and checks dtypes after wrapping and before `train()` (ADR-0025 follow-up).
 - 2026-11-29 — `scripts/review_gold.py`: resumable terminal review of the 87 gold drafts with schema/predicate/evidence validation.
+- 2026-11-30 — `scripts/prefix_gold.py`: bulk template corrections of the gold drafts (46/87 changed, all re-validated) → `gold_test_prefixed.jsonl` for review.
