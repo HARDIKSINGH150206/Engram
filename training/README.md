@@ -7,7 +7,14 @@ Fine-tuning the fact extractor (QLoRA on Qwen2.5-1.5B-Instruct). Full plan: [doc
 3. `python training/make_labels.py --gold --local` → `data/gold_test_raw.jsonl`; hand-correct with `python scripts/review_gold.py` → `data/gold_test.jsonl` (87 examples). One item at a time (input text + facts as `subject —predicate→ object`); Enter accept, `e` edit in `$EDITOR`, `d` delete, `s` skip, `q` save + quit. Progress is saved after every item (`data/gold_review_progress.jsonl`, ignored) and a rerun resumes. Every accepted or edited item is validated: extractor schema, no secrets, subject / entity objects declared, evidence verbatim in the input, predicates written in their core form (`moved_to` is rejected: use `lives_in`; meta predicates are blocked). Non-core snake_case predicates are allowed (docs/03) but flagged.
    Optional first pass: `python scripts/prefix_gold.py` applies the repeated template corrections (User subject + `name` for "Hi, I'm …", caller `requested_payment` + `uses_payment_id` for the scam fee template, `has_relationship` qualifiers, invented `<none>` facts dropped, `user` → `User`, amounts as written) and writes `data/gold_test_prefixed.jsonl` (the raw drafts are never overwritten; every change is re-validated). Then review that file: `python scripts/review_gold.py --raw training/data/gold_test_prefixed.jsonl --progress training/data/gold_review_progress_prefixed.jsonl`; touched items show `auto-corrected by …`.
 4. Train on Colab T4 (`qlora_extractor.ipynb`: clone → `pip install -r requirements-colab.txt` → `python training/train.py`) or locally: `pip install -r requirements-train.txt && python training/train.py`.
-5. `python training/merge.py` → convert to GGUF with llama.cpp → load in LM Studio as `engram-extractor`.
+5. `python training/merge.py` (fp16, CPU, ~3 min; needs the transformers/peft versions of `requirements-colab.txt`) → `training/out/merged/`. Then `training/to_gguf.sh /path/to/llama.cpp` (header lists the llama.cpp clone + build) → `training/out/gguf/engram-extractor-1.5b-{f16,Q8_0,Q4_K_M}.gguf`. Load in LM Studio under the identifier the eval expects:
+   ```bash
+   lms unload --all                      # one heavy model on the GPU at a time
+   lms import -c --user-repo engram/engram-extractor training/out/gguf/engram-extractor-1.5b-Q8_0.gguf
+   lms ls                                # note the key it was imported under
+   lms load <that key> --identifier engram-extractor --context-length 4096 --gpu max -y
+   ```
+   Q8_0 is the eval extractor (docs/09 §6); Q4_K_M is for the live demo next to the 7B answerer.
 6. `python eval/eval_extractor.py` (to create) → F1 / invented-fact rate vs prompt-only.
 7. Push adapter + model card to Hugging Face (`HF_REPO_ID`).
 
