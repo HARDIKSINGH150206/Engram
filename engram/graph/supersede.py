@@ -218,6 +218,10 @@ class Superseder:
         against: Fact | None = None
         if p is not None and not can_close(new.trust, p.trust):
             reason, against = "lower_trust_cannot_supersede", p
+        elif s is not None and s.valid_from == new.valid_from and s.trust > new.trust:
+            # Same instant, lower trust: a contradiction, not history (would otherwise be filed
+            # silently as a zero-length historical fact because ties sort by trust).
+            reason, against = "lower_trust_cannot_supersede", s
         elif s is not None and not can_close(s.trust, new.trust):
             reason, against = "higher_trust_would_be_closed_by_lower", s
         elif p is not None and self._assistant_restates_user(ns, new, p):
