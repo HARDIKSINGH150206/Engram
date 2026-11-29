@@ -24,6 +24,11 @@ extend-exclude = ["training/*.ipynb"]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+# Homoglyph / zero-width test inputs are intentional.
+"tests/unit/test_injection.py" = ["RUF001"]
+"engram/guardrails/injection.py" = ["RUF001"]
+
 [tool.mypy]
 python_version = "3.11"
 ignore_missing_imports = true
@@ -33,6 +38,10 @@ check_untyped_defs = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+filterwarnings = [
+  "ignore::DeprecationWarning:guardrails.*",
+  "ignore::DeprecationWarning:opentelemetry.*",
+]
 markers = [
   "lmstudio: needs a running LM Studio server (set ENGRAM_LIVE=1)",
   "slow: slow tests",

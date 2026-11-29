@@ -25,7 +25,7 @@ Why facts are nodes (not just edges): a fact needs its own time validity, trust,
 |---|---|---|---|
 | Episode | `ep_` + 16 hex | `sha256(namespace ‖ "\x1f" ‖ source_id ‖ "\x1f" ‖ turn_index ‖ "\x1f" ‖ normalized_text)[:16]` | Deterministic → idempotent ingestion. |
 | Entity | `en_` + 16 hex | `sha256(namespace ‖ type ‖ canonical_name_lower)[:16]` | Aliases do not change the id. Merges keep the older id and record `merged_into`. |
-| Fact | `fa_` + 16 hex | `sha256(namespace ‖ subject_id ‖ predicate ‖ object_key ‖ episode_id)[:16]` | Same statement from a *different* episode is a different fact node (corroboration); see §6. |
+| Fact | `fa_` + 16 hex | `sha256(namespace ‖ subject_id ‖ predicate ‖ object_key ‖ episode_id [‖ qualifier])[:16]` | Same statement from a *different* episode is a different fact node (corroboration); see §6. The qualifier is appended only when present (it is part of the fact key). |
 | Topic | `tp_` + 16 hex | `sha256(namespace ‖ sorted member ids)[:16]` | Recomputed by batch job. |
 | Edge | `ed_` + 16 hex | `sha256(type ‖ src ‖ dst ‖ label)[:16]` | |
 | Audit | integer autoincrement | | Append-only. |
@@ -92,10 +92,14 @@ Extraction uses a **closed core vocabulary + open tail**. Core predicates have k
 | `has_relationship` | multi | entity(person) + label | user has_relationship(sister) Priya |
 | `scheduled` | multi | entity(event) + time | |
 | `status` | single | literal | order status "shipped" |
+| `assessed_as` | single | literal | caller assessed_as "scammer" (the user's judgement; the poisoning demo's target) |
+| `uses_payment_id` | multi | entity(identifier) | caller uses_payment_id kyc.verify@okfake |
 | `count_of:<thing>` | single | number | user count_of:bikes 3 (knowledge-update questions love these) |
 | `occurred_at` | single | datetime | event occurred_at … |
 
-Cardinality table lives in `engram/graph/predicates.py` and is the only place to change it. Single-valued predicates may be *qualified*: `has_relationship` is single per `(subject, label)`.
+Cardinality table lives in `engram/graph/predicates.py` and is the only place to change it. The qualifier (e.g. the relationship label) is part of the supersession key `(subject, predicate, qualifier)`. `has_relationship` stays **multi-valued** as in the table (a user can have two sisters; ADR-0015).
+
+Retractions use the literal object `"<none>"` (17 §4): stored as a fact that closes its predecessor and is never retrieved as an answer.
 
 ## 5. Pydantic models (normative)
 
@@ -223,8 +227,9 @@ CREATE TABLE IF NOT EXISTS facts (
   valid_from TEXT NOT NULL, valid_to TEXT, recorded_at TEXT NOT NULL,
   confidence REAL NOT NULL, trust INTEGER NOT NULL, status TEXT NOT NULL,
   episode_id TEXT NOT NULL REFERENCES episodes(id), extractor TEXT NOT NULL,
-  CHECK ((object_id IS NULL) <> (object_literal IS NULL))
+  CHECK ((object_id IS NULL) <> (object_literal IS NULL) OR status = 'forgotten')  -- forget wipes literals
 );
+CREATE INDEX IF NOT EXISTS ix_fa_episode ON facts(namespace, episode_id);
 CREATE INDEX IF NOT EXISTS ix_fa_open ON facts(namespace, subject_id, predicate, qualifier, valid_to);
 
 CREATE TABLE IF NOT EXISTS edges (
@@ -250,7 +255,7 @@ CREATE TABLE IF NOT EXISTS conflicts (
 CREATE TABLE IF NOT EXISTS audit_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, namespace TEXT NOT NULL,
   actor TEXT NOT NULL,            -- 'ingest' | 'ui' | 'mcp' | 'eval' | 'system'
-  action TEXT NOT NULL,           -- inserted|duplicate|superseded|blocked|flagged_conflict|quarantined|redacted|forgotten|conflict_resolved|corroborated
+  action TEXT NOT NULL,           -- see engram/audit.py Action (docs/17 §8)
   target_id TEXT, source_episode_id TEXT, trust INTEGER,
   decision TEXT NOT NULL, details TEXT NOT NULL DEFAULT '{}'
 );
@@ -260,7 +265,13 @@ CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit_log
 BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
 
 CREATE TABLE IF NOT EXISTS quarantine (
-  episode_id TEXT PRIMARY KEY, raw_output TEXT, error TEXT, created_at TEXT NOT NULL
+  episode_id TEXT PRIMARY KEY, namespace TEXT NOT NULL,   -- namespace on every row (§9)
+  raw_output TEXT, error TEXT, created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS asks (           -- read traces for why() (docs/16 §1)
+  id TEXT PRIMARY KEY, namespace TEXT NOT NULL, ts TEXT NOT NULL,
+  question TEXT NOT NULL, payload TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);  -- schema_version, etc.
@@ -272,7 +283,7 @@ Datetimes are stored as ISO‑8601 UTC strings (`2026-11-28T16:05:00Z`), which s
 
 ## 8. NetworkX view
 
-- `nx.MultiDiGraph`, one per namespace, built lazily from SQLite and cached; invalidated by a write counter in `meta`.
+- `nx.MultiDiGraph`, one per namespace, built lazily from SQLite and cached; invalidated by a per-namespace write counter in `meta` (`wc:<namespace>`, bumped on every committed write transaction).
 - Node attributes: `kind` (`entity|fact|episode|topic`) + the model fields needed for rendering and filtering (`name`, `type`, `predicate`, `valid_from`, `valid_to`, `trust`, `status`).
 - Edge attributes: `type`, `label`, `weight`.
 - PPR runs on an **undirected weighted projection** of the k-hop ego graph (see 16). Weights: `ABOUT 1.0`, `RELATES_TO 1.0`, `DERIVED_FROM 0.5`, `MENTIONS 0.3`, `SUPERSEDES 0.2` (historical queries raise this to 1.0), `IN_TOPIC 0.2`.

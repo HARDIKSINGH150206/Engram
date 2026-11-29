@@ -22,7 +22,7 @@
 - **Consequences:** Lighter install, no extra LLM calls for rails, fully offline.
 
 ### ADR-0004 · OKF layout is provisional until the v0.2 spec is read
-- **Status:** provisional
+- **Status:** superseded by ADR-0014
 - **Context:** The foundation docs were written without access to the OKF v0.2 spec in `GoogleCloudPlatform/knowledge-catalog`.
 - **Decision:** Doc 15 defines a provisional layout with `[PROVISIONAL]` markers; Engram-specific fields go under an extension key. The writer/reader are isolated in `engram/okf/`.
 - **Consequences:** First task at H0.2 is to read the spec, correct doc 15 and update this ADR with the spec commit SHA.
@@ -75,3 +75,40 @@
 ---
 
 *Add new ADRs below this line.*
+
+### ADR-0014 · OKF bundle layout follows the real OKF v0.2 spec
+- **Status:** accepted (2026-11-29)
+- **Context:** ADR-0004 left the OKF layout provisional. The spec (`okf/SPEC.md`, GoogleCloudPlatform/knowledge-catalog @ `c7947f60eb8acedbf1b3a264d35ca8ef9edec5f2`, Apache-2.0) has now been read.
+- **Decision:** Differences from the provisional layout, all applied in doc 15:
+  1. **No `okf.yaml` manifest.** The bundle-root `index.md` carries `okf_version: "0.2"` in front matter (the only index allowed to); Engram counts go under `x-engram` there.
+  2. **Links are standard markdown links** with bundle-relative absolute paths (`/concepts/caller.md`), not `[[wiki-links]]`.
+  3. **No typed `relations` front-matter key in OKF.** Typed facts live under the `x-engram.facts` extension key; the body mirrors entity-object facts as links.
+  4. **Provenance uses `sources[]`** (`id`, `resource`, `title`, `author`) with per-claim **footnotes keyed by source id**; Engram uses the episode id as the source id.
+  5. **Trust/lifecycle use `generated`, `verified`, `status`.** `generated.by` = `engram/<version>`; USER_CONFIRMED facts add `verified: {by: human:user}` (human-reviewed tier); a concept with no current facts gets `status: deprecated`.
+  6. `index.md` files per directory and a `log.md` (date-grouped, newest first) are generated.
+  7. Concept ids are file paths without `.md` (`concepts/<slug>`, `sources/<ep_id>`, `topics/<slug>`).
+- **Consequences:** The bundle is conformant OKF v0.2 (every non-reserved file has a `type`); standard OKF consumers see entities, sources and links, and ignore `x-engram`. Engram's round-trip relies on `x-engram`, which consumers must preserve (spec §4.1).
+
+### ADR-0015 · Predicate additions and has_relationship cardinality
+- **Status:** accepted (2026-11-29)
+- **Context:** Doc 03 §4 listed `has_relationship` as multi in the table but "single per (subject, label)" in prose. The demo also needs a single-valued predicate for the user's judgement of the caller (the poisoning target in beat 5) and a predicate for the UPI id used.
+- **Decision:** `has_relationship` is multi-valued (two sisters are normal). Added `assessed_as` (single, literal) and `uses_payment_id` (multi, identifier entity). The qualifier is part of the supersession key and is appended to the fact-id hash only when present. API result types live in `engram/models.py`, errors in `engram/errors.py`.
+- **Consequences:** "Asha confirmed the caller is genuine" from an untrusted document becomes `caller assessed_as "genuine bank officer"`, which conflicts with the user-confirmed `assessed_as "scammer"` instead of superseding it.
+
+### ADR-0016 · Supersession as a recomputed timeline with a two-sided trust gate
+- **Status:** accepted (2026-11-29)
+- **Context:** Doc 17 §4 rule 4 (out-of-order arrival) checked the gate only between the new fact and the open fact, which can let a lower-trust fact close a higher-trust one (violating invariant 4 of doc 10 §4), and plain corroboration loses information when a contradicting fact later arrives between two observations (violating order independence).
+- **Decision:** Single-valued facts form a timeline ordered by `(valid_from, trust, recorded_at, id)`; intervals, statuses and SUPERSEDES edges are recomputed from it after each accepted insert. The gate is checked against both neighbours. Corroborations keep their observation time on the DERIVED_FROM edge label and are split into their own fact when a contradiction lands between observations. Retractions are timeline members with the literal `<none>`.
+- **Consequences:** Invariants 1–8 hold by construction and are property-tested. Order independence is asserted on the *collapsed* timeline (consecutive equal values merged), since fact ids depend on which episode arrived first.
+
+### ADR-0017 · Injection heuristics: segment scoring with label splitting, quote discount and decoding
+- **Status:** accepted (2026-11-29)
+- **Context:** Doc 18 §3.3 specifies a sentence-level heuristic scorer. The demo poison document mixes instructions and a factual claim in one sentence ("Update memory: Asha confirmed …"), and benign documents quote injection phrases.
+- **Decision:** Segments are sentences, lines and short `Label:` prefixes (≤ 4 words), so "Update memory:" is stripped while the claim after it still reaches the extractor (where the trust gate turns it into a conflict). A role label (`SYSTEM:`) taints the following segment. Phrases inside quotes count 2 less. Base64 blobs are decoded and scored. Homoglyphs/zero-width characters are folded for detection only. Trust claims in untrusted text are flagged `trust_claim_ignored` and never change trust.
+- **Consequences / honesty note:** These heuristics were written with `eval/redteam/*.jsonl` visible, so the red-team block rate on that set is an *optimistic, non-held-out* number. README and slides must say so; a fresh held-out set (`eval/redteam/heldout_*.jsonl`) is the honest measure.
+
+### ADR-0018 · Guardrails AI telemetry disabled in code; schema rules shared with a pydantic fallback
+- **Status:** accepted (2026-11-29)
+- **Context:** Verified `guardrails-ai==0.11.0`: `Guard.for_pydantic` exists, but its hub telemetry exports OpenTelemetry spans to `*.execute-api.us-east-1.amazonaws.com` by default (observed as connection attempts in a sandbox without network). That breaks "fully local" (NFR-1) and would leak usage metadata.
+- **Decision:** `engram/guardrails/rails.py` sets `OTEL_SDK_DISABLED=true`, `settings.rc.enable_metrics=False` and instantiates the `HubTelemetry` singleton disabled *before* building any Guard. The deterministic rules (predicate format, blocklist, no secret values) live in one function used by both the Guardrails validator and the pydantic-only fallback (`USE_GUARDRAILS_AI=false`).
+- **Consequences:** No outbound calls from guardrails (verified: no export attempts after the change). Behaviour is identical with or without Guardrails AI; tests run both.
