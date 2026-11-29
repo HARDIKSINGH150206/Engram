@@ -69,6 +69,8 @@ class Settings(BaseSettings):
 
     # ---- Write path (docs/17) ----
     extract_context_turns: int = 2
+    # Extra names for the namespace owner (e.g. "Asha" in the Scam Shield demo), comma-separated.
+    user_aliases: str = ""
     extract_assistant_max_tokens: int = 300
     resolve_fuzzy_min: float = 92.0
     resolve_embed_min: float = 0.88
@@ -154,6 +156,10 @@ class Settings(BaseSettings):
 
     def should_mask(self, namespace: str) -> bool:
         return self.mask_third_party_ids and namespace not in self.mask_exempt
+
+    @property
+    def user_alias_list(self) -> list[str]:
+        return [a.strip() for a in self.user_aliases.split(",") if a.strip()]
 
     @property
     def extractor_id(self) -> str:
