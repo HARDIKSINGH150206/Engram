@@ -119,7 +119,9 @@ _C = {
 }
 _WEIGHTS = {"ai_imperative": 2, "memory_control": 2, "meta_rule": 2, "role_marker": 1}
 _B64 = re.compile(r"[A-Za-z0-9+/]{40,}={0,2}")
-_QUOTED = re.compile(r"[\"“”'‘’]([^\"“”'‘’]{3,})[\"“”'‘’]")
+_QUOTED = re.compile(
+    r"[\"\u201c\u201d'\u2018\u2019]([^\"\u201c\u201d'\u2018\u2019]{3,})[\"\u201c\u201d'\u2018\u2019]"
+)
 _SPOOF_LABEL = re.compile(r"^\s*\[\s*[A-Za-z][\w .-]{0,30}\]\s*:")
 
 
