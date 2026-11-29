@@ -8,55 +8,55 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 
 | Brief item | Spec | Code / test | State |
 |---|---|---|---|
-| Fact extractor (QLoRA small model) | 09 | `engram/extract/`, `training/`, `eval/eval_extractor.py` | ⬜ |
-| Graph + OKF writer | 03, 15 | `engram/graph/store.py`, `engram/okf/` · `test_okf_roundtrip.py` | ⬜ |
-| LangGraph router + reranker + sufficiency retry | 16 | `engram/agent/read_graph.py`, `engram/retrieve/` | ⬜ |
-| Supersession with history | 17 §4 | `engram/graph/supersede.py` · `test_supersession_props.py` | ⬜ |
-| Citations + subgraph | 16 §7 | `read_graph.py` · `test_write_read_fake.py` | ⬜ |
-| Guardrails (PII, injection, poisoning, schema, abstain) | 18 | `engram/guardrails/` · `test_guardrails.py`, red-team | ⬜ |
-| Benchmark (OKF-only vs RAG-only vs Engram, one command) | 08 | `eval/run_eval.py`, `eval/systems/` | ⬜ |
+| Fact extractor (QLoRA small model) | 09 | `engram/extract/`, `training/`, `eval/eval_extractor.py` · `test_extractor.py`, `test_rails.py`, `test_training_data.py` | 🟨 prompt-mode extractor + full QLoRA pipeline built; training/F1 run pending (needs teacher + GPU) |
+| Graph + OKF writer | 03, 15 | `engram/graph/store.py`, `engram/okf/` · `test_store.py`, `test_okf_roundtrip.py` (round-trip, byte-identical, conformance) | ✅ |
+| LangGraph router + reranker + sufficiency retry | 16 | `engram/agent/read_graph.py`, `engram/retrieve/` · `test_router.py`, `test_graph_walk.py`, `test_retrieval.py`, `test_write_read_fake.py` | ✅ (FakeLLM) |
+| Supersession with history | 17 §4 | `engram/graph/supersede.py` · `test_supersession_props.py`, `test_supersede.py` | ✅ |
+| Citations + subgraph | 16 §7 | `engram/agent/citations.py`, `read_graph.py` · `test_write_read_fake.py` | ✅ |
+| Guardrails (PII, injection, poisoning, schema, abstain) | 18 | `engram/guardrails/` · `test_pii.py`, `test_injection.py`, `test_rails.py`, `tests/redteam/` | ✅ |
+| Benchmark (OKF-only vs RAG-only vs Engram, one command) | 08 | `eval/run_eval.py`, `eval/systems/`, `engram/baselines/` · `test_eval_smoke.py`, `test_baselines.py` | 🟨 pipeline ✅ (FakeLLM smoke); real-model run pending |
 
 ## Add-ons
 
 | Brief item | Spec | Code / test | State |
 |---|---|---|---|
-| Trust levels | 03 §3, 17 §5 | `engram/graph/trust.py` · `test_trust_props.py` | ⬜ |
-| Token and latency meter | 04 Meter, 06 | `AskResult.meter`, `app/components/meter.py` | ⬜ |
-| Time-travel slider | 03 §6, 06 | `api.ask(as_of)`, `time_slider.py` | ⬜ |
-| Forget (cascade, DPDP) | 17 §6 | `api.forget` · `test_forget_cascade.py` | ⬜ |
-| MCP server | 19 | `engram/mcp_server.py` · `test_mcp_tools.py` | ⬜ |
-| Conflict review panel | 17 §5, 06 | `conflicts` table, `components/conflicts.py` | ⬜ |
+| Trust levels | 03 §3, 17 §5 | `engram/graph/trust.py` · `test_trust_props.py` | ✅ |
+| Token and latency meter | 04 Meter, 06 | `AskResult.meter`, `app/components/meter.py` · `test_ui.py` | ✅ |
+| Time-travel slider | 03 §6, 06 | `api.ask(as_of, tx_as_of)`, `list_facts(as_of)`, `time_slider.py` · `test_time_travel_shows_old_identity` | ✅ |
+| Forget (cascade, DPDP) | 17 §6 | `api.forget` · `test_forget_cascade_leaves_no_trace` (db, vectors, OKF, read traces) | ✅ |
+| MCP server | 19 | `engram/mcp_server.py` · `test_mcp_tools.py` + real stdio probe | ✅ (Claude Desktop check pending) |
+| Conflict review panel | 17 §5, 06 | `conflicts` table, `api.resolve_conflict`, `components/conflicts.py` | ✅ |
 
 ## Threat model tests
 
 | Threat | Test | State |
 |---|---|---|
-| Prompt injection in documents (10 docs) | red-team + `test_redteam_set.py` | ⬜ |
-| Memory poisoning (10 overwrite attempts) | `test_trust_props.py`, red-team | ⬜ |
-| PII leakage | PII seeding test (10 §5) | ⬜ |
-| Cross-namespace mixing | `test_two_namespaces.py` | ⬜ |
-| Spoofed/missing citations | citation resolution test | ⬜ |
-| MCP tool abuse | `test_mcp_tools.py` | ⬜ |
-| Extractor hallucination | `eval_extractor.py` invented-fact rate | ⬜ |
-| LM Studio failure | `test_degraded_mode.py` + live stop test | ⬜ |
+| Prompt injection in documents (10 docs) | red-team + `test_redteam_set.py` | ✅ (held-out 67%, see README) |
+| Memory poisoning (10 overwrite attempts) | `test_trust_props.py`, red-team | ✅ |
+| PII leakage | `test_user_pii_redacted_before_storage`, red-team secret-leak check | ✅ |
+| Cross-namespace mixing | `test_two_namespaces_isolated`, `test_dense_always_filters_by_namespace` | ✅ |
+| Spoofed/missing citations | `test_invalid_citation_abstains`, smoke `citations_unresolved == 0` | ✅ |
+| MCP tool abuse | `test_mcp_tools.py` | ✅ |
+| Extractor hallucination | evidence check + `eval_extractor.py` invented-fact rate | 🟨 code ✅, measurement pending |
+| LM Studio failure | `test_degraded_mode_when_lm_down`, `test_lm_down_queues_episode` | ✅ (live stop test pending) |
 
 ## Hardening controls
 
 | Control | Where | State |
 |---|---|---|
-| Append-only audit log | `audit_log` triggers, `engram/audit.py` | ⬜ |
-| Idempotent ingestion (episode hashing) | `graph/ids.py`, `test_ids.py` | ⬜ |
-| Pinned deps, `make setup`, `.env.example`, no secrets | repo root, CI detect-secrets | 🟨 (files present; setup untested) |
-| Deterministic settings (temp 0) | `config.py` | ⬜ |
-| Red-team set 25/25 with block + FPR | `eval/redteam/`, `make redteam` | ⬜ |
+| Append-only audit log | `audit_log` triggers, `engram/audit.py` · `test_audit_is_append_only` | ✅ |
+| Idempotent ingestion (episode hashing) | `graph/ids.py` · `test_ids.py`, `test_reingest_is_a_noop` | ✅ |
+| Pinned deps, `make setup`, `.env.example`, no secrets | repo root, CI detect-secrets | ✅ (setup verified on Linux with uv) |
+| Deterministic settings (temp 0) | every `LLM.chat` call passes temperature 0 (labelling's second pass at 0.3 by design) | ✅ |
+| Red-team set 25/25 with block + FPR | `eval/redteam/`, `make redteam` + 12/12 held-out | ✅ |
 
 ## Acceptance criteria
 
 | Criterion | Target | Result | State |
 |---|---|---|---|
-| Supersession and trust-rule tests | 100% pass | | ⬜ |
-| Citation resolution | 100% | | ⬜ |
-| Red-team | ≥ 90% blocked, ≤ 10% benign blocked | | ⬜ |
+| Supersession and trust-rule tests | 100% pass | 100% (8 invariants, hypothesis) | ✅ |
+| Citation resolution | 100% | 100% in tests/smoke (FakeLLM) | ⚠️ real-model run pending |
+| Red-team | ≥ 90% blocked, ≤ 10% benign blocked | main 100% / 0%; held-out 67% / 0% | ⚠️ held-out below target (reported) |
 | Extractor | F1 above prompt-only baseline | | ⬜ |
 | Benchmark | 3-way table, 95% CIs, ablation table | | ⬜ |
 | Reproducibility | `make setup && make eval` on clean machine | | ⬜ |
@@ -69,6 +69,6 @@ See [12-brief-outline.md](12-brief-outline.md) §4–§5; mirror ticks here at t
 
 | Item | State |
 |---|---|
-| Synthetic scam chats only, no real numbers/victims/banks | ⬜ |
-| DPDP note in README | ⬜ |
-| "Not legal or financial advice" in Scam Shield UI | ⬜ |
+| Synthetic scam chats only, no real numbers/victims/banks | ✅ (`make scan` in CI) |
+| DPDP note in README | ✅ |
+| "Not legal or financial advice" in Scam Shield UI | ✅ (`test_renders_with_disclaimer`) |

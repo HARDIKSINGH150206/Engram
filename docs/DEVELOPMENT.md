@@ -22,7 +22,7 @@
 git clone <your-repo-url> engram && cd engram
 cp .env.example .env              # then edit values
 make setup                        # venv, pinned deps, spaCy model, pre-commit, detect-secrets baseline
-make test                         # should pass with placeholder tests
+make test                         # ~250 tests, FakeLLM, no LM Studio needed
 ```
 
 `make setup` does:
@@ -63,9 +63,12 @@ python3.11 -m venv .venv
 | `make eval-judge` | `python eval/run_eval.py judge` | loads judge model |
 | `make eval-report` | `python eval/run_eval.py report` | tables + CIs → `eval/results/summary.md` |
 | `make eval` | all four above | full benchmark |
-| `make eval-smoke` | `python eval/run_eval.py smoke --n 20` | 20 Qs (FakeLLM in CI) |
+| `make eval-smoke` | `python eval/run_eval.py smoke --n 20 [--fake]` | 20 Qs (`FAKE=1` → FakeLLM, as in CI) |
 | `make ablate` | `python eval/run_eval.py answer --systems engram --ablations no_graph,no_rerank,no_supersession,no_trust && … judge && … report` | |
-| `make redteam` | `python -m eval.redteam` | block rate + FPR |
+| `make redteam` | `python -m eval.redteam [--live]` | block rate + FPR (main + held-out) |
+| `make demo-cache` | `python scripts/cache_demo_answers.py` | cached demo answers (real models) |
+| `make scan` | `bash scripts/scan_names.sh` | synthetic-data scan |
+| `make disjoint` | `python eval/check_disjoint.py` | train/eval overlap check |
 | `make export-okf` | `python -m engram export-okf --ns scamshield` | |
 | `make clean-state` | delete `data/engram.db*`, `data/chroma/` | ⚠ destroys local memory |
 
@@ -92,3 +95,7 @@ See `.env.example` (every variable documented inline). Key ones: `LMSTUDIO_BASE_
 ## 8. Running on Colab (training)
 
 Open `training/qlora_extractor.ipynb` (to create) → runtime T4 → upload `training/data/train.jsonl`/`val.jsonl` (or pull from HF) → `pip install -r requirements-train.txt` → run all. Details in `training/README.md` and doc 09.
+
+## 9. Offline / no-GPU development
+
+Everything except real-model quality runs without LM Studio: `FAKE_LLM=1 EMBED_BACKEND=hash RERANK_BACKEND=lexical PII_ENGINE=regex` (the test suite sets these automatically). FakeLLM uses the deterministic rule extractor (`engram/extract/rules.py`), so answers are plumbing checks, not quality.
