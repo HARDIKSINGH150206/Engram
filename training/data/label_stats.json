@@ -1,0 +1,9 @@
+{
+ "teacher": "qwen2.5-7b-instruct",
+ "inputs": 1500,
+ "kept": 1284,
+ "dropped_invalid": 10,
+ "dropped_low_agreement": 206,
+ "teacher_calls_this_run": 2990,
+ "retries_this_run": 0
+}
