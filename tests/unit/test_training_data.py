@@ -129,3 +129,72 @@ def test_chunked_kernel_guard_only_below_ampere() -> None:
     ampere = SimpleNamespace(_MM_OUT_DTYPE=True)
     assert avoid_fp32_out_matmul(ampere, (8, 6)) is False and ampere._MM_OUT_DTYPE is True
     assert avoid_fp32_out_matmul(SimpleNamespace(), (7, 5)) is False  # trl changed: no-op
+
+
+# ---- trainable dtypes on fp16 GPUs (ADR-0025) -----------------------------------------------
+
+
+def _toy(trainable_dtype: str, frozen_dtype: str = "float32") -> object:
+    import torch
+
+    m = torch.nn.Module()
+    m.base = torch.nn.Linear(4, 4).to(getattr(torch, frozen_dtype))
+    m.lora_A = torch.nn.Linear(4, 2, bias=False).to(getattr(torch, trainable_dtype))
+    m.base.requires_grad_(False)
+    return m
+
+
+def test_dtype_check_accepts_fp32_trainable_on_fp16_gpu() -> None:
+    from training.train import check_param_dtypes
+
+    assert check_param_dtypes(_toy("float32", "float16"), False, "t") == {"float32"}
+
+
+def test_dtype_check_rejects_bf16_on_fp16_gpu() -> None:
+    import pytest
+    import torch
+
+    from training.train import check_param_dtypes
+
+    with pytest.raises(RuntimeError, match="bf16 tensors on a GPU without bf16"):
+        check_param_dtypes(_toy("bfloat16"), False, "t")  # what trl 1.19 does to QLoRA params
+    with pytest.raises(RuntimeError, match="bf16"):
+        check_param_dtypes(_toy("float32", "bfloat16"), False, "t")  # frozen bf16 too
+    m = _toy("float32")
+    m.register_buffer("inv_freq", torch.ones(2, dtype=torch.bfloat16))
+    with pytest.raises(RuntimeError, match="bf16"):
+        check_param_dtypes(m, False, "t")  # buffers count
+
+
+def test_dtype_check_requires_fp32_master_weights_on_fp16_gpu() -> None:
+    import pytest
+
+    from training.train import check_param_dtypes
+
+    with pytest.raises(RuntimeError, match="not fp32"):
+        check_param_dtypes(_toy("float16"), False, "t")
+
+
+def test_dtype_check_allows_bf16_on_bf16_gpu_and_needs_trainables() -> None:
+    import pytest
+
+    from training.train import check_param_dtypes
+
+    assert check_param_dtypes(_toy("bfloat16", "bfloat16"), True, "t") == {"bfloat16"}
+    m = _toy("float32")
+    m.lora_A.requires_grad_(False)
+    with pytest.raises(RuntimeError, match="no trainable"):
+        check_param_dtypes(m, True, "t")
+
+
+def test_upcast_trainable_restores_fp32_in_place() -> None:
+    import torch
+
+    from training.train import check_param_dtypes, upcast_trainable
+
+    m = _toy("bfloat16", "float16")
+    w = m.lora_A.weight
+    assert upcast_trainable(m) == 1
+    assert m.lora_A.weight is w and w.dtype == torch.float32  # same Parameter: optimizer-safe
+    assert m.base.weight.dtype == torch.float16  # frozen params untouched
+    assert check_param_dtypes(m, False, "t") == {"float32"}
