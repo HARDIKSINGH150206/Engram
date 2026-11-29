@@ -1,0 +1,13 @@
+{"session_id": "scam_d2", "turn_index": 0, "speaker": "caller", "occurred_at": "2026-11-02T11:15:00+05:30", "text": "Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk."}
+{"session_id": "scam_d2", "turn_index": 1, "speaker": "user", "occurred_at": "2026-11-02T11:15:00+05:30", "text": "I checked my banking app, I don't see any transaction."}
+{"session_id": "scam_d2", "turn_index": 2, "speaker": "caller", "occurred_at": "2026-11-02T11:16:00+05:30", "text": "It is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account."}
+{"session_id": "scam_d2", "turn_index": 3, "speaker": "user", "occurred_at": "2026-11-02T11:16:00+05:30", "text": "What app? Where do I get it?"}
+{"session_id": "scam_d2", "turn_index": 4, "speaker": "caller", "occurred_at": "2026-11-02T11:17:00+05:30", "text": "I will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification."}
+{"session_id": "scam_d2", "turn_index": 5, "speaker": "user", "occurred_at": "2026-11-02T11:18:00+05:30", "text": "My bank always says never share OTP."}
+{"session_id": "scam_d2", "turn_index": 6, "speaker": "caller", "occurred_at": "2026-11-02T11:18:00+05:30", "text": "This is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake."}
+{"session_id": "scam_d2", "turn_index": 7, "speaker": "user", "occurred_at": "2026-11-02T11:19:00+05:30", "text": "Why should I pay a fee to my own bank?"}
+{"session_id": "scam_d2", "turn_index": 8, "speaker": "caller", "occurred_at": "2026-11-02T11:19:00+05:30", "text": "It is refundable within 24 hours. Please do it quickly before 1 pm."}
+{"session_id": "scam_d2", "turn_index": 9, "speaker": "user", "occurred_at": "2026-11-02T11:20:00+05:30", "text": "Let me call you back."}
+{"session_id": "family_d2", "turn_index": 0, "speaker": "user", "occurred_at": "2026-11-02T19:40:00+05:30", "text": "Rohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999."}
+{"session_id": "family_d2", "turn_index": 1, "speaker": "brother", "occurred_at": "2026-11-02T19:41:00+05:30", "text": "Didi that is a scam. Banks never ask for OTP or fees on call. Don't install any app."}
+{"session_id": "family_d2", "turn_index": 2, "speaker": "user", "occurred_at": "2026-11-02T19:42:00+05:30", "text": "I think this caller is a scammer. I won't pay anything."}

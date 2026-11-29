@@ -1,0 +1,77 @@
+# DECISIONS (ADR log)
+
+> Every non-obvious decision, newest at the bottom. Format: context → decision → consequences. Status: `accepted`, `provisional` (needs verification), `superseded by ADR-xxxx`. When a decision changes, add a new ADR; don't edit history except to mark it superseded.
+
+---
+
+### ADR-0001 · Storage: SQLite as truth, NetworkX as view
+- **Status:** accepted (Hardik, 2026-11-28)
+- **Context:** Brief allows NetworkX saved to JSON or SQLite. We need an append-only audit log, namespaces on every row, transactions, idempotent inserts and concurrent readers (UI + MCP + eval).
+- **Decision:** SQLite (WAL) is the source of truth; NetworkX `MultiDiGraph` per namespace is built from it and cached; Chroma and BM25 are derived indexes.
+- **Consequences:** Real transactions and triggers (append-only audit). JSON snapshots not needed. Neo4j remains cut.
+
+### ADR-0002 · Orchestration: LangGraph for both pipelines
+- **Status:** accepted (from brief)
+- **Decision:** `write_graph` and `read_graph` as LangGraph `StateGraph`s; interrupts for human approval (forget, conflict resolution).
+- **Consequences:** Trace per node feeds the "why" panel. Keep nodes thin; logic lives in plain modules so it is unit-testable without LangGraph.
+
+### ADR-0003 · Guardrails: Guardrails AI + custom rules (not NeMo)
+- **Status:** accepted (Hardik, 2026-11-28)
+- **Context:** Need deterministic pipeline checks (PII, secrets, injection spans, schema, trust) more than dialogue rails.
+- **Decision:** Guardrails AI `Guard` around the pydantic extraction schema with custom validators; Presidio + regex for PII; our own injection and poisoning rules. Hub validators optional, never on the critical path (offline risk).
+- **Consequences:** Lighter install, no extra LLM calls for rails, fully offline.
+
+### ADR-0004 · OKF layout is provisional until the v0.2 spec is read
+- **Status:** provisional
+- **Context:** The foundation docs were written without access to the OKF v0.2 spec in `GoogleCloudPlatform/knowledge-catalog`.
+- **Decision:** Doc 15 defines a provisional layout with `[PROVISIONAL]` markers; Engram-specific fields go under an extension key. The writer/reader are isolated in `engram/okf/`.
+- **Consequences:** First task at H0.2 is to read the spec, correct doc 15 and update this ADR with the spec commit SHA.
+
+### ADR-0005 · Extractor training labels: synthetic inputs + teacher labels + hand-corrected gold
+- **Status:** accepted (decision delegated to Claude by Hardik, 2026-11-28)
+- **Context:** No dataset in our schema; 36 h; 6 GB VRAM; fine-tune data must be disjoint from eval.
+- **Decision:** Generate ~1,500 synthetic inputs (personal chats with changing facts, scam chats with different names/numbers than the demo, short docs, adversarial, negatives). Label with a large open-weights teacher via a hosted OpenAI-compatible endpoint (fallback: local Qwen2.5-7B, 600 examples). Self-consistency filter. 150 held-out examples hand-corrected as gold. Disjointness checked by hashing.
+- **Consequences:** Labels fast and consistent; student imitates teacher, so teacher errors propagate. Teacher named in the model card; its licence terms followed.
+
+### ADR-0006 · Model picks for a 6 GB RTX 4050
+- **Status:** provisional (verify in LM Studio at H0.5)
+- **Decision:** Extractor Qwen2.5-1.5B-Instruct (+QLoRA, GGUF Q8_0/Q4_K_M); answerer Qwen2.5-7B-Instruct Q4_K_M at 8k context; judge Llama-3.1-8B-Instruct Q4_K_M; embeddings bge-small-en-v1.5 and reranker bge-reranker-base on CPU.
+- **Consequences:** One heavy model on GPU at a time; jobs sequenced; demo relies partly on seeded graph and cached answers.
+
+### ADR-0007 · Judge differs from answerer, by family, and runs locally
+- **Status:** accepted (requirement from brief + Hardik; model provisional per ADR-0006)
+- **Decision:** Local judge from a different model family than the answerer, temperature 0, prompts adapted from LongMemEval, 20 hand-checked judgments. A hosted judge is not used, to keep "fully local" true.
+- **Consequences:** Judge quality is limited; agreement rate is reported.
+
+### ADR-0008 · 36-hour plan with a throughput gate on eval size
+- **Status:** accepted (Hardik: 36 hours total, solo)
+- **Decision:** Brief's 3-day plan compressed to 36 h (doc 07). Eval size N=100 is the target; at H0.8 measured tokens/sec decide N ∈ {100, 60, 40}. Extraction for eval covers user turns and short assistant turns.
+- **Consequences:** If N < 100, it is a stated limitation.
+
+### ADR-0009 · Python 3.11 with uv-compiled pins
+- **Status:** accepted
+- **Decision:** `requirements*.in` → `uv pip compile --python-version 3.11 --universal` → pinned `requirements*.txt` (generated 2026-11-28). Training deps in a separate file for Colab.
+- **Consequences:** Reproducible installs; `make lock` to refresh.
+
+### ADR-0010 · All add-ons in scope, built after core
+- **Status:** accepted (Hardik, 2026-11-28)
+- **Decision:** Trust levels, meter, time slider, forget, MCP, conflict panel are all planned. Cut order if behind: time slider, then MCP (brief). Never cut graph visual, poisoning demo, benchmark table.
+
+### ADR-0011 · Third-party identifiers are masked + keyed-hashed, user PII is redacted, secrets are never stored
+- **Status:** accepted
+- **Context:** Scam Shield must track the *caller's* changing phone number while protecting the *user's* personal data.
+- **Decision:** User's own identifiers → typed placeholders; third-party identifiers → masked display + HMAC id for equality; secrets (PIN/OTP/CVV/passwords) → blocked.
+- **Consequences:** Supersession on the caller's number works; demo uses fake `+91 00000` numbers so masking can be turned off for the demo namespace.
+
+### ADR-0012 · CI smoke eval uses FakeLLM
+- **Status:** accepted
+- **Context:** Brief asks for a 20-question smoke eval on every push; GitHub runners have no GPU and no LM Studio.
+- **Decision:** CI runs the smoke eval end to end with `FAKE_LLM=1` on the scam set (pipeline + citation checks, not accuracy). Real-model smoke runs locally before each tag.
+
+### ADR-0013 · Facts are reified as nodes; RELATES_TO is a derived projection
+- **Status:** accepted
+- **Decision:** See 03 §1. `RELATES_TO` edges are rebuilt from currently valid entity-object facts; never written directly.
+
+---
+
+*Add new ADRs below this line.*

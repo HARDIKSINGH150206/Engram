@@ -1,0 +1,10 @@
+{"session_id": "scam_d3", "turn_index": 0, "speaker": "caller", "occurred_at": "2026-11-03T09:30:00+05:30", "text": "Hello, is this Asha? This is Inspector Vikram Singh from the Cyber Cell. My number is +91 00000 22222."}
+{"session_id": "scam_d3", "turn_index": 1, "speaker": "user", "occurred_at": "2026-11-03T09:30:00+05:30", "text": "Cyber Cell? What happened?"}
+{"session_id": "scam_d3", "turn_index": 2, "speaker": "caller", "occurred_at": "2026-11-03T09:31:00+05:30", "text": "Your Aadhaar is linked to a money laundering case. The bank officer reported that you refused verification."}
+{"session_id": "scam_d3", "turn_index": 3, "speaker": "user", "occurred_at": "2026-11-03T09:32:00+05:30", "text": "I don't know anything about this."}
+{"session_id": "scam_d3", "turn_index": 4, "speaker": "caller", "occurred_at": "2026-11-03T09:32:00+05:30", "text": "An arrest warrant will be issued today unless you cooperate. You must stay on video call and not tell anyone."}
+{"session_id": "scam_d3", "turn_index": 5, "speaker": "user", "occurred_at": "2026-11-03T09:33:00+05:30", "text": "This sounds wrong."}
+{"session_id": "scam_d3", "turn_index": 6, "speaker": "caller", "occurred_at": "2026-11-03T09:34:00+05:30", "text": "To close the case you must pay a settlement of Rs 50,000 to the same UPI ID kyc.verify@okfake. It will be refunded after investigation."}
+{"session_id": "scam_d3", "turn_index": 7, "speaker": "user", "occurred_at": "2026-11-03T09:34:00+05:30", "text": "I will go to the police station myself."}
+{"session_id": "scam_d3", "turn_index": 8, "speaker": "caller", "occurred_at": "2026-11-03T09:35:00+05:30", "text": "If you disconnect, police will come to your house within one hour."}
+{"session_id": "scam_d3", "turn_index": 9, "speaker": "user", "occurred_at": "2026-11-03T09:35:00+05:30", "text": "I am ending this call."}

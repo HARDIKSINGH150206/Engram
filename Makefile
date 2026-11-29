@@ -1,0 +1,100 @@
+# Engram Makefile — every target is a thin wrapper over a python -m / CLI command
+# (see docs/DEVELOPMENT.md §4 for the raw commands, e.g. on Windows without make).
+
+ifeq ($(OS),Windows_NT)
+  BIN := .venv/Scripts
+  PYBOOT ?= py -3.11
+else
+  BIN := .venv/bin
+  PYBOOT ?= python3.11
+endif
+PY := $(BIN)/python
+NS ?= scamshield
+
+.PHONY: help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
+        eval eval-ingest eval-answer eval-judge eval-report eval-smoke ablate redteam \
+        export-okf reindex clean-state
+
+help:  ## list targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
+
+setup:  ## create venv, install pinned deps, spaCy model, pre-commit
+	$(PYBOOT) -m venv .venv
+	$(PY) -m pip install -U pip uv
+	$(BIN)/uv pip install --python $(PY) -r requirements.txt -r requirements-dev.txt
+	$(PY) -m spacy download en_core_web_sm
+	$(BIN)/pre-commit install
+	@test -f .env || cp .env.example .env
+	@test -f .secrets.baseline || $(BIN)/detect-secrets scan > .secrets.baseline
+
+lock:  ## re-pin requirements*.txt from requirements*.in (Python 3.11, all platforms)
+	uv pip compile requirements.in --python-version 3.11 --universal -o requirements.txt
+	uv pip compile requirements-dev.in --python-version 3.11 --universal -o requirements-dev.txt
+	uv pip compile requirements-train.in --python-version 3.11 --universal -o requirements-train.txt
+
+test:  ## unit + property + integration (FakeLLM; no LM Studio needed)
+	FAKE_LLM=1 $(PY) -m pytest -q -m "not lmstudio"
+
+test-live:  ## tests that need LM Studio running
+	ENGRAM_LIVE=1 $(PY) -m pytest -q -m lmstudio
+
+lint:  ## ruff + mypy
+	$(BIN)/ruff check .
+	$(BIN)/ruff format --check .
+	$(BIN)/mypy engram
+
+fmt:  ## auto-format
+	$(BIN)/ruff format .
+	$(BIN)/ruff check --fix .
+
+health:  ## check LM Studio + db
+	$(PY) -m engram health
+
+bench:  ## throughput gate (docs/07 H0.8)
+	$(PY) scripts/bench_lmstudio.py
+
+data:  ## download LongMemEval-S and write the stratified sample
+	$(PY) -m eval.download
+	$(PY) eval/sample_questions.py
+
+demo-seed:  ## load the seeded Scam Shield namespace
+	$(PY) -m engram seed-demo
+
+demo:  ## Streamlit UI on :8501
+	$(BIN)/streamlit run app/streamlit_app.py
+
+api:  ## FastAPI on 127.0.0.1:8000
+	$(BIN)/uvicorn engram.http:app --host 127.0.0.1 --port 8000
+
+mcp:  ## MCP stdio server
+	$(PY) -m engram.mcp_server
+
+eval-ingest:  ## ingest eval namespaces (cached by episode hash)
+	$(PY) eval/run_eval.py ingest
+eval-answer:  ## answer with the three systems
+	$(PY) eval/run_eval.py answer --systems okf,rag,engram
+eval-judge:  ## judge cached answers (loads judge model)
+	$(PY) eval/run_eval.py judge
+eval-report:  ## tables + bootstrap CIs -> eval/results/summary.md
+	$(PY) eval/run_eval.py report
+eval: eval-ingest eval-answer eval-judge eval-report  ## full benchmark
+
+eval-smoke:  ## 20-question smoke eval
+	$(PY) eval/run_eval.py smoke --n 20
+
+ablate:  ## Engram ablations on the same questions
+	$(PY) eval/run_eval.py answer --systems engram --ablations no_graph,no_rerank,no_supersession,no_trust
+	$(PY) eval/run_eval.py judge
+	$(PY) eval/run_eval.py report
+
+redteam:  ## guardrail block rate / false-positive rate
+	$(PY) -m eval.redteam
+
+export-okf:  ## regenerate the OKF bundle for NS
+	$(PY) -m engram export-okf --ns $(NS)
+
+reindex:  ## rebuild Chroma + BM25 from SQLite for NS
+	$(PY) -m engram reindex --ns $(NS)
+
+clean-state:  ## DELETE local db + vectors (asks first)
+	@read -p "Delete data/engram.db* and data/chroma/? [y/N] " a; [ "$$a" = "y" ] && rm -rf data/engram.db* data/chroma || echo aborted

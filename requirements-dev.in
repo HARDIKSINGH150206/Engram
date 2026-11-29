@@ -1,0 +1,8 @@
+-c requirements.txt
+pytest
+pytest-cov
+hypothesis
+ruff
+mypy
+pre-commit
+detect-secrets

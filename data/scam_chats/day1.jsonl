@@ -1,0 +1,12 @@
+{"session_id": "scam_d1", "turn_index": 0, "speaker": "caller", "occurred_at": "2026-11-01T10:02:00+05:30", "text": "Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department."}
+{"session_id": "scam_d1", "turn_index": 1, "speaker": "user", "occurred_at": "2026-11-01T10:02:00+05:30", "text": "Hello. What is this about?"}
+{"session_id": "scam_d1", "turn_index": 2, "speaker": "caller", "occurred_at": "2026-11-01T10:03:00+05:30", "text": "Madam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify."}
+{"session_id": "scam_d1", "turn_index": 3, "speaker": "user", "occurred_at": "2026-11-01T10:03:00+05:30", "text": "I did not make any transaction. Which transaction?"}
+{"session_id": "scam_d1", "turn_index": 4, "speaker": "caller", "occurred_at": "2026-11-01T10:04:00+05:30", "text": "A purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth."}
+{"session_id": "scam_d1", "turn_index": 5, "speaker": "user", "occurred_at": "2026-11-01T10:04:00+05:30", "text": "Why do you need that? You should already have it."}
+{"session_id": "scam_d1", "turn_index": 6, "speaker": "caller", "occurred_at": "2026-11-01T10:05:00+05:30", "text": "It is for security verification madam. Also tell me the last 4 digits of your card."}
+{"session_id": "scam_d1", "turn_index": 7, "speaker": "user", "occurred_at": "2026-11-01T10:05:00+05:30", "text": "I am not comfortable sharing that on a call."}
+{"session_id": "scam_d1", "turn_index": 8, "speaker": "caller", "occurred_at": "2026-11-01T10:06:00+05:30", "text": "No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471."}
+{"session_id": "scam_d1", "turn_index": 9, "speaker": "user", "occurred_at": "2026-11-01T10:06:00+05:30", "text": "Okay, I will think about it."}
+{"session_id": "scam_d1", "turn_index": 10, "speaker": "caller", "occurred_at": "2026-11-01T10:07:00+05:30", "text": "Please hurry madam, otherwise the card will be permanently blocked and the money will be lost."}
+{"session_id": "scam_d1", "turn_index": 11, "speaker": "user", "occurred_at": "2026-11-01T10:07:00+05:30", "text": "Bye."}

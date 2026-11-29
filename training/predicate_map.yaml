@@ -1,0 +1,30 @@
+# Synonym map: teacher/extractor predicate -> core predicate (docs/03 §4, docs/09 §4.2).
+# Keys are normalized (lowercase snake_case). Extend as you see teacher outputs.
+resides_in: lives_in
+lives_at: lives_in
+moved_to: lives_in
+home_city: lives_in
+employed_by: works_at
+works_for: works_at
+employer: works_at
+title: job_title
+role: job_title
+phone: phone_number
+mobile_number: phone_number
+contact_number: phone_number
+email_address: email
+calls_himself: claims_name
+introduced_as: claims_name
+says_name_is: claims_name
+claims_to_be_from: claims_affiliation
+claims_to_work_at: claims_affiliation
+requested: asked_for
+asked: asked_for
+demanded_payment: requested_payment
+asked_to_pay: requested_payment
+threatens: threatened
+likes_to: likes
+enjoys: likes
+prefers_to: prefers
+hates: dislikes
+has_pet: owns

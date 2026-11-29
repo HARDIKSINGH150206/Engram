@@ -1,0 +1,30 @@
+%% Engram architecture — render with mermaid-cli: mmdc -i architecture.mmd -o architecture.png -w 1800
+flowchart LR
+  subgraph W[Write path]
+    A[Chat turn / document] --> B[Normalize + hash]
+    B --> C[Guardrails: PII, secrets, injection, trust]
+    C --> D[Extractor QLoRA 1.5B]
+    D --> E[Entity resolution]
+    E --> F[Supersede + trust gate]
+    F --> G[Writer]
+  end
+  subgraph S[Shared store]
+    H[(SQLite)]
+    I[[NetworkX]]
+    J[/OKF bundle/]
+    K[(Chroma)]
+    L[[BM25]]
+    M[(Audit log)]
+  end
+  G --> H & I & J & K & L & M
+  subgraph R[Read path]
+    N[Question] --> O[Router]
+    O --> P[Entity link + BM25 + dense, RRF]
+    P --> Q[PPR 1-2 hops, time filter]
+    Q --> T[Rerank]
+    T --> U{Sufficient?}
+    U -- no, retry once --> P
+    U -- yes --> V[Answer + citations]
+    U -- still no --> X[Abstain]
+  end
+  S --> R

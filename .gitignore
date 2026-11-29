@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Runtime state (SQLite is regenerated; seed snapshot lives in data/seed/)
+data/*.db
+data/*.db-*
+data/chroma/
+data/logs/
+data/pending/
+data/.write.lock
+
+# OKF exports (only the scamshield sample is committed)
+okf_bundle/*
+!okf_bundle/README.md
+!okf_bundle/scamshield/
+
+# Eval
+eval/cache/
+eval/data/
+eval/results/tmp/
+
+# Training artifacts / large binaries
+training/out/
+training/data/*.jsonl
+!training/data/gold_test.jsonl
+!training/data/sample.jsonl
+*.gguf
+*.safetensors
+*.bin
+*.pt
+wandb/
+
+# Media
+docs/images/*.mp4
+*.mov
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

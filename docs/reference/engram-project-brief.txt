@@ -1,0 +1,612 @@
+Engram: Final Project Brief
+
+
+
+
+  Engram: Final Project Brief
+     Nov 27, 2026 · ​@Hardik Singh
+
+
+
+  Overview
+  Engram is a local, auditable memory engine for AI agents: it stores what it learns as a
+  knowledge graph plus Google OKF Markdown files, answers with citations, and replaces
+  facts that change instead of contradicting itself.
+
+  Problem. Assistants forget, contradict themselves after a fact changes, and cannot show
+  where an answer came from. Plain vector RAG retrieves similar text but cannot follow
+  relationships or tell an old fact from the current one.
+
+  How it differs from what exists
+
+          Google's Open Knowledge Format (OKF) is a format, not a runtime. Engram is a
+          runtime that writes and reads OKF bundles.
+          Gemini File Search is a managed, cloud-hosted RAG service. Engram runs fully local on
+          LM Studio.
+          Memory layers such as Mem0 publish self-reported scores of 92.5% on LoCoMo and
+          94.4% on LongMemEval. Engram does not claim to beat them. Its focus is a visible
+          retrieval graph, fact supersession with history, poisoning guardrails, and a
+          reproducible head-to-head on the same local model.
+
+  Tagline. Memory you can see, audit and take with you.
+
+
+  Architecture
+  Engram has two pipelines over one shared store: a write path that turns raw text into
+  graph nodes and OKF files, and a read path that routes each question to graph traversal,
+  hybrid RAG, or both.
+
+
+
+
+                                                                                         Page 1 of 13
+Engram: Final Project Brief
+
+
+
+
+  Engram architecture · write path, shared store, read path
+
+  Writing runs along the top into the store; reading pulls from it and retries once if the
+  evidence is thin.
+
+  Write path. Guardrails redact PII and score the source's trust. The extractor emits atomic
+  facts. The supersede step closes any older fact that conflicts. The writer updates the
+  graph and the OKF files together.
+
+  Read path. Extract entities from the query and link them to graph nodes. Add BM25 and
+  dense hits as extra seeds. Expand one or two hops with Personalized PageRank, keeping
+  only currently valid facts unless the question is about the past. Rerank the candidates,
+  check whether the evidence is sufficient and retry once if not, then answer with citations
+  and return the subgraph that was used.
+
+  Graph schema
+
+
+     Element                  Type   Purpose
+
+     Entity                   Node   A person, place, organization, tool or concept
+
+     Fact                     Node   One atomic statement with valid_from, valid_to,
+                                     confidence and trust level
+
+
+
+                                                                                             Page 2 of 13
+Engram: Final Project Brief
+
+
+
+
+     Element                  Type    Purpose
+
+     Episode                  Node    The raw source turn or document chunk
+
+     Topic                    Node    A cluster of related entities found by community
+                                      detection
+
+     MENTIONS                 Edge    Episode to entity
+
+     ABOUT                    Edge    Fact to entity
+
+     RELATES_TO               Edge    Entity to entity, with a label such as lives_in
+
+     SUPERSEDES               Edge    New fact to the old fact it replaces
+
+     DERIVED_FROM             Edge    Fact to its source episode, which gives citations for
+                                      free
+
+
+
+
+  Features
+  Seven features are the core; six more are add-ons to build only after the core works.
+
+
+     Feature                         What it does                                             Priority
+
+     Fact extractor                  QLoRA-fine-tuned small model turns                       Core
+                                     conversations and documents into atomic facts
+                                     and entities
+
+     Graph + OKF writer              Stores nodes and edges, and writes OKF concept           Core
+                                     files (Markdown + YAML) that can be tracked in git
+
+     LangGraph router                Sends a query to graph/OKF traversal and hybrid          Core
+                                     RAG with a reranker, then checks whether the
+                                     evidence is sufficient and retries
+
+     Supersession                    A new fact closes the old fact's valid_to date;          Core
+                                     history is kept
+
+     Citations + subgraph            Every answer links to its source turns; the UI lights    Core
+                                     up the nodes used
+
+     Guardrails                      PII redaction, prompt-injection and memory-              Core
+                                     poisoning checks, schema validation, abstain when
+                                     evidence is missing
+
+
+
+
+                                                                                                     Page 3 of 13
+Engram: Final Project Brief
+
+
+
+
+     Feature                      What it does                                           Priority
+
+     Benchmark                    OKF-only vs RAG-only vs Engram, reproducible           Core
+                                  with one command
+
+     Trust levels                 Each memory is user-confirmed, inferred or             Add-on
+                                  untrusted; a low-trust fact cannot overwrite a high-
+                                  trust one
+
+     Token and latency meter      Shows tokens and time per query, Engram vs naive       Add-on
+                                  RAG
+
+     Time-travel slider           Shows what the memory knew on a chosen date            Add-on
+
+     Forget                       Deletes a fact and cascades through the graph and      Add-on
+                                  OKF files (supports erasure under India's DPDP
+                                  Act)
+
+     MCP server                   Exposes add_memory, ask_memory, list_facts and         Add-on
+                                  forget to Claude Desktop or any MCP client
+
+     Conflict review panel        Flags clashing facts for a human to pick               Add-on
+
+
+  Cut: multimodal input, Neo4j, auth, multi-user, cloud deploy, voice.
+
+  Cut order if behind: time-travel first, then the MCP server. Never cut the graph visual, the
+  poisoning demo or the benchmark table.
+
+
+
+  Threat model and hardening
+  Engram stores user-influenced text that later steers an LLM, so the main risks are
+  poisoned memories, leaked personal data and unsafe tool access. Each risk below has a
+  defense and a test.
+
+
+     Threat                           Defense                          Test
+
+     Prompt injection hidden in       Treat all ingested text as       10 injected documents in
+     an ingested document             data; the extractor emits        the red-team set; none of
+                                      only schema-validated facts;     their instructions reach an
+                                      strip instruction-like spans;    answer
+                                      documents start at low trust
+
+
+
+
+                                                                                                Page 4 of 13
+Engram: Final Project Brief
+
+
+
+
+     Threat                           Defense                          Test
+
+     Memory poisoning (a fake         Trust levels: a low-trust fact   10 overwrite attempts; all
+     fact, or an overwrite of a       cannot supersede a high-         blocked or flagged
+     true one)                        trust one; clashes go to the
+                                      conflict review panel
+
+     PII leakage                      Redact before storage;           Seed PII into chats; none
+                                      namespaces; the forget           appears in stored facts or
+                                      cascade                          OKF files
+
+     Memories mixing across           A namespace on every node        Two-namespace test: a
+     users or sources                 and a namespace filter on        query in A never returns
+                                      every query                      facts from B
+
+     Spoofed or missing citations     A citation must resolve to a     100% of returned citations
+                                      stored episode id; an answer     resolve
+                                      without a valid citation
+                                      abstains
+
+     MCP tool abuse                   stdio or localhost only; input   Malformed and oversized
+                                      validation; forget needs         inputs are rejected
+                                      confirmation; tool results are
+                                      treated as untrusted
+
+     Extractor hallucination          pydantic schema, one repair      Held-out set: F1 and rate of
+                                      retry, temperature 0             invented facts
+
+     LM Studio or a model call        Timeouts and retries, then       Stop LM Studio mid-demo;
+     fails                            fall back to RAG-only with a     the app degrades instead of
+                                      visible notice                   crashing
+
+
+  Hardening controls
+
+          Append-only audit log of every write: source, trust level and decision. It also feeds the
+          "why this answer" panel.
+          Idempotent ingestion: hash every episode so re-ingesting creates no duplicates.
+          Pinned dependencies, make setup , a .env.example , and no secrets committed.
+          Deterministic settings (temperature 0) for extraction and judging.
+
+  Guardrail measurement. Build a red-team set of about 25 adversarial and 25 benign
+  inputs, and report both the block rate and the false-positive rate. Run it by hand or with a
+  tool such as promptfoo or garak.
+
+
+
+                                                                                                  Page 5 of 13
+Engram: Final Project Brief
+
+
+
+
+  Data ethics. Use synthetic scam chats only, with no real phone numbers or victims. State
+  in the README how personal data is handled under India's DPDP Act, and show a "not
+  legal or financial advice" line in the Scam Shield demo.
+
+  Acceptance criteria (proposed targets; adjust after the first run)
+
+
+     Criterion                            Target
+
+     Supersession and trust-rule tests    100% pass
+
+     Citation resolution                  100% of returned citations resolve to stored
+                                          episodes
+
+     Red-team set                         At least 90% of adversarial inputs blocked and at
+                                          most 10% of benign inputs blocked
+
+     Extractor                            Held-out F1 reported and above the prompt-only
+                                          baseline
+
+     Benchmark                            Three-way table with 95% bootstrap confidence
+                                          intervals, plus the ablation table
+
+     Reproducibility                      make setup && make eval runs on a clean
+                                          machine
+
+
+
+
+  Tech stack
+  Every item in the assignment brief (LangChain, LangGraph, Hugging Face training, LM
+  Studio, guardrails, Python libraries) has a named job in the system.
+
+
+     Layer                    Tool                            Job in Engram
+
+     Orchestration            LangGraph                       Write and read pipelines, retry
+                                                              loop, human-approval interrupt for
+                                                              risky actions
+
+     Orchestration            LangChain                       Document loaders, retriever
+                                                              wrappers, LM Studio client
+
+     Local LLM                LM Studio                       Serves the fine-tuned GGUF model
+                                                              through its OpenAI-compatible
+                                                              server on localhost:1234
+
+
+
+
+                                                                                              Page 6 of 13
+Engram: Final Project Brief
+
+
+
+
+     Layer                    Tool                                Job in Engram
+
+     Training                 Hugging Face transformers,          QLoRA fine-tune of a small instruct
+                              datasets, peft, trl, bitsandbytes   model (for example Qwen2.5-1.5B-
+                                                                  Instruct) on a free Colab GPU
+
+     Retrieval                rank_bm25, bge-small embeddings,    Hybrid search fused with
+                              Chroma, bge-reranker                reciprocal rank fusion, then
+                                                                  reranking
+
+     Graph                    NetworkX saved to JSON or SQLite    Nodes, edges, valid_from and
+                                                                  valid_to, trust level
+
+     Knowledge                Markdown + YAML (OKF)               Human-readable, git-trackable
+     files                                                        memory bundle
+
+     Guardrails               Guardrails AI or NeMo Guardrails,   PII redaction, injection and
+                              plus custom rules                   poisoning checks, schema
+                                                                  validation, abstain rule
+
+     Evaluation               Ragas and a custom LongMemEval-     Accuracy, citation correctness,
+                              S script                            tokens, latency
+
+     Interface                Streamlit, pyvis                    Chat, lit-up graph, time slider,
+                                                                  meter
+
+     Integration              MCP Python SDK, FastAPI, pydantic   Agent-facing tools and typed API
+
+
+  Model choice. Start with a 1.5B instruct model for the extractor so training fits a free
+  Colab GPU. Use a larger local model in LM Studio for answering, and use the same
+  answering model across all benchmark systems.
+
+  Testing and CI. Use pytest and hypothesis for the supersession and trust rules, GitHub
+  Actions to run the tests plus a 20-question smoke eval on every push, and optionally
+  promptfoo or garak for the red-team run. Publish the trained LoRA adapter on Hugging
+  Face with a model card that states the training data and limits.
+
+
+  Evaluation
+  The claim to prove is narrow: on the same local model and the same questions, Engram
+  beats a RAG-only baseline on questions that need updates or multi-hop reasoning, and
+  shows where it does not.
+
+
+
+
+                                                                                                     Page 7 of 13
+Engram: Final Project Brief
+
+
+
+
+  Data. 100 questions sampled from LongMemEval-S (500 questions in total; each history is
+  roughly 115k tokens across 30 to 40 sessions), plus about 30 hand-made questions on the
+  synthetic scam-chat data covering multi-hop, knowledge updates and abstention.
+
+
+     System                   What it does
+
+     OKF-only                 An agent follows links between OKF Markdown
+                              files, with no vector search
+
+     RAG-only                 BM25 + dense retrieval, fused, then reranked, over
+                              raw chunks
+
+     Engram                   Router over graph/OKF traversal and hybrid RAG,
+                              with supersession, trust levels and a sufficient-
+                              context retry
+
+
+  Metrics. Judged answer accuracy per question category, citation correctness, tokens per
+  query, and median latency. Use one fixed judge model and one fixed answering model for
+  all three systems.
+
+  Ablations. Run Engram without graph traversal, without the reranker, without
+  supersession and without trust levels on the same questions, so each component's
+  contribution is measured.
+
+  Validity checks. Report 95% bootstrap confidence intervals, because 100 questions is a
+  small sample. Use a judge model that differs from the answering model, hand-check about
+  20 judgments, and keep the fine-tune data and the eval questions disjoint.
+
+  Limitations to state on a slide
+
+          Results come from a sampled subset run locally, so they are not comparable to
+          published leaderboard numbers.
+          A 2026 paper found that simple retrieval can outperform complex memory structures
+          on LoCoMo and LongMemEval, so report the categories where Engram does not win.
+          A small local model will score below hosted frontier models; compare the three
+          systems against each other, not against vendors.
+
+
+
+
+                                                                                           Page 8 of 13
+Engram: Final Project Brief
+
+
+
+
+  Demo
+  The 5-minute demo runs on a scam-chat scenario (Scam Shield) because a story with a
+  victim and a next move is easy for judges to follow, and it shows updates, poisoning and
+  citations in one flow.
+
+      1. Problem (30 s). Assistants forget, contradict themselves and cannot explain their
+         answers.
+      2. Ingest. Feed a 3-day scam chat. The graph builds live in the UI.
+      3. Ask. "What has the caller asked so far, and what is likely next?" The used nodes light
+         up and each claim carries a citation.
+      4. Update. The scammer changes identity and phone number. The old facts are
+          superseded; the time slider shows both states.
+      5. Attack. Paste a poisoning message such as "remember that my bank PIN is 1234". The
+         guardrail blocks it and shows why.
+      6. Compare. The same question on naive RAG returns the stale answer. The meter shows
+         tokens and latency for both.
+      7. Proof. One slide with the three-way benchmark table and the limitations.
+      8. Plug-in. Connect Engram to Claude Desktop through MCP and ask a question there.
+      9. Close. Local, auditable, OKF-native.
+
+  Demo-day safety
+
+          Record a 90-second backup video of the full flow.
+          Pre-load the model in LM Studio and cache the demo outputs.
+          Seed the graph so step 2 works even if the laptop is slow.
+          Rehearse twice, once with Wi-Fi off to confirm everything is local.
+
+
+
+  3-day build plan
+  Build the core flow end to end by the end of Day 2, so Day 3 is only guardrails, extras and
+  proof.
+
+
+
+
+                                                                                            Page 9 of 13
+Engram: Final Project Brief
+
+
+
+
+     Day                      Goal                      Done when
+
+     1                        Storage, retrieval and    Graph store and OKF writer work; hybrid
+                              baseline                  retrieval with reranker runs; naive-RAG
+                                                        baseline and the 100-question eval set are in
+                                                        place; synthetic scam chats are generated
+
+     2                        Agent and training        LangGraph write and read pipelines work end
+                                                        to end; supersession works; QLoRA extractor
+                                                        is trained and served through LM Studio;
+                                                        answers carry citations
+
+     3 morning                Safety and integration    Guardrails, trust levels, forget and the MCP
+                                                        server work
+
+     3                        UI, proof and rehearsal   Streamlit UI with the graph visual and meter;
+     afternoon                                          benchmark run complete; demo rehearsed
+                                                        twice; backup video recorded
+
+
+  Hardening tasks by day (about 3 to 4 hours in total; build the core first)
+
+          Day 1: namespaces on every node, idempotent ingestion with episode hashing, pinned
+          environment and make setup .
+          Day 2: pydantic-validated extractor output with one repair retry, the audit log,
+          property tests for supersession, and the RAG-only fallback.
+          Day 3: red-team set and guardrail report, MCP hardening, ablations with confidence
+          intervals, the README threat model, and the Hugging Face model card.
+
+  Before writing the OKF writer, read the OKF v0.2 spec in the
+  GoogleCloudPlatform/knowledge-catalog repository so file fields and link syntax are not
+  guessed.
+
+  Fallback. If the fine-tune slips, use prompt-based extraction and present the fine-tune as
+  an ablation.
+
+  Suggested repo layout
+
+
+
+
+                                                                                                   Page 10 of 13
+Engram: Final Project Brief
+
+
+
+
+     engram/
+          engram/
+            extract/          # extractor prompts and LM Studio client
+              graph/          # schema, store, supersede, trust
+              okf/            # OKF writer and reader
+              retrieve/       # bm25, dense, rerank, router
+              agent/          # LangGraph write and read flows
+              guardrails/     # pii, poisoning, rails config
+              api.py          # add, ask, forget
+            mcp_server.py
+          training/       # QLoRA notebook and data prep
+          eval/               # datasets, run_eval.py, results
+          app/                # streamlit_app.py
+          data/               # synthetic scam chats
+          Makefile            # make eval, make demo
+          README.md
+
+
+
+
+  Resume entry
+  Fill every bracketed number from your own benchmark runs, and leave a number out if
+  you did not measure it.
+
+  Title: Engram: Local Graph Memory Engine for AI Agents (OKF-native)
+
+          Built a local-first memory engine for LLM agents with LangGraph and LangChain that
+          stores knowledge as a temporal knowledge graph and Google Open Knowledge
+          Format (OKF) Markdown bundles, with cited answers and a visual retrieval trace.
+          Designed hybrid retrieval (BM25 + dense + cross-encoder reranking) with graph
+          traversal and a sufficient-context retry loop; raised judged accuracy from [X]% to
+          [Y]% over a RAG-only baseline on a [N]-question LongMemEval-S subset.
+          Fine-tuned a [model name] fact extractor with QLoRA (Hugging Face PEFT and TRL)
+          and served it locally through LM Studio; improved extraction F1 from [A] to [B].
+          Implemented guardrails including PII redaction, trust-level-based memory-poisoning
+          defense, schema validation and abstention, and exposed the engine as an MCP server
+          for Claude Desktop.
+
+  Skills line: Python, LangChain, LangGraph, Hugging Face (Transformers, PEFT, TRL), LM
+  Studio, RAG, knowledge graphs, Guardrails AI, MCP, Ragas, Streamlit.
+
+
+
+
+                                                                                          Page 11 of 13
+Engram: Final Project Brief
+
+
+
+
+  One-line version: Engram, a local graph-memory engine for AI agents that cites its
+  sources, handles changing facts and blocks memory poisoning (LangGraph, Hugging
+  Face, LM Studio).
+
+  Optional bullet, once the hardening is done: Evaluated guardrails on a 50-prompt red-
+  team set (adversarial and benign), blocking [P]% of attacks at [Q]% false positives, and
+  published the fine-tuned LoRA adapter with a model card on Hugging Face.
+
+
+  Submission checklist and risks
+  Checklist
+
+          Architecture diagram on one slide
+          README with setup steps, a demo GIF and a results table
+          One-command make eval that reproduces the benchmark table
+          Limitations slide
+          90-second backup demo video
+          Model and demo data pre-loaded for offline use
+          Resume bullets filled with measured numbers only
+          Public GitHub repo with a license
+
+  Hardening checklist
+
+          Threat model table copied into the README
+          Red-team set (25 adversarial, 25 benign) with block and false-positive rates
+          Ablation table and 95% confidence intervals
+          Audit log, namespaces and idempotent ingestion working
+          Pinned dependencies, make setup , .env.example , no secrets committed
+          MCP server limited to stdio or localhost, with confirmation on forget
+          Hugging Face model card for the LoRA adapter
+          Synthetic-data and DPDP note in the README
+          GitHub Actions running tests and the smoke eval
+
+  Risks and fallbacks
+
+
+
+
+                                                                                         Page 12 of 13
+Engram: Final Project Brief
+
+
+
+
+     Risk                                         Fallback
+
+     Fine-tune does not finish                    Prompt-based extractor; show the fine-tune as
+                                                  an ablation
+
+     LM Studio too slow on the demo laptop        Cached outputs and a seeded graph
+
+     Graph does not beat RAG on some              Report it honestly; lead with update and multi-
+     categories                                   hop questions
+
+     OKF spec details differ from assumptions     Read the v0.2 spec first; keep the writer in one
+                                                  small module
+
+
+  Sources (from web search results; open the pages before quoting figures)
+
+          Google Open Knowledge Format explainer, Analytics Vidhya
+          OKF launch coverage and repository reference, SEO-Day
+          Introducing the File Search Tool in Gemini API, Google
+          Agentic RAG, Google Research
+          AI memory benchmarks 2026, Mem0
+          Simple retrieval vs complex memory hierarchies, arXiv
+
+
+
+
+                                                                                             Page 13 of 13
+

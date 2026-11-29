@@ -1,0 +1,24 @@
+# Hooks run from the project's venv (installed by `make setup`) so versions match requirements-dev.txt.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        entry: ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: system
+        types: [python]
+      - id: detect-secrets
+        name: detect-secrets
+        entry: detect-secrets-hook --baseline .secrets.baseline
+        language: system
+        exclude: ^(requirements.*\.txt|docs/reference/.*)$
+      - id: no-large-files
+        name: block files > 1 MB
+        entry: python scripts/check_large_files.py
+        language: system
+        pass_filenames: true
