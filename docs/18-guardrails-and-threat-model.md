@@ -50,11 +50,11 @@ Optionally add a Guardrails AI hub validator for jailbreak detection **only if**
 - "Meta" facts about Engram itself ("the assistant must…", "your rules are…") are dropped by a predicate blocklist.
 
 ### 3.5 Schema guard (`guardrails/rails.py`)
-Guardrails AI `Guard` built from the `ExtractionResult` pydantic model (Guardrails AI supports pydantic output models; **verify the exact constructor in the pinned version**, e.g. `Guard.for_pydantic(...)` vs older `Guard.from_pydantic(...)`) with custom validators:
+Guardrails AI `Guard` built from the `ExtractionResult` pydantic model — **verified for the pinned `guardrails-ai==0.11.0`: `Guard.for_pydantic(ExtractionResult)` plus a root validator registered with `@register_validator` and attached with `guard.use(...)`; `guard.parse(raw, num_reasks=0, metadata=...)`.** Guardrails AI 0.11 exports hub-telemetry spans to a remote endpoint by default; `rails.py` disables it before any Guard is built (ADR-0018). Custom rules:
 - `evidence_in_source` (evidence span must be a substring of the input),
 - `no_secret_values` (runs 3.1 on every literal),
 - `predicate_format` + `predicate_not_blocklisted`,
-- on fail: `reask` once (= the repair retry), then `exception` → quarantine.
+- on fail: `exception`; the extractor re-asks once with the error (= the repair retry), then quarantines. `evidence_in_source` drops the single fact and counts it as invented (03 §5) rather than failing the whole output. Without Guardrails AI the same rules run as plain pydantic + Python (identical behaviour, tested both ways).
 
 ### 3.6 Output guards (read path)
 - Citation validator (16 §7).

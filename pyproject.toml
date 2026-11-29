@@ -38,6 +38,10 @@ check_untyped_defs = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+filterwarnings = [
+  "ignore::DeprecationWarning:guardrails.*",
+  "ignore::DeprecationWarning:opentelemetry.*",
+]
 markers = [
   "lmstudio: needs a running LM Studio server (set ENGRAM_LIVE=1)",
   "slow: slow tests",
