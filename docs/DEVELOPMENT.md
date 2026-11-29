@@ -94,7 +94,7 @@ See `.env.example` (every variable documented inline). Key ones: `LMSTUDIO_BASE_
 
 ## 8. Running on Colab (training)
 
-Open `training/qlora_extractor.ipynb` (to create) → runtime T4 → upload `training/data/train.jsonl`/`val.jsonl` (or pull from HF) → `pip install -r requirements-train.txt` → run all. Details in `training/README.md` and doc 09.
+Open `training/qlora_extractor.ipynb` → runtime T4 → run all (it clones the repo, which includes `train.jsonl`/`val.jsonl`, and installs `requirements-colab.txt`, keeping Colab's torch). Details in `training/README.md` and doc 09.
 
 ## 9. Offline / no-GPU development
 
