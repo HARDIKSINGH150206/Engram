@@ -1,0 +1,30 @@
+{
+ "extractor": {
+  "model": "qwen2.5-1.5b-instruct",
+  "prompt_tps": 948.2,
+  "gen_tps": 94.6
+ },
+ "answerer": {
+  "model": "qwen2.5-7b-instruct",
+  "prompt_tps": 142.7,
+  "gen_tps": 18.4
+ },
+ "projection": {
+  "100": {
+   "tokens": 11983320,
+   "episodes": 35179,
+   "hours": 15.91
+  },
+  "60": {
+   "tokens": 7162996,
+   "episodes": 20938,
+   "hours": 9.48
+  },
+  "40": {
+   "tokens": 4638535,
+   "episodes": 13559,
+   "hours": 6.14
+  }
+ },
+ "decided_n": 40
+}
