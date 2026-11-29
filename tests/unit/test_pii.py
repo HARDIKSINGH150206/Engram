@@ -94,3 +94,11 @@ def test_placeholders_numbered_left_to_right() -> None:
 def test_contains_raw_pii() -> None:
     assert pii.contains_raw_pii("call 98765 43210") == ["PHONE_NUMBER"]
     assert pii.contains_raw_pii("call <PHONE_1>") == []
+
+
+def test_output_guard_only_redacts_pii_not_in_evidence() -> None:
+    ev = "[ep_x] Caller phone number +91 00000 22222."
+    ok, leaked = pii.redact_unseen("He uses +91 00000 22222 [ep_x]", ev)
+    assert "+91 00000 22222" in ok and leaked == []
+    bad, leaked = pii.redact_unseen("Her number is +91 98765 43210", ev)
+    assert "98765" not in bad and leaked == ["PHONE_NUMBER"]

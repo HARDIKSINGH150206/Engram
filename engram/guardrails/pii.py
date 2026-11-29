@@ -320,3 +320,19 @@ def contains_raw_pii(text: str) -> list[str]:
     """Labels of any raw (unredacted) PII left in ``text`` (used by the answer output guard and
     the no-trace tests)."""
     return sorted({s.label for s in _find_pii(text, "regex")})
+
+
+def redact_unseen(
+    text: str, allowed_context: str, *, engine: str = "regex"
+) -> tuple[str, list[str]]:
+    """Output guard (docs/18 §3.6): replace PII in an answer that does not appear in the evidence
+    the model was given. Values that are in the (already redacted) evidence are allowed through."""
+    spans = _find_pii(text, engine)
+    out, labels = text, []
+    for s in sorted(spans, key=lambda x: x.start, reverse=True):
+        value = text[s.start : s.end]
+        if value in allowed_context:
+            continue
+        labels.append(s.label)
+        out = out[: s.start] + f"<{_short(s.label)}>" + out[s.end :]
+    return out, sorted(set(labels))
