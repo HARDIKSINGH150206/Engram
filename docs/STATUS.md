@@ -64,3 +64,4 @@
 - 2026-11-29 — `scripts/review_gold.py`: resumable terminal review of the 87 gold drafts with schema/predicate/evidence validation.
 - 2026-11-30 — `scripts/prefix_gold.py`: bulk template corrections of the gold drafts (46/87 changed, all re-validated) → `gold_test_prefixed.jsonl` for review.
 - 2026-11-30 — QLoRA adapter (Colab T4, fp16; eval loss 0.026 → 0.017 → 0.015 at steps 50/100/146, best = final) merged to fp16 (`training/out/merged`, 2.9 GB; CPU sanity check: valid JSON, copies teacher conventions). GGUF conversion not yet run: llama.cpp clone/build needs the user's approval; `training/to_gguf.sh` prepared. `gold_test.jsonl` exists but all 87 were accepted unedited, so known teacher errors remain (not hand-corrected yet).
+- 2026-11-30 — `review_gold.py --only` re-reviews selected gold ids without touching the other decisions.
