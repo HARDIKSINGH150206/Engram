@@ -18,10 +18,14 @@ NS ?= scamshield
 help:  ## list targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
+# CPU-only torch wheels on Linux (the app never needs CUDA torch; see docs/11 §3).
+TORCH_INDEX ?= --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+
 setup:  ## create venv, install pinned deps, spaCy model, pre-commit
-	$(PYBOOT) -m venv .venv
+	@if command -v uv >/dev/null 2>&1; then uv venv --python 3.11 .venv; else $(PYBOOT) -m venv .venv; fi
+	$(PY) -m ensurepip --upgrade >/dev/null 2>&1 || true
 	$(PY) -m pip install -U pip uv
-	$(BIN)/uv pip install --python $(PY) -r requirements.txt -r requirements-dev.txt
+	$(BIN)/uv pip install --python $(PY) -r requirements.txt -r requirements-dev.txt $(TORCH_INDEX)
 	$(PY) -m spacy download en_core_web_sm
 	$(BIN)/pre-commit install
 	@test -f .env || cp .env.example .env
