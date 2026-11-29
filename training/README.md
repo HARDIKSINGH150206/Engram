@@ -15,7 +15,8 @@ Committed: `data/train.jsonl`, `data/val.jsonl` (ADR-0023), `data/gold_test.json
 ## Training stack on Colab (ADR-0024)
 
 - **Pins** (resolved together in `requirements-train.txt`): trl 1.19.0, transformers 5.24.1, peft 0.22.0, bitsandbytes 0.50.2, accelerate 1.16.0, datasets 5.2.0. Checked on Python 3.11 and 3.13 (Colab).
-- **Colab installs `requirements-colab.txt`**, the same six pins **without torch**. Colab's preinstalled torch (≥ 2.6 required) and its matching torchvision/torchaudio stay as they are; installing the full lock would pull torch 2.15 + CUDA 13 (several GB) and leave Colab's torchaudio mismatched. torchaudio is not needed for training.
+- **Colab installs `requirements-colab.txt`**, the same six pins **without torch**. Colab's preinstalled torch (≥ 2.6 required) stays as it is; installing the full lock would pull torch 2.15 + CUDA 13 (several GB).
+- **The install cell first runs `!pip uninstall -y torchaudio`.** Colab's preinstalled torchaudio can be built for a different CUDA than its torch (seen: 13.0 vs 13.2), and transformers/peft import it when present, so `train.py` fails at import. torchaudio is not needed for training.
 - **API changes in this stack** that break older recipes: `SFTConfig(warmup_ratio=…)` → removed (TypeError); `train.py` computes an integer `warmup_steps` from the ratio (5 of 146 steps for 1,156 rows). Also `max_seq_length` → `max_length`, `SFTTrainer(tokenizer=…)` → `processing_class=…`, `evaluation_strategy` → `eval_strategy`, `from_pretrained(torch_dtype=…)` → `dtype=…`. `packing=False` and `completion_only_loss=True` are unchanged.
 - After a fix is pushed, re-clone in Colab (`!rm -rf Engram` first) so the notebook picks it up.
 - Changing a pin: edit `requirements-train.in` → `make lock` → copy the six versions into `requirements-colab.txt` (a unit test fails if they drift).

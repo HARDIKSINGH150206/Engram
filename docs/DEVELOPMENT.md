@@ -94,7 +94,7 @@ See `.env.example` (every variable documented inline). Key ones: `LMSTUDIO_BASE_
 
 ## 8. Running on Colab (training)
 
-Open `training/qlora_extractor.ipynb` → runtime T4 → run all (it clones the repo, which includes `train.jsonl`/`val.jsonl`, and installs `requirements-colab.txt`, keeping Colab's torch). Details in `training/README.md` and doc 09.
+Open `training/qlora_extractor.ipynb` → runtime T4 → run all (it clones the repo, which includes `train.jsonl`/`val.jsonl`, and installs `requirements-colab.txt`, keeping Colab's torch; it uninstalls Colab's mismatched torchaudio first, ADR-0024). Details in `training/README.md` and doc 09.
 
 ## 9. Offline / no-GPU development
 
