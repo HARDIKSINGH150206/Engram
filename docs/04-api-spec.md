@@ -163,13 +163,13 @@ All raise subclasses of `EngramError`: `NamespaceError`, `ValidationError` (inpu
 
 ## 2. HTTP API (`engram/http.py`)
 
-FastAPI, bound to `127.0.0.1:8000` only (`ENGRAM_HTTP_HOST` cannot be `0.0.0.0` unless `ENGRAM_ALLOW_REMOTE=1`, which is never set in this project). No auth (single-user, local; auth is cut).
+FastAPI, bound to `127.0.0.1:8000` only (`python -m engram.http` refuses non-loopback hosts; `source_type=manual` is rejected so trust can't be raised over HTTP) (`ENGRAM_HTTP_HOST` cannot be `0.0.0.0` unless `ENGRAM_ALLOW_REMOTE=1`, which is never set in this project). No auth (single-user, local; auth is cut).
 
 | Method | Path | Body / query | Returns |
 |---|---|---|---|
 | GET | `/health` | — | `HealthView` |
 | POST | `/v1/{ns}/add` | `{text, source_type?, source_id?, speaker?, occurred_at?}` | `AddResult` |
-| POST | `/v1/{ns}/documents` | multipart file | `list[AddResult]` |
+| POST | `/v1/{ns}/documents` | `{text, source_id?}` (JSON; multipart would need `python-multipart`, not pinned) | `list[AddResult]` |
 | POST | `/v1/{ns}/ask` | `{question, as_of?, mode?}` | `AskResult` |
 | GET | `/v1/{ns}/facts` | `entity?, predicate?, as_of?, include_history?, limit?` | `list[FactView]` |
 | GET | `/v1/{ns}/history/{id}` | — | `list[FactView]` |
