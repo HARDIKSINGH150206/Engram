@@ -236,3 +236,34 @@ def test_relates_to_projection_follows_current_fact(store, ns, t0) -> None:
     rel = store.list_edges(ns, type_=EdgeType.RELATES_TO, src=caller.id)
     assert [(e.dst, e.label) for e in rel] == [(cell.id, "claims_affiliation")]
     assert ids.edge_id("RELATES_TO", caller.id, cell.id, "claims_affiliation") == rel[0].id
+
+
+def test_same_instant_lower_trust_contradiction_conflicts(store, ns, t0) -> None:
+    user = make_entity(ns, "User")
+    store.upsert_entity(ns, user)
+    sup = Superseder(store)
+    mine = _f(
+        store,
+        ns,
+        user,
+        "lives_in",
+        "Pune",
+        t0,
+        trust=Trust.USER_CONFIRMED,
+        source_type=SourceType.MANUAL,
+    )
+    doc = _f(
+        store,
+        ns,
+        user,
+        "lives_in",
+        "Delhi",
+        t0,
+        trust=Trust.UNTRUSTED,
+        source_type=SourceType.DOCUMENT,
+        src="doc",
+    )
+    with store.transaction():
+        sup.apply(ns, mine)
+        out = sup.apply(ns, doc)
+    assert out.action == "conflicted" and out.conflicting_with == mine.id
