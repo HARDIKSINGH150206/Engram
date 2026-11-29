@@ -19,6 +19,7 @@ from typing import Any
 
 from langgraph.graph import END, START, StateGraph
 
+from engram.agent import citations
 from engram.agent.state import ReadState
 from engram.config import Settings
 from engram.errors import LMUnavailable
@@ -32,7 +33,6 @@ from engram.models import (
     AblationFlags,
     AskResult,
     Candidate,
-    Citation,
     EvidenceItem,
     Meter,
     QueryPlan,
@@ -49,9 +49,7 @@ from engram.retrieve.rerank import Reranker, blend, pack, rerank
 
 LOG = logging.getLogger("engram.read")
 
-CITE_RE = re.compile(r"\[((?:ep|fa)_[0-9a-f]{16})\]")
 _EV_PREFIX = re.compile(r"^\[ep_[0-9a-f]{16}\]\s*")
-IDK_RE = re.compile(r"\bi (?:don'?t|do not) know\b", re.I)
 _MENTION_RE = re.compile(
     r"\+91[\s-]?[\d•]{5}[\s-]?[\d•]{3,5}|[\w.-]+@[a-z]+|\b[A-Z][a-z]+(?: [A-Z][a-z]+)*\b"
 )
@@ -87,17 +85,6 @@ _Q_STOP = {
     "Was",
     "Were",
 }
-
-
-def _keep_citations(sentence: str, ok: set[str]) -> str:
-    def sub(m: re.Match[str]) -> str:
-        return m.group(0) if m.group(1) in ok else ""
-
-    return CITE_RE.sub(sub, sentence).strip()
-
-
-def _sentences(text: str) -> list[str]:
-    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\[])", text.strip()) if s.strip()]
 
 
 class ReadPipeline:
@@ -649,86 +636,27 @@ class ReadPipeline:
     def n_validate_citations(self, s: ReadState) -> dict[str, Any]:
         """Every cited id must exist in this namespace *and* be in the evidence (docs/16 §7)."""
         t0 = time.perf_counter()
-        ns, ans = s["ns"], s.get("answer", "")
-        ev = s.get("evidence", [])
-        allowed_eps = {e.ref_id for e in ev}
-        ev_fact_eps = {e.node_id: e.ref_id for e in ev if e.node_id.startswith("fa_")}
-        if IDK_RE.search(ans) and not CITE_RE.search(ans):
-            return {
-                "abstained": True,
-                "abstain_reason": "insufficient_evidence",
-                "answer": "I don't know.",
-                "trace": self._trace(s, "validate_citations", t0, idk=True),
-            }
-        valid: dict[str, set[str]] = {}
-        invalid: list[str] = []
-        kept_sentences: list[str] = []
-        strict_fail = False
-        for sent in _sentences(ans) or [ans]:
-            ids = CITE_RE.findall(sent)
-            ok_here = []
-            for cid in ids:
-                ep = ev_fact_eps.get(cid) if cid.startswith("fa_") else cid
-                if ep and ep in allowed_eps and self.store.has_episode(ns, ep):
-                    ok_here.append(cid)
-                    valid.setdefault(ep, set())
-                    if cid.startswith("fa_"):
-                        valid[ep].add(cid)
-                else:
-                    invalid.append(cid)
-            if ids and not ok_here:
-                strict_fail = True
-                continue
-            kept_sentences.append(_keep_citations(sent, set(ok_here)))
-        warnings = list(s.get("warnings", []))
-        if not valid:
-            return {
-                "abstained": True,
-                "abstain_reason": "invalid_citation",
-                "answer": "I don't know.",
-                "trace": self._trace(s, "validate_citations", t0, valid=0, invalid=invalid),
-            }
-        if strict_fail and self.settings.strict_citations:
-            return {
-                "abstained": True,
-                "abstain_reason": "invalid_citation",
-                "answer": "I don't know.",
-                "trace": self._trace(s, "validate_citations", t0, strict=True, invalid=invalid),
-            }
-        if invalid:
-            warnings.append(f"removed {len(invalid)} citation(s) not present in the evidence")
-        answer = " ".join(kept_sentences).strip() if invalid or strict_fail else ans
-        if pii.contains_raw_pii(answer):
-            answer = pii.redact(
-                answer, owner="user", hmac_key=self.settings.engram_id_hmac_key
-            ).text
-            warnings.append("answer PII redacted by output guard")
-        # facts cited implicitly through their source episode
-        for e in ev:
-            if e.ref_id in valid and e.node_id.startswith("fa_"):
-                valid[e.ref_id].add(e.node_id)
-        citations = []
-        for ep_id in valid:
-            ep = self.store.get_episode(ns, ep_id)
-            snippet = indexable(ep.text_redacted)[: self.settings.snippet_chars]
-            citations.append(
-                Citation(
-                    episode_id=ep_id,
-                    fact_ids=sorted(valid[ep_id]),
-                    snippet=snippet,
-                    occurred_at=ep.occurred_at,
-                )
-            )
-        citations.sort(key=lambda c: (c.occurred_at, c.episode_id))
-        return {
-            "answer": answer,
-            "citations": citations,
-            "abstained": False,
-            "warnings": warnings,
+        chk = citations.validate(
+            self.store,
+            s["ns"],
+            s.get("answer", ""),
+            s.get("evidence", []),
+            strict=self.settings.strict_citations,
+            hmac_key=self.settings.engram_id_hmac_key,
+            snippet_chars=self.settings.snippet_chars,
+        )
+        out: dict[str, Any] = {
+            "answer": chk.answer,
+            "citations": chk.citations,
+            "abstained": chk.abstained,
+            "warnings": [*s.get("warnings", []), *chk.warnings],
             "trace": self._trace(
-                s, "validate_citations", t0, valid=len(citations), invalid=invalid
+                s, "validate_citations", t0, valid=len(chk.citations), invalid=chk.invalid
             ),
         }
+        if chk.abstained:
+            out["abstain_reason"] = chk.abstain_reason
+        return out
 
     def n_abstain(self, s: ReadState) -> dict[str, Any]:
         reason = s.get("abstain_reason") or "insufficient_evidence"
