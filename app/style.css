@@ -1,0 +1,7 @@
+/* Stage readability (docs/06 §6): 18 px base, high contrast. */
+html, body, [class*="css"] { font-size: 18px; }
+.stChatMessage, .stMarkdown p { line-height: 1.45; }
+footer { visibility: hidden; }
+.engram-footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 4px 16px;
+  background: #fff8e1; color: #333; font-size: 14px; text-align: center;
+  border-top: 1px solid #f0c36d; z-index: 1000; }
