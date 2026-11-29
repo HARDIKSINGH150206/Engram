@@ -36,6 +36,8 @@ engram/                              # repo root
 │   ├── http.py                      # FastAPI wrapper, 127.0.0.1 only    (stub)
 │   ├── mcp_server.py                # MCP stdio server (docs/19)         (stub)
 │   ├── audit.py                     # append-only audit writer/reader    (stub)
+│   ├── models.py                    # API result types (AddResult, AskResult, …)
+│   ├── errors.py                    # EngramError hierarchy (docs/04 §1)
 │   ├── extract/
 │   │   ├── lmstudio.py              # OpenAI-compatible client, retries  (stub)
 │   │   ├── extractor.py             # prompt-only + fine-tuned modes     (stub)
