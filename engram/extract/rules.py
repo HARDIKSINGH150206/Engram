@@ -40,7 +40,7 @@ _ASK_ITEMS = {
     "cvv": "CVV",
     "pin": "PIN",
     "aadhaar": "Aadhaar number",
-    "password": "password",
+    "password": "password",  # pragma: allowlist secret
     "account number": "account number",
     "bank details": "bank details",
     "pan": "PAN",
