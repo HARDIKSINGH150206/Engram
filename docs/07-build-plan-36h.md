@@ -54,11 +54,11 @@ H34─ H36  Phase 5  Rehearse ×2, backup video, submit
 |---|---|---|
 | H8 | `extract/lmstudio.py` (timeouts, retries, JSON schema mode) + `extract/extractor.py` **prompt-only** mode with pydantic validation + one repair retry + evidence-substring check. | Extracts day1 into valid facts. |
 | H9 | `agent/write_graph.py` LangGraph: normalize→hash→guard(stub)→extract→resolve→supersede→write→audit. | Ingest day1–3: identity change supersedes. |
-| H10 | **Start QLoRA on Colab** (labels ready; `training/qlora_extractor.ipynb`). Hold out 150 gold examples. | Training running. |
+| H10 | **Start QLoRA on Colab** (labels ready; `training/qlora_extractor.ipynb`). Hold out the gold examples (87 after ADR-0023). | Training running. |
 | H10 | `retrieve/graph_walk.py` (entity linking, k-hop ego, PPR, valid-time filter) and `retrieve/router.py`. | Multi-hop toy query returns the right fact. |
 | H11.5 | `agent/read_graph.py`: route→seed→expand→rerank→sufficiency→(retry once)→answer→citation-validate→abstain. | Scam questions answered with citations. |
 | H12.5 | `api.py` + CLI + FastAPI wrapper. Audit-backed `why`. | `python -m engram ask …` works. |
-| H13 | Merge LoRA → GGUF → load in LM Studio (09 §6). Run extractor eval: F1 + invented-fact rate, fine-tuned vs prompt-only on the 150 held-out. | Table in `eval/results/extractor.md`. **Pick the eval extractor.** |
+| H13 | Merge LoRA → GGUF → load in LM Studio (09 §6). Run extractor eval: F1 + invented-fact rate, fine-tuned vs prompt-only on the 87 held-out gold (ADR-0023). | Table in `eval/results/extractor.md`. **Pick the eval extractor.** |
 | H14 | `eval/systems/okf_only.py` (link-following agent over OKF files) and `eval/systems/engram.py`; `eval/run_eval.py` skeleton with caching; RAG-only fallback on LM failure. | 5-question smoke on all 3 systems. |
 | H15 | **Core gate** (PHASES P2). Commit, tag `v0.1-core`. | Golden path beats 2–4 work from CLI. |
 | H15.5 | **Launch overnight ingest**: `make eval-ingest` (all eval namespaces, extraction cached by episode hash). | Running; ETA logged in STATUS. |
