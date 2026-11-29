@@ -11,7 +11,7 @@ import re
 import unicodedata
 from datetime import UTC, datetime
 from enum import IntEnum, StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
@@ -235,7 +235,7 @@ class ExtractedFact(_Model):
 
     @field_validator("predicate", mode="before")
     @classmethod
-    def _lower(cls, v: object) -> object:
+    def _lower(cls, v: Any) -> Any:
         return v.strip().lower() if isinstance(v, str) else v
 
 
