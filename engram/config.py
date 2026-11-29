@@ -96,6 +96,10 @@ class Settings(BaseSettings):
     blend_ppr: float = 0.2
     blend_rrf: float = 0.1
     snippet_chars: int = 240
+    router_llm: bool = False  # one cheap LLM call when no routing rule fires (docs/16 §2)
+    query_entities_llm: bool = False  # extractor "query mode" for entity linking (docs/16 §3)
+    sufficiency_llm: bool = True  # LLM yes/no when the rule gate says insufficient (docs/16 §6)
+    strict_citations: bool = True  # abstain if a cited sentence loses all its citations
 
     # ---- Guardrails (docs/18) ----
     engram_id_hmac_key: str = "change-me-to-a-random-string"
