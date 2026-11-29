@@ -82,10 +82,11 @@ class LMStudioClient:
 
     name = "lmstudio"
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, *, label: str = "LM Studio") -> None:
         from openai import OpenAI
 
         self.settings = settings
+        self.label = label  # who we are talking to, for error messages ("LM Studio", "teacher")
         self._client = OpenAI(
             base_url=settings.lmstudio_base_url,
             api_key=settings.lmstudio_api_key,
@@ -147,14 +148,17 @@ class LMStudioClient:
             except openai.BadRequestError:
                 if fmt is None or fmt.get("type") != "json_schema":
                     raise
-                # Older LM Studio builds reject json_schema: degrade to json_object once.
-                LOG.warning("LM Studio rejected json_schema; falling back to json_object")
+                # Older LM Studio builds (and hosted endpoints with schema-size limits) reject
+                # json_schema: degrade to json_object once.
+                LOG.warning("%s rejected json_schema; falling back to json_object", self.label)
                 self._schema_supported = False
                 resp = _call(self._response_format(json_schema))
         except RetryError as exc:
-            raise LMUnavailable(f"{task}: LM Studio unreachable after retries") from exc
+            last = exc.last_attempt.exception()
+            attempts = exc.last_attempt.attempt_number
+            raise self._unavailable(task, last, f"after {attempts} attempts") from (last or exc)
         except (openai.APIError, OSError) as exc:
-            raise LMUnavailable(f"{task}: {type(exc).__name__}: {exc}") from exc
+            raise self._unavailable(task, exc, "") from exc
         ms = int((time.perf_counter() - t0) * 1000)
         text = resp.choices[0].message.content or ""
         usage = getattr(resp, "usage", None)
@@ -164,13 +168,70 @@ class LMStudioClient:
             LOG.info("llm task=%s model=%s in=%s out=%s ms=%s", task, mdl, tin, tout, ms)
         return LLMResponse(text=text, tokens_in=tin, tokens_out=tout, latency_ms=ms, model=mdl)
 
+    def _unavailable(self, task: str, exc: BaseException | None, when: str) -> LMUnavailable:
+        """Build an error that names the endpoint, the HTTP status and the real cause."""
+        return describe_failure(
+            task,
+            exc,
+            label=self.label,
+            base_url=self.settings.lmstudio_base_url,
+            when=when,
+            secret=self.settings.lmstudio_api_key,
+        )
+
     def list_models(self) -> list[str]:
         import openai
 
         try:
             return sorted(m.id for m in self._client.models.list().data)
         except (openai.APIError, OSError) as exc:
-            raise LMUnavailable(str(exc)) from exc
+            raise self._unavailable("list_models", exc, "") from exc
+
+
+_MAX_DETAIL = 300
+
+
+def describe_failure(
+    task: str,
+    exc: BaseException | None,
+    *,
+    label: str,
+    base_url: str,
+    when: str = "",
+    secret: str = "",
+) -> LMUnavailable:
+    """Turn an ``openai`` exception into an :class:`LMUnavailable` that reports the real cause.
+
+    Distinguishes "could not connect" from an HTTP error (404 unknown model, 401/403 auth,
+    429 rate limit, 5xx overload), includes the HTTP status, and never includes the API key.
+    """
+    import openai
+
+    status: int | None = None
+    if exc is None:
+        kind = "unknown error"
+    elif isinstance(exc, openai.APITimeoutError):
+        kind = "timed out"
+    elif isinstance(exc, openai.APIConnectionError):
+        kind = "unreachable (connection failed)"
+    elif isinstance(exc, openai.APIStatusError):
+        status = exc.status_code
+        kind = f"HTTP {status} {type(exc).__name__}"
+    else:
+        kind = type(exc).__name__
+    detail = " ".join(str(exc).split())[:_MAX_DETAIL] if exc is not None else ""
+    if secret and len(secret) >= 8:
+        detail = detail.replace(secret, "<redacted>")
+    retryable = (
+        (status is None and isinstance(exc, (openai.APITimeoutError, openai.APIConnectionError)))
+        or status in (408, 409, 429)
+        or (status is not None and status >= 500)
+    )
+    where = f"{label} at {base_url}"
+    msg = (
+        f"{task}: {where} {kind}" + (f" {when}" if when else "") + (f": {detail}" if detail else "")
+    )
+    return LMUnavailable(msg, status_code=status, retryable=bool(retryable))
 
 
 def get_llm(settings: Settings) -> LLM:

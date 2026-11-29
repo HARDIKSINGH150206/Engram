@@ -73,6 +73,7 @@ Plus **150 held-out gold** examples generated the same way with different seeds 
 4. Normalize predicates to the core vocabulary with a synonym map (`training/predicate_map.yaml`).
 5. Write chat-format SFT records: `{"messages":[{"role":"system",...},{"role":"user",...},{"role":"assistant","content": json}]}`.
 6. `eval/check_disjoint.py` runs over the output.
+7. **Hosted-teacher robustness (ADR-0022):** requests are paced (`TEACHER_RPM`), 429/5xx/timeouts back off exponentially (honouring the provider's retry delay, capped by `TEACHER_BACKOFF_MAX_S`, abandoned after `TEACHER_MAX_WAIT_S`), daily-quota 429s and 400/401/403/404 stop at once with the HTTP status in the message. Every finished input is appended to `training/data/labels_checkpoint.jsonl` (gold: `gold_checkpoint.jsonl`), so rerunning the same command resumes; `--fresh` starts over. Smoke-test with `--limit 5` first (the full run reuses those labels). Hosted endpoints get `json_object` output (`TEACHER_RESPONSE_FORMAT`) because large JSON schemas are rejected (Gemini: HTTP 400 "too many states").
 
 ## 5. QLoRA training (`training/qlora_extractor.ipynb` + `training/train.py`)
 
