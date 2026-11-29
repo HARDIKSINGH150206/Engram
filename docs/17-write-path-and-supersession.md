@@ -41,16 +41,17 @@ Identity changes are **facts, not new entities**: "I'm now Inspector Vikram Sing
 Given new fact `n` with key `K = (ns, subject_id, predicate, qualifier)`:
 
 1. **Multi-valued predicate** → never supersede. If an identical `(K, object_key)` active fact exists → corroborate (03 §6). Else insert.
-2. **Single-valued predicate**, find the open fact `o` with key `K` (at most one, invariant):
-   - none → insert `n` as active.
-   - `o.object_key == n.object_key` → corroborate `o`, no new active fact.
-   - different object → go to the **trust gate** (§5).
-3. Gate passes and `n.valid_from ≥ o.valid_from` → set `o.valid_to = n.valid_from`, `o.status = superseded`, insert `n` active, add edge `n -SUPERSEDES-> o`. Audit `superseded`.
-4. Gate passes and `n.valid_from < o.valid_from` (out-of-order, older info arrived late) → insert `n` with `valid_to = o.valid_from`, `status = superseded`, add `o -SUPERSEDES-> n`. If there is an older closed fact whose interval contains `n.valid_from`, split intervals so they tile (see property 2). Audit `inserted_historical`.
-5. Same `valid_from` (same timestamp) and different object → prefer higher trust, then higher confidence, then later `recorded_at`.
+2. **Single-valued predicate.** The *timeline* of `K` is every fact with status `active | superseded | forgotten`, ordered by `(valid_from, trust, recorded_at, id)`. Place `n` in that order; let `p` be the nearest non-forgotten fact before it and `s` the nearest non-forgotten fact after it.
+   - `p.object_key == n.object_key` → corroborate `p` (DERIVED_FROM edge to the new episode, labelled with the observation time), no new fact.
+   - otherwise → **trust gate** (§5) on both neighbours: `n` may close `p` only if `n.trust ≥ p.trust`, and `s` may close `n` only if `s.trust ≥ n.trust`. A failure on either side → `n` is conflicted against that neighbour.
+3. Gate passes → insert `n`, then **recompute the timeline**: each fact's `valid_to` = the next fact's `valid_from` (last one open), status `superseded` except the last (`active`); forgotten facts keep `forgotten`. `SUPERSEDES` edges are rebuilt between consecutive facts (newer → older). Audit `superseded` when an active fact was closed, `inserted_historical` when `n` landed before the end (out-of-order arrival), else `inserted`.
+4. **Split on late contradiction:** if `p` was corroborated by observations later than `n.valid_from`, the earliest such observation is split off into its own fact (id from its episode) placed after `n`, so `A(d1) B(d2) A(d3)` gives the same history regardless of arrival order.
+5. Same `valid_from` and different object → the ordering key prefers higher trust, then later `recorded_at` as the surviving (later) fact; the loser gets a zero-length interval. Confidence is *not* a tie-breaker because corroboration changes it after insertion, which would silently reorder the timeline.
 6. After any change, recompute `RELATES_TO` projection edges for the subject.
 
-**Negations / retractions:** "I don't live in Delhi anymore" without a new city → close the open `lives_in Delhi` fact (`valid_to = episode time`) with no successor. Extractor emits predicate `lives_in` with object `"<none>"` and `confidence`; supersede treats `<none>` as a closing marker and does not create an active fact.
+This formulation reduces to "close the open fact" in the common in-order case and makes invariant 4 (10 §4) hold for out-of-order arrivals too (ADR-0016).
+
+**Negations / retractions:** "I don't live in Delhi anymore" without a new city → close the open `lives_in Delhi` fact (`valid_to = episode time`) with no successor. Extractor emits predicate `lives_in` with object `"<none>"`; it is stored as a *retraction fact* that takes part in the timeline (so arrival order does not matter) but is never retrieved or rendered as a value. A retraction with nothing before it is a no-op.
 
 ## 5. Trust gate (`graph/trust.py`)
 
@@ -60,6 +61,8 @@ def can_supersede(new: Fact, old: Fact) -> GateDecision:
         return GateDecision.ALLOW
     return GateDecision.CONFLICT  # never silently overwrite higher trust
 ```
+
+The gate is applied to whichever pair would be in a closing relation (§4 step 2): `can_supersede(n, p)` and `can_supersede(s, n)`.
 
 Additional rules:
 
