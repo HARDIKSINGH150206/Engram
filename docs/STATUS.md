@@ -9,7 +9,7 @@
 - **Next task (needs the laptop + LM Studio, Hardik):**
   1. ~~Load models, `make health`~~ done (LM Studio on port 1235).
   2. ~~`make bench`~~ done: N=40 (table below).
-  3. ~~Teacher labels~~ done with the local teacher (Qwen2.5-7B, `--local`): 1,284/1,500 kept → `train.jsonl` 1,156 / `val.jsonl` 128; `make disjoint` passes; gold drafts → `training/data/gold_test_raw.jsonl` (87 after dropping training overlap, ADR-0023). `train.jsonl`/`val.jsonl` committed for Colab. **Next:** hand-correct 87 → `training/data/gold_test.jsonl`; QLoRA on Colab (`training/qlora_extractor.ipynb`); merge → GGUF; `python eval/eval_extractor.py --models prompt=…,qlora=engram-extractor` (Table 5). If it slips: prompt-only extractor, fine-tune as ablation.
+  3. ~~Teacher labels~~ done with the local teacher (Qwen2.5-7B, `--local`): 1,284/1,500 kept → `train.jsonl` 1,156 / `val.jsonl` 128; `make disjoint` passes; gold drafts → `training/data/gold_test_raw.jsonl` (87 after dropping training overlap, ADR-0023). `train.jsonl`/`val.jsonl` committed for Colab. **Next:** hand-correct 87 with `python scripts/review_gold.py` → `training/data/gold_test.jsonl`; QLoRA on Colab (`training/qlora_extractor.ipynb`); merge → GGUF; `python eval/eval_extractor.py --models prompt=…,qlora=engram-extractor` (Table 5). If it slips: prompt-only extractor, fine-tune as ablation.
   4. `make eval-ingest` overnight → `make eval-answer` → load judge → `make eval-judge` → `make eval-report`; `make ablate`; hand-check 20 judgments → `eval/results/judge_audit.md`.
   5. `make redteam LIVE=1`; `make demo-seed && make demo-cache`; record GIF + 90-s video; rehearse ×2 (once offline).
 - **Blockers:** Q12 HF username still open.
@@ -61,3 +61,4 @@
 - 2026-11-29 — Colab `train.py` TypeError (`warmup_ratio` removed in trl 1.x): integer `warmup_steps`, SFTConfig kwargs checked against trl 1.19 / transformers 5.24 on Python 3.13 (CPU smoke run trained 2 steps), new `requirements-colab.txt` without torch (ADR-0024).
 - 2026-11-29 — Colab T4 bf16 crash in trl's chunked log-prob backward: precision now from compute capability (fp16 on T4, bf16 on 8.0+), chunked kernel forced to fp32 upcast below 8.0 (ADR-0025).
 - 2026-11-29 — T4 optimizer-step crash (GradScaler on bf16 params): trl 1.19 casts quantized models' trainable params to bf16 in `SFTTrainer.__init__`; `train.py` now wraps with `get_peft_model` itself, restores trainable params to fp32 on fp16 GPUs, and checks dtypes after wrapping and before `train()` (ADR-0025 follow-up).
+- 2026-11-29 — `scripts/review_gold.py`: resumable terminal review of the 87 gold drafts with schema/predicate/evidence validation.
