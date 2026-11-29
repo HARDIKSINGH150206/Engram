@@ -12,6 +12,12 @@ flags. ``torch.cuda.is_bf16_supported()`` is *not* used bare: its default ``incl
 returns True on a T4, which then crashes trl's chunked log-prob kernel in backward. On pre-Ampere
 GPUs that kernel is also switched to its fp32-upcast matmul path.
 
+Trainable dtypes (ADR-0025): trl 1.19's ``SFTTrainer.__init__`` casts every trainable parameter of
+a quantized model to bf16, whatever the GPU or ``fp16=True``. On fp16 GPUs the fp16 GradScaler
+then fails at the first optimizer step (``_amp_foreach_non_finite_check_and_unscale_cuda`` not
+implemented for BFloat16). We wrap the model with ``get_peft_model`` ourselves, check dtypes,
+and after the trainer is built restore the trainable (LoRA) params to fp32 and check again.
+
 Records are TRL *prompt/completion* conversations, so the loss is on the assistant completion
 only (``completion_only_loss``; Qwen2.5's chat template has no generation markers, which
 ``assistant_only_loss`` would need).
@@ -76,6 +82,52 @@ def avoid_fp32_out_matmul(kernel_module: Any, capability: tuple[int, int]) -> bo
     return True
 
 
+def check_param_dtypes(model: Any, bf16_gpu: bool, stage: str) -> set[str]:
+    """Log the dtypes of trainable params; raise if the dtypes cannot train on this GPU.
+
+    On a GPU without bf16 (fp16 run): no parameter or buffer may be bf16, and every trainable
+    parameter must be fp32 (the fp16 GradScaler cannot unscale fp16/bf16 gradients). On bf16
+    GPUs only the presence of trainable params is checked (trl keeps QLoRA adapters in bf16
+    there on purpose). Returns the set of trainable dtypes.
+    """
+    import torch
+
+    named = list(model.named_parameters())
+    trainable = {str(p.dtype).removeprefix("torch.") for _, p in named if p.requires_grad}
+    LOG.info("%s: trainable param dtypes %s", stage, sorted(trainable))
+    if not trainable:
+        raise RuntimeError(f"{stage}: no trainable parameters")
+    if bf16_gpu:
+        return trainable
+    bf16 = [n for n, p in named if p.dtype == torch.bfloat16]
+    bf16 += [n for n, b in model.named_buffers() if b.dtype == torch.bfloat16]
+    if bf16:
+        raise RuntimeError(
+            f"{stage}: {len(bf16)} bf16 tensors on a GPU without bf16 (e.g. {bf16[:3]}); "
+            "fp16 training would fail in the GradScaler"
+        )
+    not_fp32 = [n for n, p in named if p.requires_grad and p.dtype != torch.float32]
+    if not_fp32:
+        raise RuntimeError(
+            f"{stage}: {len(not_fp32)} trainable params are not fp32 (e.g. {not_fp32[:3]}); "
+            "fp16 mixed precision needs fp32 master weights"
+        )
+    return trainable
+
+
+def upcast_trainable(model: Any) -> int:
+    """Cast trainable params that are not fp32 to fp32 in place (same Parameter objects, so it
+    must run before the optimizer exists, i.e. before ``trainer.train()``). Returns the count."""
+    import torch
+
+    n = 0
+    for p in model.parameters():
+        if p.requires_grad and p.dtype != torch.float32:
+            p.data = p.data.to(torch.float32)
+            n += 1
+    return n
+
+
 def total_steps(n_train: int, epochs: float) -> int:
     """Optimizer steps: batches per epoch / grad accumulation, times epochs (rounded up)."""
     batches = math.ceil(n_train / HP["per_device_batch"])
@@ -125,7 +177,7 @@ def main() -> None:
 
     import torch
     from datasets import Dataset
-    from peft import LoraConfig, prepare_model_for_kbit_training
+    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, set_seed
     from trl import SFTConfig, SFTTrainer
 
@@ -169,6 +221,9 @@ def main() -> None:
         target_modules=HP["target_modules"],
         task_type="CAUSAL_LM",
     )
+    # wrap here (not via SFTTrainer(peft_config=...)) so dtypes can be checked right after
+    model = get_peft_model(model, peft_cfg)  # default autocast_adapter_dtype=True: LoRA in fp32
+    check_param_dtypes(model, bf16, "after get_peft_model")
     cols = ("prompt", "completion")
     train = Dataset.from_list([{k: r[k] for k in cols} for r in load(DATA / "train.jsonl")])
     val = Dataset.from_list([{k: r[k] for k in cols} for r in load(DATA / "val.jsonl")])
@@ -179,8 +234,13 @@ def main() -> None:
         train_dataset=train,
         eval_dataset=val,
         processing_class=tok,
-        peft_config=peft_cfg,
     )
+    if not bf16:
+        # trl 1.19 casts a quantized model's trainable params to bf16 in __init__; undo it
+        n = upcast_trainable(trainer.model)
+        if n:
+            LOG.warning("trl cast %d trainable params to bf16; restored them to fp32 (fp16 GPU)", n)
+    check_param_dtypes(trainer.model, bf16, "before train")
     trainer.train()
     trainer.save_model(str(a.out))
     tok.save_pretrained(str(a.out))
