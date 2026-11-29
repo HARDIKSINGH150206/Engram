@@ -18,7 +18,18 @@ class GuardrailBlocked(EngramError):
 
 
 class LMUnavailable(EngramError):
-    """LM Studio unreachable after retries (and the fallback also failed)."""
+    """The LLM endpoint (LM Studio or a hosted teacher) failed after retries.
+
+    ``status_code`` is the HTTP status of the last failure (``None`` for connection errors and
+    timeouts); ``retryable`` says whether waiting and trying again can help (429, 5xx, timeouts).
+    """
+
+    def __init__(
+        self, message: str, *, status_code: int | None = None, retryable: bool = False
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.retryable = retryable
 
 
 class ConfirmationRequired(EngramError):

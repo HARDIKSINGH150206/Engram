@@ -139,6 +139,11 @@ class Settings(BaseSettings):
     teacher_base_url: str = ""
     teacher_api_key: str = Field(default="", repr=False)
     teacher_model: str = ""
+    teacher_response_format: Literal["json_schema", "json_object", "none"] = "json_object"
+    teacher_rpm: float = 8.0
+    teacher_max_tokens: int = 2048
+    teacher_backoff_max_s: float = 120.0
+    teacher_max_wait_s: float = 900.0
     hf_token: str = Field(default="", repr=False)
     hf_repo_id: str = ""
 
