@@ -480,7 +480,16 @@ class Store:
             return cur.rowcount == 1
 
     _FACT_COLS = frozenset(
-        {"valid_to", "status", "confidence", "trust", "text", "object_literal", "valid_from"}
+        {
+            "valid_to",
+            "status",
+            "confidence",
+            "trust",
+            "text",
+            "object_literal",
+            "valid_from",
+            "episode_id",
+        }
     )
 
     def update_fact(self, namespace: str, fact_id: str, **fields: Any) -> None:
@@ -827,6 +836,40 @@ class Store:
         d = dict(rows[0])
         d["payload"] = json.loads(d["payload"])
         return d
+
+    def purge_asks_referencing(self, namespace: str, node_ids: Iterable[str]) -> int:
+        """Forget cascade: drop stored read traces that mention forgotten ids (their evidence
+        text would otherwise keep the content)."""
+        ns = _ns(namespace)
+        n = 0
+        with self._write(ns) as c:
+            for nid in set(node_ids):
+                n += c.execute(
+                    "DELETE FROM asks WHERE namespace=? AND payload LIKE ?", (ns, f"%{nid}%")
+                ).rowcount
+        return n
+
+    def drop_quarantine(self, namespace: str, episode_id: str) -> None:
+        ns = _ns(namespace)
+        with self._write(ns) as c:
+            c.execute("DELETE FROM quarantine WHERE namespace=? AND episode_id=?", (ns, episode_id))
+
+    def wipe_entity(self, namespace: str, entity_id: str) -> None:
+        ns = _ns(namespace)
+        with self._write(ns) as c:
+            c.execute(
+                "UPDATE entities SET name='', aliases='[]', description=NULL, updated_at=? "
+                "WHERE namespace=? AND id=?",
+                (iso(utcnow()), ns, entity_id),
+            )
+
+    def list_asks(self, namespace: str, limit: int = 50) -> list[dict[str, Any]]:
+        ns = _ns(namespace)
+        rows = self._q(
+            "SELECT id, ts, question FROM asks WHERE namespace=? ORDER BY ts DESC LIMIT ?",
+            (ns, limit),
+        )
+        return [dict(r) for r in rows]
 
     # ------------------------------------------------------------------ stats
     def counts(self, namespace: str) -> dict[str, Any]:
