@@ -8,7 +8,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 
 | Brief item | Spec | Code / test | State |
 |---|---|---|---|
-| Fact extractor (QLoRA small model) | 09 | `engram/extract/`, `training/`, `eval/eval_extractor.py` · `test_extractor.py`, `test_rails.py`, `test_training_data.py` | 🟨 prompt-mode extractor + full QLoRA pipeline built; training/F1 run pending (needs teacher + GPU) |
+| Fact extractor (QLoRA small model) | 09 | `engram/extract/`, `training/`, `eval/eval_extractor.py` · `test_extractor.py`, `test_rails.py`, `test_training_data.py` | 🟨 prompt-mode extractor + full QLoRA pipeline built; labeller resumable + quota-aware (ADR-0022, `test_llm_errors.py`); labels blocked on teacher quota (Q4); training/F1 pending |
 | Graph + OKF writer | 03, 15 | `engram/graph/store.py`, `engram/okf/` · `test_store.py`, `test_okf_roundtrip.py` (round-trip, byte-identical, conformance) | ✅ |
 | LangGraph router + reranker + sufficiency retry | 16 | `engram/agent/read_graph.py`, `engram/retrieve/` · `test_router.py`, `test_graph_walk.py`, `test_retrieval.py`, `test_write_read_fake.py` | ✅ (FakeLLM) |
 | Supersession with history | 17 §4 | `engram/graph/supersede.py` · `test_supersession_props.py`, `test_supersede.py` | ✅ |

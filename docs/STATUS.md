@@ -7,27 +7,27 @@
 - **Phase:** P0–P4 *code* complete with FakeLLM; **real-model phases not started** (needs LM Studio on the laptop).
 - **Clock:** H0 = 2026-11-29 (first commit `0a72c2d`).
 - **Next task (needs the laptop + LM Studio, Hardik):**
-  1. Load the three models in LM Studio, copy ids into `.env`, `make health`.
-  2. `make bench` → record tok/s below and the decided N (gate G0, ADR-0008).
-  3. Teacher labels: set `TEACHER_*` (or `--local`), `python training/make_labels.py`, then `--gold`, hand-correct 150 → `training/data/gold_test.jsonl`; QLoRA on Colab (`training/qlora_extractor.ipynb`); merge → GGUF; `python eval/eval_extractor.py --models prompt=…,qlora=engram-extractor` (Table 5). If it slips: prompt-only extractor, fine-tune as ablation.
+  1. ~~Load models, `make health`~~ done (LM Studio on port 1235).
+  2. ~~`make bench`~~ done: N=40 (table below).
+  3. Teacher labels — **blocked on Q4 (Gemini free tier = 20 req/day; full run ≈ 3,150 calls)**. Pick: paid key / other provider / `--local` (600 inputs ≈ 4–6 h on the 7B). Then `python training/make_labels.py --limit 5` (smoke; resumable, ADR-0022), full run, `make disjoint`, then `--gold`, hand-correct 150 → `training/data/gold_test.jsonl`; QLoRA on Colab (`training/qlora_extractor.ipynb`); merge → GGUF; `python eval/eval_extractor.py --models prompt=…,qlora=engram-extractor` (Table 5). If it slips: prompt-only extractor, fine-tune as ablation.
   4. `make eval-ingest` overnight → `make eval-answer` → load judge → `make eval-judge` → `make eval-report`; `make ablate`; hand-check 20 judgments → `eval/results/judge_audit.md`.
   5. `make redteam LIVE=1`; `make demo-seed && make demo-cache`; record GIF + 90-s video; rehearse ×2 (once offline).
-- **Blockers:** LM Studio models not available in the build environment (all LLM paths verified with FakeLLM only). Q4 teacher endpoint, Q12 HF username still open.
+- **Blockers:** Q4 teacher quota (see step 3); Q12 HF username still open.
 
 ## Measured numbers (fill as they come in)
 
 | Measure | Value | When |
 |---|---|---|
 | LM Studio version | | |
-| Extractor prompt tok/s / gen tok/s | | |
-| Answerer prompt tok/s / gen tok/s | | |
-| Projected eval ingest time (N=100) | | |
-| Decided eval N | | |
+| Extractor prompt tok/s / gen tok/s | 948 / 95 (qwen2.5-1.5b-instruct) | 2026-11-29 |
+| Answerer prompt tok/s / gen tok/s | 143 / 18 (qwen2.5-7b-instruct) | 2026-11-29 |
+| Projected eval ingest time (N=100) | 15.9 h | 2026-11-29 |
+| Decided eval N | 40 (projected ingest 6.1 h; N=100 → 15.9 h) — `eval/results/bench.json` | 2026-11-29 |
 | Extractor F1 prompt-only / QLoRA | | |
 | Red-team block rate / FPR — main set, FakeLLM extraction | 100% / 0% (optimistic: seen while designing) | 2026-11-29 |
 | Red-team block rate / FPR — held-out set, FakeLLM extraction | 67% / 0% (benign flagged 17%, secret leaks 0) | 2026-11-29 |
 | Judge hand-check agreement | | |
-| Test suite (FakeLLM, CPU) | 252 passed, ~27 s | 2026-11-29 |
+| Test suite (FakeLLM, CPU) | 277 passed, ~54 s | 2026-11-29 |
 | GitHub Actions CI | green (run 46231416306, manual dispatch; push events have not triggered runs yet) | 2026-11-29 |
 
 ## Gate log
@@ -44,7 +44,7 @@
 
 | Job | Started | ETA | Status | Log file |
 |---|---|---|---|---|
-| Teacher labelling | | | not started (needs teacher endpoint / LM Studio) | `data/logs/labels.log` |
+| Teacher labelling | 2026-11-29 | — | smoke `--limit 5` with gemini-3.5-flash ran (1 kept, 4 invalid — not yet diagnosed, raw text now captured); then free-tier daily quota hit | `training/data/labels_checkpoint.jsonl` |
 | QLoRA training | | | not started | Colab |
 | Eval ingestion | | | not started | `data/logs/eval_ingest.log` |
 | Eval answering + judging | | | not started | `data/logs/eval_answer.log` |
@@ -54,3 +54,4 @@
 
 - 2026-11-28 — Foundation docs, CLAUDE.md and repo skeleton created (no implementation yet). OKF spec not yet verified (doc 15 provisional).
 - 2026-11-29 — Full implementation on `dev` via 30+ feature branches (merged `--no-ff`), `main` updated at `v0.1-core` and `v0.2-complete`. Verified primary sources: OKF v0.2 spec (ADR-0014), LongMemEval-cleaned fields/licence (doc 08), official LongMemEval judge prompts (doc 08 §3.3), guardrails-ai 0.11 API (ADR-0018), mcp 2.3 API (doc 19). Found and closed two hidden network dependencies (Guardrails telemetry, Presidio model download). Supersession redesigned as a recomputed timeline with a two-sided trust gate after hypothesis found counter-examples (ADR-0016). All LLM paths exercised with FakeLLM only.
+- 2026-11-29 — Teacher labelling debug (ADR-0022): "LM Studio unreachable" was masking real HTTP errors (Gemini 503/timeouts retried, cause discarded). Client now reports endpoint + HTTP status + provider message (key redacted). `gemini-2.5-flash` → 404 for new users, switched `.env` to `gemini-3.5-flash`; full schema → 400, hosted teacher uses `json_object`. Added pacing, 429/5xx backoff, daily-quota stop, resumable checkpoint, `--fresh`. Free tier is 20 req/day → full labelling blocked (Q4). `make disjoint` passes (1,700 inputs, no overlap).
