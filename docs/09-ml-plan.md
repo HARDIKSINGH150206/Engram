@@ -63,7 +63,7 @@ Why: there is no off-the-shelf dataset in our exact schema; hand-labelling 1,500
 | Negatives | 150 | Chit-chat, questions, greetings → empty output. |
 | **Total** | **1,500** | 90% train / 10% val |
 
-Plus **150 held-out gold** examples generated the same way with different seeds and persona pools, labelled by the teacher and then **hand-corrected** (budget ~90 min, H9–H10.5 in gaps) → `training/data/gold_test.jsonl`.
+Plus **held-out gold** examples generated the same way with different seeds and persona pools (150 generated, **87** left after dropping texts that also occur in training, ADR-0023), labelled by the teacher and then **hand-corrected** (budget ~90 min, H9–H10.5 in gaps) → `training/data/gold_test.jsonl`.
 
 ### 4.2 Labelling (`training/make_labels.py`)
 

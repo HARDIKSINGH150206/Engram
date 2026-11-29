@@ -1,12 +1,25 @@
-"""Pre-commit hook: block files larger than 1 MB (docs/11 §4)."""
+"""Pre-commit hook: block files larger than 1 MB (docs/11 §4).
+
+Exception (ADR-0023): the synthetic SFT splits may be up to 5 MB so Colab can clone them.
+"""
 
 import sys
 from pathlib import Path
 
 LIMIT = 1_000_000
+ALLOW = {"training/data/train.jsonl": 5_000_000, "training/data/val.jsonl": 5_000_000}
+
+
+def too_large(path: str) -> bool:
+    p = Path(path)
+    return p.is_file() and p.stat().st_size > ALLOW.get(p.as_posix(), LIMIT)
+
 
 if __name__ == "__main__":
-    big = [p for p in sys.argv[1:] if Path(p).is_file() and Path(p).stat().st_size > LIMIT]
+    big = [p for p in sys.argv[1:] if too_large(p)]
     for p in big:
-        print(f"file too large (>1 MB): {p}", file=sys.stderr)
+        print(
+            f"file too large: {p} (limit {ALLOW.get(Path(p).as_posix(), LIMIT):,} bytes)",
+            file=sys.stderr,
+        )
     raise SystemExit(1 if big else 0)

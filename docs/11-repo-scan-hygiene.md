@@ -18,7 +18,7 @@
 | `data/engram.db`, `data/chroma/` | **No** | Generated state. |
 | `okf_bundle/**` | Only `okf_bundle/scamshield/` sample | Shows the OKF output in the repo; eval bundles are generated. |
 | LongMemEval files | **No** | Download at runtime (`make data`); check licence before any redistribution. We commit only question ids. |
-| `training/data/*.jsonl` | Gold test set + a 50-example sample only | Full synthetic set can go to HF Datasets instead if wanted. |
+| `training/data/*.jsonl` | Gold test set, 50-example sample, and the SFT `train.jsonl` / `val.jsonl` (ADR-0023) | Synthetic and teacher-labelled; committed so Colab can `git clone` them. Inputs, gold drafts and labelling checkpoints stay ignored (regenerable). |
 | `training/out/`, `*.gguf`, `*.safetensors` | **No** | Large binaries; adapter lives on Hugging Face. |
 | `eval/cache/` | **No** | Large; regenerated. |
 | `eval/results/*.md|json` | Yes | The proof. |
@@ -33,7 +33,7 @@
 
 ## 4. Code quality
 
-- `ruff` (lint + format, line length 100), `mypy` on `engram/` (non-strict but no `Any` leaks from public API), `pre-commit` runs ruff, detect-secrets, end-of-file fixer, trailing whitespace, check-yaml, check-added-large-files (1 MB).
+- `ruff` (lint + format, line length 100), `mypy` on `engram/` (non-strict but no `Any` leaks from public API), `pre-commit` runs ruff, detect-secrets, end-of-file fixer, trailing whitespace, check-yaml, check-added-large-files (1 MB; only `training/data/train.jsonl` / `val.jsonl` may reach 5 MB, ADR-0023).
 - Conventional commits (`feat:`, `fix:`, `test:`, `docs:`, `eval:`, `chore:`), small commits, one concern each.
 - No `print` in library code; use `logging` (`engram.log` configured in `config.py`; JSON lines to `data/logs/`).
 - No broad `except:`; catch specific errors and record them in the audit log or logs.

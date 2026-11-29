@@ -42,6 +42,9 @@ training/out/
 training/data/*.jsonl
 !training/data/gold_test.jsonl
 !training/data/sample.jsonl
+# synthetic SFT data, committed so Colab can clone it (ADR-0023)
+!training/data/train.jsonl
+!training/data/val.jsonl
 *.gguf
 *.safetensors
 *.bin
