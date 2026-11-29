@@ -4,7 +4,7 @@
 
 ## 1. SDK note
 
-`mcp` is pinned in `requirements.txt` (resolved to the 2.x line at lock time). The 1.x SDK exposed a high-level `FastMCP` server with `@mcp.tool()` decorators; **verify the high-level server API in the pinned 2.x version before coding** (read the package README / examples in site-packages) and update this section. If the 2.x API differs substantially and time is short, pin the last 1.x release in `requirements.in`, re-lock, and log it in DECISIONS.
+**Verified for the pinned `mcp==2.3.0` (2026-11-29):** `FastMCP` was renamed — the high-level server is `from mcp.server.mcpserver import MCPServer`, tools are registered with `@server.tool(description=...)`, the stdio transport is `server.run("stdio")`, and `await server.call_tool(name, args)` / `list_tools()` work in-process (used by the tests). Argument validation errors surface as `ToolError`. List return values are split into one content block per item, so `list_facts` returns `{"facts": [...], "count": n}`.
 
 ## 2. Tools
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | `add_memory` | `text: str (1–4000)`, `namespace: str = "default"`, `speaker: "user"|"other" = "user"`, `occurred_at?: ISO datetime` | `{status, episode_id, facts_inserted, superseded, conflicts_opened, blocked_reason}` | Trust: `user` → `INFERRED`, `other` → `UNTRUSTED`. MCP **cannot** set `USER_CONFIRMED` (that needs the UI). |
 | `ask_memory` | `question: str (1–1000)`, `namespace: str = "default"`, `as_of?: ISO date` | `{answer, abstained, citations:[{episode_id, snippet, occurred_at}], plan}` | Subgraph omitted (no UI); `why_url` to open the Streamlit why panel. |
-| `list_facts` | `namespace`, `entity?: str`, `predicate?: str`, `include_history: bool = false`, `limit: int (1–100) = 50` | `[{id, text, valid_from, valid_to, trust, status, source_episode}]` | |
+| `list_facts` | `namespace`, `entity?: str`, `predicate?: str`, `include_history: bool = false`, `limit: int (1–100) = 50` | `{facts: [{id, text, valid_from, valid_to, trust, status, source_episode}], count}` | |
 | `forget` | `namespace`, `target_id: str (fa_/en_/ep_ pattern)`, `confirm_token?: str` | 1st call: `{preview: [ids…], confirm_token, expires_in_s: 300}`; 2nd call with token: `{forgotten: [ids…]}` | Two-step confirmation; token single-use, bound to `(namespace, target_id)`. The tool description tells the client to show the preview to the human and only call again after explicit approval. |
 
 Optional resources (if time): `engram://{namespace}/okf/index` (read-only OKF index), `engram://{namespace}/stats`.
@@ -32,10 +32,10 @@ Optional resources (if time): `engram://{namespace}/okf/index` (read-only OKF in
 
 ```python
 # engram/mcp_server.py
-from mcp.server.fastmcp import FastMCP  # VERIFY import path in pinned mcp version
+from mcp.server.mcpserver import MCPServer  # mcp 2.x (FastMCP renamed)
 from engram.api import Engram
 
-mcp = FastMCP("engram")
+mcp = MCPServer("engram")
 _engine = Engram()
 
 

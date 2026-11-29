@@ -112,3 +112,9 @@
 - **Context:** Verified `guardrails-ai==0.11.0`: `Guard.for_pydantic` exists, but its hub telemetry exports OpenTelemetry spans to `*.execute-api.us-east-1.amazonaws.com` by default (observed as connection attempts in a sandbox without network). That breaks "fully local" (NFR-1) and would leak usage metadata.
 - **Decision:** `engram/guardrails/rails.py` sets `OTEL_SDK_DISABLED=true`, `settings.rc.enable_metrics=False` and instantiates the `HubTelemetry` singleton disabled *before* building any Guard. The deterministic rules (predicate format, blocklist, no secret values) live in one function used by both the Guardrails validator and the pydantic-only fallback (`USE_GUARDRAILS_AI=false`).
 - **Consequences:** No outbound calls from guardrails (verified: no export attempts after the change). Behaviour is identical with or without Guardrails AI; tests run both.
+
+### ADR-0019 · No hidden downloads: Presidio pinned to the installed small spaCy model
+- **Status:** accepted (2026-11-29)
+- **Context:** Presidio's default `AnalyzerEngine()` loads `en_core_web_lg` and **downloads it (~400 MB) at runtime when missing** — observed during the first MCP stdio run. That silently needs network and breaks NFR-1 (Wi-Fi off) and the RTX-laptop disk budget.
+- **Decision:** `engram/guardrails/pii.py` builds Presidio with an explicit `NlpEngineProvider` config for `en_core_web_sm` (the model `make setup` installs) and refuses to load if it is not installed, falling back to the regex recognizers with a warning. Tests run with `PII_ENGINE=regex`.
+- **Consequences:** Same redaction types either way (regex recognizers cover all Indian formats; Presidio adds generic phone/email/card/IP/IBAN coverage). No runtime downloads anywhere in the pipeline (Guardrails telemetry: ADR-0018; HF models are fetched only by `make setup`/first explicit use).

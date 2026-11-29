@@ -217,11 +217,25 @@ def _find_pii(text: str, engine: str) -> list[Span]:
     return _dedupe(spans)
 
 
+SPACY_MODEL = "en_core_web_sm"  # pinned download in `make setup` (docs/18 §3.2)
+
+
 @lru_cache(maxsize=1)
 def _presidio_analyzer() -> Any:
+    """Presidio with an explicit NLP config. Presidio's default engine silently *downloads*
+    ``en_core_web_lg`` (~400 MB) when it is missing, which breaks offline use; we only use an
+    already-installed model and otherwise fall back to regex recognizers."""
+    import spacy
     from presidio_analyzer import AnalyzerEngine
+    from presidio_analyzer.nlp_engine import NlpEngineProvider
 
-    return AnalyzerEngine(supported_languages=["en"])
+    if not spacy.util.is_package(SPACY_MODEL):
+        raise OSError(f"spaCy model {SPACY_MODEL} not installed (run make setup)")
+    provider = NlpEngineProvider(nlp_configuration={
+        "nlp_engine_name": "spacy",
+        "models": [{"lang_code": "en", "model_name": SPACY_MODEL}],
+    })
+    return AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
 
 
 _PRESIDIO_TYPES = ["PHONE_NUMBER", "EMAIL_ADDRESS", "CREDIT_CARD", "IBAN_CODE", "IP_ADDRESS"]
