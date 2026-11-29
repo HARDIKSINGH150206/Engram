@@ -1,0 +1,10 @@
+# Colab training deps (ADR-0024). Same versions as requirements-train.txt (resolved together by
+# `make lock`), but torch is NOT listed: Colab's preinstalled torch (>= 2.6 needed) and its matching
+# torchvision/torchaudio stay untouched, so no multi-GB CUDA reinstall and no torchaudio conflict.
+# Keep in sync: tests/unit/test_training_data.py checks these pins against requirements-train.txt.
+accelerate==1.16.0
+bitsandbytes==0.50.2
+datasets==5.2.0
+peft==0.22.0
+transformers==5.24.1
+trl==1.19.0

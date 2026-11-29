@@ -77,7 +77,7 @@ Plus **held-out gold** examples generated the same way with different seeds and 
 
 ## 5. QLoRA training (`training/qlora_extractor.ipynb` + `training/train.py`)
 
-Pinned in `requirements-train.txt` (transformers, peft, trl, bitsandbytes, accelerate, datasets). Colab T4 has no bf16 → fp16 compute.
+Pinned in `requirements-train.txt` (transformers, peft, trl, bitsandbytes, accelerate, datasets); Colab installs `requirements-colab.txt` (same versions, no torch, ADR-0024). Colab T4 has no bf16 → fp16 compute. Warmup is given to `SFTConfig` as an integer `warmup_steps` derived from the 0.03 ratio (`warmup_ratio` no longer exists in trl 1.x).
 
 | Hyper-parameter | Value |
 |---|---|
