@@ -47,7 +47,7 @@ Exit criteria:
 - [x] Streamlit: ingest, chat with citation chips, lit graph, time slider, meter + naive compare, why, facts, conflicts, audit tabs.
 - [ ] Ablations + bootstrap CIs; `eval/results/summary.md` generated. *(code ✅, real run pending)*
 - [ ] 20 judgments hand-checked; agreement reported.
-- [ ] CI green (lint, tests, FakeLLM smoke eval). *(every CI step passes locally; no GitHub Actions run observed yet — check the Actions tab)*
+- [x] CI green (lint, tests, FakeLLM smoke eval). *(GitHub Actions run 46231416306, 2026-11-29; started via workflow_dispatch because push events did not trigger runs on this repo — check repo Actions settings)*
 - [ ] README complete (GIF, results, threat model, DPDP, limitations); HF adapter + model card published.
 - [ ] Seeded demo + cached answers.
 
