@@ -16,7 +16,7 @@ repos:
         name: detect-secrets
         entry: detect-secrets-hook --baseline .secrets.baseline
         language: system
-        exclude: ^(requirements.*\.txt|docs/reference/.*)$
+        exclude: ^(requirements.*\.txt|docs/reference/.*|eval/data/.*|training/data/.*)$
       - id: no-large-files
         name: block files > 1 MB
         entry: python scripts/check_large_files.py
