@@ -4,7 +4,9 @@ Spec: docs/08 §2.3, CLAUDE.md hard rule 10. Runs in CI; exits 0 while training 
 Compares normalized-text sha256 of every training *input* turn (user messages in the SFT
 records) against every eval turn: the scam chats + variants, and — when downloaded — the
 haystack turns of the sampled LongMemEval questions. Also rejects near-copies by checking
-whole-turn containment for turns ≥ 40 characters.
+whole-turn containment for turns ≥ 40 characters. Texts shorter than ``MIN_CHARS`` (e.g. the
+chit-chat negatives "Hi!", "Okay, thanks.") are exempt: they occur in any chat corpus, including
+LongMemEval haystacks, and carry no information about the eval answers.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engram.graph.schema import normalize_text
 
 TRAIN_DIR = Path("training/data")
+MIN_CHARS = 12
 
 
 def _h(text: str) -> str:
@@ -67,6 +70,8 @@ def check(train: list[str], evals: Iterable[str]) -> list[str]:
     long_eval = [normalize_text(t).casefold() for t in ev if len(t) >= 40]
     overlaps = []
     for t in train:
+        if len(normalize_text(t)) < MIN_CHARS:
+            continue
         if _h(t) in ev_hashes:
             overlaps.append(t[:80])
             continue
