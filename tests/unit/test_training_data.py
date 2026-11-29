@@ -92,3 +92,40 @@ def test_colab_pins_match_lock_and_leave_torch_alone() -> None:
     assert {"trl", "transformers", "peft", "bitsandbytes", "accelerate", "datasets"} <= set(colab)
     assert all(lock[k] == v for k, v in colab.items()), "requirements-colab.txt drifted from lock"
     assert not {"torch", "torchaudio", "torchvision", "triton"} & set(colab)
+
+
+# ---- precision from the GPU (ADR-0025) -------------------------------------------------------
+
+
+def test_precision_follows_compute_capability() -> None:
+    from training.train import pick_precision
+
+    assert pick_precision((7, 5)) == "fp16"  # Colab T4: no native bf16
+    assert pick_precision((7, 0)) == "fp16"  # V100
+    assert pick_precision((6, 1)) == "fp16"
+    assert pick_precision((8, 0)) == "bf16"  # A100
+    assert pick_precision((8, 9)) == "bf16"  # RTX 4050 / L4
+
+
+def test_fp16_gpu_gets_fp16_trainer_flags() -> None:
+    from pathlib import Path
+
+    from training.train import pick_precision, sft_kwargs
+
+    kw = sft_kwargs(Path("out"), 1156, 2, bf16=pick_precision((7, 5)) == "bf16")
+    assert kw["fp16"] is True and kw["bf16"] is False
+    kw = sft_kwargs(Path("out"), 1156, 2, bf16=pick_precision((8, 9)) == "bf16")
+    assert kw["bf16"] is True and kw["fp16"] is False
+    assert kw["per_device_eval_batch_size"] == kw["per_device_train_batch_size"]
+
+
+def test_chunked_kernel_guard_only_below_ampere() -> None:
+    from types import SimpleNamespace
+
+    from training.train import avoid_fp32_out_matmul
+
+    t4 = SimpleNamespace(_MM_OUT_DTYPE=True)
+    assert avoid_fp32_out_matmul(t4, (7, 5)) is True and t4._MM_OUT_DTYPE is False
+    ampere = SimpleNamespace(_MM_OUT_DTYPE=True)
+    assert avoid_fp32_out_matmul(ampere, (8, 6)) is False and ampere._MM_OUT_DTYPE is True
+    assert avoid_fp32_out_matmul(SimpleNamespace(), (7, 5)) is False  # trl changed: no-op
