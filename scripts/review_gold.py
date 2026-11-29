@@ -12,6 +12,11 @@ Every decision is appended to ``gold_review_progress.jsonl`` at once, so a rerun
 you left off. ``gold_test.jsonl`` is rewritten from the decisions on every quit / finish.
 
     python scripts/review_gold.py
+    python scripts/review_gold.py --only 003,018,026     # re-review just these ids
+
+``--only`` takes id numbers (``003`` = ``s4242_00003``; the number after the last ``_``),
+reopens those items whatever their earlier decision, and leaves every other decision as it is.
+A reopened item that is skipped (or not reached before ``q``) keeps its earlier decision.
 """
 
 from __future__ import annotations
@@ -210,23 +215,51 @@ def counts(items: list[dict[str, Any]], progress: dict[str, dict[str, Any]]) -> 
     return c
 
 
+def id_number(item_id: str) -> int | None:
+    tail = item_id.rsplit("_", 1)[-1]
+    return int(tail) if tail.isdigit() else None
+
+
+def select_only(items: list[dict[str, Any]], spec: str) -> tuple[set[str], list[str]]:
+    """Ids matching the comma-separated numbers in ``spec``, and the numbers with no item."""
+    by_num = {id_number(it["id"]): it["id"] for it in items}
+    ids, missing = set(), []
+    for raw in (x.strip() for x in spec.split(",")):
+        if not raw:
+            continue
+        iid = by_num.get(int(raw)) if raw.isdigit() else None
+        if iid is None:
+            missing.append(raw)
+        else:
+            ids.add(iid)
+    return ids, missing
+
+
 def review(
     items: list[dict[str, Any]],
     progress_path: Path,
     out_path: Path,
     *,
+    only: set[str] | None = None,
     ask: Callable[[str], str] = input,
     edit: Callable[[str, str], str] = edit_in_editor,
     say: Callable[[str], None] = print,
 ) -> dict[str, int]:
     progress = load_progress(progress_path)
-    todo = [it for it in items if it["id"] not in progress]
-    say(f"{len(items)} gold drafts: {len(items) - len(todo)} already reviewed, {len(todo)} to go")
+    if only is not None:
+        todo = [it for it in items if it["id"] in only]
+        say(f"re-reviewing {len(todo)} of {len(items)} gold drafts (--only); others unchanged")
+    else:
+        todo = [it for it in items if it["id"] not in progress]
+        reviewed = len(items) - len(todo)
+        say(f"{len(items)} gold drafts: {reviewed} already reviewed, {len(todo)} to go")
     for n, it in enumerate(todo, 1):
         source, content = input_text(it), draft_content(it)
         pending: str | None = None  # last (invalid) edit, reopened by the next 'e'
-        done = len(items) - len(todo) + n
-        say(render(it, content, f"[{done}/{len(items)}]"))
+        done = n if only is not None else len(items) - len(todo) + n
+        prev = progress.get(it["id"], {}).get("action")
+        pos = f"[{done}/{len(todo) if only is not None else len(items)}]"
+        say(render(it, content, pos + (f" (was {prev})" if prev else "")))
         while True:
             key = ask("[Enter]=accept  e=edit  d=delete  s=skip  q=save+quit > ").strip().lower()
             if key == "q":
@@ -288,13 +321,21 @@ def main() -> int:
     ap.add_argument("--raw", type=Path, default=RAW)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--progress", type=Path, default=PROGRESS)
+    ap.add_argument("--only", help="comma-separated id numbers to re-review, e.g. 003,018,026")
     a = ap.parse_args()
     items = read_jsonl(a.raw)
     if not items:
         print(f"no drafts in {a.raw}; run: python training/make_labels.py --gold --local")
         return 1
+    only = None
+    if a.only is not None:
+        only, missing = select_only(items, a.only)
+        if missing:
+            print(f"no item with id number: {', '.join(missing)} (ids in {a.raw.name} have gaps)")
+        if not only:
+            return 1
     try:
-        review(items, a.progress, a.out)
+        review(items, a.progress, a.out, only=only)
     except (KeyboardInterrupt, EOFError):
         print("\ninterrupted; progress is saved. Rerun to resume.")
         finish(items, a.progress, a.out, print)

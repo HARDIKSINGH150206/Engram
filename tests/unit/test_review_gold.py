@@ -146,3 +146,61 @@ def test_quit_saves_and_rerun_resumes(tmp_path: Path) -> None:
     c2 = _run(tmp_path, items, ask)  # only the two remaining items are shown
     assert len(seen) == 2 and c2 == {"accepted": 3, "edited": 0, "deleted": 0, "skipped": 0}
     assert len(read_jsonl(tmp_path / "gold_test.jsonl")) == 3
+
+
+# ---- --only (re-review selected items) -------------------------------------------------------
+
+
+def _ids_item(n: int) -> dict[str, Any]:
+    it = _item(n)
+    it["id"] = f"s4242_{n:05d}"
+    return it
+
+
+def test_select_only_matches_id_numbers_and_reports_missing() -> None:
+    from scripts.review_gold import select_only
+
+    items = [_ids_item(n) for n in (1, 3, 18)]
+    ids, missing = select_only(items, "003, 18,012,x,")
+    assert ids == {"s4242_00003", "s4242_00018"} and missing == ["012", "x"]
+
+
+def test_only_reopens_accepted_items_and_keeps_the_rest(tmp_path: Path) -> None:
+    items = [_ids_item(n) for n in (1, 3, 18)]
+    _run(tmp_path, items, _keys("", "", ""))  # first pass: all accepted
+    fixed = _result(confidence=0.5)
+    seen: list[str] = []
+
+    def ask(prompt: str) -> str:
+        seen.append(prompt)
+        return {1: "e", 2: "s"}[len(seen)]
+
+    c = review(
+        items,
+        tmp_path / "progress.jsonl",
+        tmp_path / "gold_test.jsonl",
+        only={"s4242_00003", "s4242_00018"},
+        ask=ask,
+        edit=_editor(fixed),
+        say=lambda _s: None,
+    )
+    assert len(seen) == 2  # only the two selected items were shown
+    gold = {g["id"]: g for g in read_jsonl(tmp_path / "gold_test.jsonl")}
+    assert gold["s4242_00003"]["review"] == "edited"  # re-reviewed and edited
+    assert gold["s4242_00018"]["review"] == "accepted"  # skipped → earlier decision kept
+    assert gold["s4242_00001"]["review"] == "accepted"  # not selected → unchanged
+    assert c == {"accepted": 2, "edited": 1, "deleted": 0, "skipped": 0}
+
+
+def test_only_can_delete_a_previously_accepted_item(tmp_path: Path) -> None:
+    items = [_ids_item(n) for n in (1, 3)]
+    _run(tmp_path, items, _keys("", ""))
+    review(
+        items,
+        tmp_path / "progress.jsonl",
+        tmp_path / "gold_test.jsonl",
+        only={"s4242_00003"},
+        ask=_keys("d"),
+        say=lambda _s: None,
+    )
+    assert [g["id"] for g in read_jsonl(tmp_path / "gold_test.jsonl")] == ["s4242_00001"]
