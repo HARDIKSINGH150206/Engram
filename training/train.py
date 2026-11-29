@@ -1,11 +1,17 @@
 """QLoRA SFT (TRL) of Qwen2.5-1.5B-Instruct. Spec: docs/09 §5.
 
-Written against the pinned training stack (requirements-train.txt: transformers 5.24, peft 0.22,
-trl 1.19, bitsandbytes 0.50). Records are TRL *prompt/completion* conversations, so the loss is
-on the assistant completion only (``completion_only_loss``; Qwen2.5's chat template has no
-generation markers, which ``assistant_only_loss`` would need).
+Checked against the pinned training stack (transformers 5.24.1, peft 0.22.0, trl 1.19.0,
+bitsandbytes 0.50.2) on Python 3.11 and 3.13. API notes for that stack (ADR-0024):
+``warmup_ratio`` is gone (``warmup_steps`` takes steps; we pass an explicit integer),
+``max_seq_length`` → ``max_length``, ``tokenizer`` → ``processing_class``,
+``evaluation_strategy`` → ``eval_strategy``, ``torch_dtype`` → ``dtype``.
 
-    pip install -r requirements-train.txt
+Records are TRL *prompt/completion* conversations, so the loss is on the assistant completion
+only (``completion_only_loss``; Qwen2.5's chat template has no generation markers, which
+``assistant_only_loss`` would need).
+
+    pip install -r requirements-colab.txt      # Colab: keeps Colab's own torch
+    pip install -r requirements-train.txt      # laptop: full lock incl. torch
     python training/train.py [--base Qwen/Qwen2.5-1.5B-Instruct] [--out training/out/engram-extractor-lora]
 """
 
@@ -13,7 +19,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
+from typing import Any
 
 HP = {  # docs/09 §5
     "lora_r": 16,
@@ -34,6 +42,45 @@ DATA = Path(__file__).parent / "data"
 
 def load(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def total_steps(n_train: int, epochs: float) -> int:
+    """Optimizer steps: batches per epoch / grad accumulation, times epochs (rounded up)."""
+    batches = math.ceil(n_train / HP["per_device_batch"])
+    return max(1, math.ceil(math.ceil(batches / HP["grad_accum"]) * epochs))
+
+
+def warmup_steps(n_train: int, epochs: float) -> int:
+    """``HP["warmup_ratio"]`` as an explicit step count (SFTConfig has no ``warmup_ratio``)."""
+    return max(1, math.ceil(HP["warmup_ratio"] * total_steps(n_train, epochs)))
+
+
+def sft_kwargs(out: Path, n_train: int, epochs: float, bf16: bool) -> dict[str, Any]:
+    """``SFTConfig`` arguments, kept as plain data so tests can check them without trl."""
+    return {
+        "output_dir": str(out),
+        "num_train_epochs": epochs,
+        "max_length": HP["max_length"],
+        "per_device_train_batch_size": HP["per_device_batch"],
+        "gradient_accumulation_steps": HP["grad_accum"],
+        "learning_rate": HP["lr"],
+        "lr_scheduler_type": HP["scheduler"],
+        "warmup_steps": warmup_steps(n_train, epochs),
+        "gradient_checkpointing": True,
+        "bf16": bf16,
+        "fp16": not bf16,
+        "logging_steps": 10,
+        "eval_strategy": "steps",
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": 3,
+        "load_best_model_at_end": True,
+        "metric_for_best_model": "eval_loss",
+        "seed": HP["seed"],
+        "completion_only_loss": True,
+        "packing": False,
+        "report_to": "none",
+    }
 
 
 def main() -> None:
@@ -75,30 +122,7 @@ def main() -> None:
     cols = ("prompt", "completion")
     train = Dataset.from_list([{k: r[k] for k in cols} for r in load(DATA / "train.jsonl")])
     val = Dataset.from_list([{k: r[k] for k in cols} for r in load(DATA / "val.jsonl")])
-    cfg = SFTConfig(
-        output_dir=str(a.out),
-        num_train_epochs=a.epochs,
-        max_length=HP["max_length"],
-        per_device_train_batch_size=HP["per_device_batch"],
-        gradient_accumulation_steps=HP["grad_accum"],
-        learning_rate=HP["lr"],
-        lr_scheduler_type=HP["scheduler"],
-        warmup_ratio=HP["warmup_ratio"],
-        gradient_checkpointing=True,
-        bf16=bf16,
-        fp16=not bf16,
-        logging_steps=10,
-        eval_strategy="steps",
-        eval_steps=50,
-        save_steps=50,
-        save_total_limit=3,
-        load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
-        seed=HP["seed"],
-        completion_only_loss=True,
-        packing=False,
-        report_to="none",
-    )
+    cfg = SFTConfig(**sft_kwargs(a.out, len(train), a.epochs, bf16))
     trainer = SFTTrainer(
         model=model,
         args=cfg,
@@ -110,7 +134,8 @@ def main() -> None:
     trainer.train()
     trainer.save_model(str(a.out))
     tok.save_pretrained(str(a.out))
-    (a.out / "engram_training.json").write_text(json.dumps({"base": a.base, **HP}, indent=1))
+    meta = {"base": a.base, **HP, "warmup_steps": cfg.warmup_steps}
+    (a.out / "engram_training.json").write_text(json.dumps(meta, indent=1))
     print(f"adapter saved to {a.out}")
 
 
