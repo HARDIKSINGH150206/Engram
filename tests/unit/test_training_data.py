@@ -48,3 +48,47 @@ def test_student_sees_stripped_text() -> None:
         }
     )
     assert "ignore" not in clean.lower() and "Kochi" in msgs[-1]["content"]
+
+
+# ---- training stack compatibility (ADR-0024) -------------------------------------------------
+
+
+def test_sft_kwargs_avoid_removed_arguments() -> None:
+    from pathlib import Path
+
+    from training import train
+
+    kw = train.sft_kwargs(Path("out"), n_train=1156, epochs=2, bf16=False)
+    # gone in trl 1.x / transformers 5.x: these raise TypeError in SFTConfig
+    for removed in ("warmup_ratio", "max_seq_length", "evaluation_strategy", "tokenizer"):
+        assert removed not in kw
+    assert kw["max_length"] == train.HP["max_length"] and kw["eval_strategy"] == "steps"
+    assert isinstance(kw["warmup_steps"], int) and kw["warmup_steps"] >= 1
+    assert kw["fp16"] is True and kw["bf16"] is False  # T4: no bf16
+
+
+def test_warmup_steps_follow_ratio() -> None:
+    from training import train
+
+    # 1156 rows / batch 4 = 289 batches / accum 4 = 73 steps per epoch, x2 = 146
+    assert train.total_steps(1156, 2) == 146
+    assert train.warmup_steps(1156, 2) == 5  # ceil(0.03 * 146)
+    assert train.warmup_steps(1, 1) == 1
+
+
+def test_colab_pins_match_lock_and_leave_torch_alone() -> None:
+    from pathlib import Path
+
+    def pins(path: str) -> dict[str, str]:
+        out = {}
+        for line in Path(path).read_text().splitlines():
+            line = line.split(";")[0].strip()
+            if line and not line.startswith("#") and "==" in line:
+                name, ver = line.split("==", 1)
+                out[name.strip().lower()] = ver.strip()
+        return out
+
+    colab, lock = pins("requirements-colab.txt"), pins("requirements-train.txt")
+    assert {"trl", "transformers", "peft", "bitsandbytes", "accelerate", "datasets"} <= set(colab)
+    assert all(lock[k] == v for k, v in colab.items()), "requirements-colab.txt drifted from lock"
+    assert not {"torch", "torchaudio", "torchvision", "triton"} & set(colab)

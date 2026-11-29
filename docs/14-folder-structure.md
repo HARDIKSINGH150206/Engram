@@ -11,7 +11,8 @@ engram/                              # repo root
 ├── pyproject.toml                   # project metadata, ruff/mypy/pytest config
 ├── requirements.in / .txt           # runtime deps (txt = pinned lock, uv-generated)
 ├── requirements-dev.in / .txt       # pytest, hypothesis, ruff, mypy, pre-commit, detect-secrets
-├── requirements-train.in / .txt     # QLoRA stack (Colab / local GPU)
+├── requirements-train.in / .txt     # QLoRA stack (local GPU, full lock)
+├── requirements-colab.txt           # same pins minus torch (Colab)
 ├── .python-version                  # 3.11
 ├── .env.example                     # every setting, safe placeholders
 ├── .gitignore
