@@ -4,7 +4,7 @@ Fine-tuning the fact extractor (QLoRA on Qwen2.5-1.5B-Instruct). Full plan: [doc
 
 1. `python training/gen_inputs.py` → synthetic inputs (1,500 + 87 gold after dropping texts that also occur in training, ADR-0023), disjoint from eval data.
 2. `python training/make_labels.py [--local]` → teacher labels (hosted `TEACHER_*` in `.env`, or the local LM Studio 7B with `--local`; resumable, ADR-0022), validated + self-consistency filtered → `data/train.jsonl`, `data/val.jsonl`.
-3. `python training/make_labels.py --gold --local` → `data/gold_test_raw.jsonl`; hand-correct → `data/gold_test.jsonl` (87 examples).
+3. `python training/make_labels.py --gold --local` → `data/gold_test_raw.jsonl`; hand-correct with `python scripts/review_gold.py` → `data/gold_test.jsonl` (87 examples). One item at a time (input text + facts as `subject —predicate→ object`); Enter accept, `e` edit in `$EDITOR`, `d` delete, `s` skip, `q` save + quit. Progress is saved after every item (`data/gold_review_progress.jsonl`, ignored) and a rerun resumes. Every accepted or edited item is validated: extractor schema, no secrets, subject / entity objects declared, evidence verbatim in the input, predicates written in their core form (`moved_to` is rejected: use `lives_in`; meta predicates are blocked). Non-core snake_case predicates are allowed (docs/03) but flagged.
 4. Train on Colab T4 (`qlora_extractor.ipynb`: clone → `pip install -r requirements-colab.txt` → `python training/train.py`) or locally: `pip install -r requirements-train.txt && python training/train.py`.
 5. `python training/merge.py` → convert to GGUF with llama.cpp → load in LM Studio as `engram-extractor`.
 6. `python eval/eval_extractor.py` (to create) → F1 / invented-fact rate vs prompt-only.
