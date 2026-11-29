@@ -98,7 +98,7 @@ Artifacts: adapter → `training/out/engram-extractor-lora/` (gitignored), pushe
 ## 6. Serving the fine-tune in LM Studio
 
 1. Merge adapter into base in fp16 on CPU (`training/merge.py`; 24 GB RAM is enough for 1.5B).
-2. Convert with llama.cpp `convert_hf_to_gguf.py` → `engram-extractor-1.5b-f16.gguf`, quantize to `Q8_0` (and `Q4_K_M` for demo co-residency). **Verify** current llama.cpp script names at the time.
+2. Convert with llama.cpp `convert_hf_to_gguf.py` (repo root) → `engram-extractor-1.5b-f16.gguf`, quantize with `build/bin/llama-quantize` to `Q8_0` (and `Q4_K_M` for demo co-residency): `training/to_gguf.sh`. Script and binary names checked against the llama.cpp README and tools/quantize README on 2026-11-30 (CMake build; Makefile not documented any more). Load: `lms import` + `lms load … --identifier engram-extractor` (training/README step 5).
 3. Copy into LM Studio's models directory under a `publisher/model/` folder structure (check the path in LM Studio → My Models), load, and set the identifier `engram-extractor`.
 4. `EXTRACTOR_MODEL=engram-extractor` in `.env`. Health check confirms it is listed at `/v1/models`.
 

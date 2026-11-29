@@ -1,9 +1,8 @@
 """Merge LoRA into base (fp16, CPU) for GGUF conversion. Spec: docs/09 §6.
 
 python training/merge.py --adapter training/out/engram-extractor-lora --out training/out/merged
-# then with llama.cpp (check current script names):
-python convert_hf_to_gguf.py training/out/merged --outtype f16 --outfile engram-extractor-1.5b-f16.gguf
-llama-quantize engram-extractor-1.5b-f16.gguf engram-extractor-1.5b-Q8_0.gguf Q8_0
+# then GGUF with llama.cpp (convert_hf_to_gguf.py + build/bin/llama-quantize, names checked
+# 2026-11-30): training/to_gguf.sh /path/to/llama.cpp  → Q8_0 (eval) + Q4_K_M (demo)
 """
 
 from __future__ import annotations
