@@ -1,15 +1,587 @@
 """Benchmark orchestrator: ingest | answer | judge | report | smoke.
 
-Spec: docs/08 §3. Caches extraction, answers and judgments.
+Spec: docs/08 §3. Caches extraction (the eval SQLite store itself: re-ingesting an episode is a
+no-op by hash), answers (``eval/cache/answers.jsonl`` keyed by system, ablation, question,
+answerer and prompt hash) and judgments (``eval/cache/judgments.jsonl`` keyed by answer hash,
+judge and judge-prompt hash). Reruns are free; ``--force`` invalidates.
+
+    python eval/run_eval.py ingest  [--set all|lme|scam] [--limit N]
+    python eval/run_eval.py answer  --systems okf,rag,engram [--ablations no_graph,...]
+    python eval/run_eval.py judge
+    python eval/run_eval.py report
+    python eval/run_eval.py smoke   --n 20 [--fake]
 """
 
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+import re
+import subprocess
 import sys
+import tempfile
+import time
+from collections import defaultdict
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from engram.config import Settings, configure_logging, get_settings
+from engram.errors import LMUnavailable
+from engram.extract import prompts
+from engram.graph.schema import SourceType
+from eval import judge_prompts
+from eval.datasets import (
+    EvalQuestion,
+    lme_sessions,
+    load_lme,
+    load_scam,
+    scam_files,
+)
+from eval.stats import bootstrap_ci, median_p90, paired_diff_ci
+from eval.systems import SYSTEMS
+
+LOG = logging.getLogger("engram.eval")
+CACHE = Path("eval/cache")
+RESULTS = Path("eval/results")
+ABLATIONS = ["no_graph", "no_rerank", "no_supersession", "no_trust"]
+FAMILIES = ("qwen", "llama", "gemma", "mistral", "phi", "deepseek", "fake")
+
+
+# ---------------------------------------------------------------------------- setup
+def eval_settings(base: Settings | None = None, root: Path = CACHE) -> Settings:
+    s = base or get_settings()
+    return s.model_copy(
+        update={
+            "engram_db_path": root / "engram_eval.db",
+            "chroma_dir": root / "chroma",
+            "okf_dir": root / "okf",
+            "log_dir": Path("data/logs"),
+            "okf_autowrite": False,
+            "user_aliases": "Asha",
+        }
+    )
+
+
+def family(model: str) -> str:
+    m = model.lower()
+    return next((f for f in FAMILIES if f in m), m.split("-")[0])
+
+
+def check_fairness(s: Settings) -> None:
+    """CLAUDE.md rule 9: judge ≠ answerer, different family."""
+    if s.fake_llm:
+        return
+    if s.judge_model == s.answer_model or family(s.judge_model) == family(s.answer_model):
+        raise SystemExit(
+            f"judge model {s.judge_model!r} must be a different family from the "
+            f"answerer {s.answer_model!r}"
+        )
+
+
+def engine(s: Settings) -> Any:
+    from engram.api import Engram
+
+    return Engram(s)
+
+
+def questions(which: str, limit: int | None) -> list[EvalQuestion]:
+    out: list[EvalQuestion] = []
+    if which in ("all", "scam"):
+        out += load_scam()
+    if which in ("all", "lme"):
+        try:
+            out += load_lme()
+        except FileNotFoundError as exc:
+            if which == "lme":
+                raise SystemExit(str(exc)) from exc
+            LOG.warning("%s; LongMemEval skipped", exc)
+    return out[:limit] if limit else out
+
+
+def git_sha() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def metadata(s: Settings) -> dict[str, Any]:
+    import os
+
+    return {
+        "git_sha": git_sha(),
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "answer_model": s.answer_model,
+        "judge_model": s.judge_model,
+        "extractor_model": s.extractor_model,
+        "extractor_mode": s.extractor_mode,
+        "embed_model": s.embed_model if s.embed_backend == "st" else "hash-384",
+        "rerank_model": s.rerank_model if s.rerank_backend == "cross_encoder" else "lexical",
+        "lmstudio_version": os.environ.get("LMSTUDIO_VERSION", "unrecorded"),
+        "seeds": {"eval": s.eval_seed, "bootstrap": s.bootstrap_seed},
+        "answer_prompt_hash": prompts.prompt_hash(),
+        "judge_prompt_hash": judge_prompts.prompt_set_hash(),
+        "fake_llm": s.fake_llm,
+    }
+
+
+# ---------------------------------------------------------------------------- ingest
+def ingest(e: Any, qs: list[EvalQuestion], *, no_trust: bool = False) -> None:
+    done: set[str] = set()
+    t0 = time.time()
+    todo = sorted({q.namespace for q in qs})
+    for i, ns in enumerate(todo, 1):
+        target = ns + "__notrust" if no_trust else ns
+        if target in done or e.store.get_meta(target, "eval_ingested") == "1":
+            continue
+        if ns.startswith("scam_"):
+            for f in scam_files(ns):
+                e.ingest_jsonl(f, namespace=target, actor="eval", no_trust=no_trust)
+            if ns == "scam_main":  # the user's confirmed judgement, as in the demo (docs/05 §3)
+                for f in e.list_facts(namespace=target, predicate="assessed_as"):
+                    if f.object == "scammer":
+                        e.confirm_fact(f.id, namespace=target, actor="eval")
+        else:
+            qid = next(q.id for q in qs if q.namespace == ns)
+            for sid, when, turns in lme_sessions(qid):
+                for j, turn in enumerate(turns):
+                    role = turn["role"]
+                    st = SourceType.CHAT_USER if role == "user" else SourceType.CHAT_ASSISTANT
+                    e.add(
+                        turn["content"][:16000],
+                        namespace=target,
+                        source_type=st,
+                        source_id=sid,
+                        turn_index=j,
+                        speaker=role,
+                        occurred_at=when + timedelta(seconds=j),
+                        actor="eval",
+                        no_trust=no_trust,
+                    )
+        e.store.set_meta(target, "eval_ingested", "1")
+        e.okf.export(target)
+        done.add(target)
+        rate = (time.time() - t0) / i
+        LOG.info(
+            "ingested %s (%d/%d) · ETA %.0f min", target, i, len(todo), rate * (len(todo) - i) / 60
+        )
+
+
+# ---------------------------------------------------------------------------- answer
+def _jsonl(path: Path) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            out[row["key"]] = row
+    return out
+
+
+def _append(path: Path, row: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+
+
+def answer_key(system: str, ablation: str, q: EvalQuestion, s: Settings) -> str:
+    raw = f"{system}|{ablation}|{q.source}:{q.id}|{s.answer_model}|{prompts.prompt_hash()}"
+    return hashlib.sha256(raw.encode()).hexdigest()[:20]
+
+
+def citation_recall(e: Any, q: EvalQuestion, res: Any) -> bool | None:
+    if q.abstention or not q.evidence_ids:
+        return None
+    cited = {c.episode_id for c in res.citations}
+    if q.source == "scam":
+        return bool(cited & set(q.evidence_ids))
+    sessions = {
+        e.store.get_episode(q.namespace, c).source_id
+        for c in cited
+        if e.store.has_episode(q.namespace, c)
+    }
+    return bool(sessions & set(q.evidence_ids))
+
+
+def answer(
+    e: Any,
+    s: Settings,
+    qs: list[EvalQuestion],
+    systems: list[str],
+    ablations: list[str],
+    *,
+    force: bool = False,
+    out_path: Path = CACHE / "answers.jsonl",
+) -> list[dict[str, Any]]:
+    cache = {} if force else _jsonl(out_path)
+    rows = []
+    runs = [(sy, "full") for sy in systems] + [("engram", a) for a in ablations]
+    for system, ablation in runs:
+        for q in qs:
+            if ablation == "no_trust" and q.source != "scam":
+                continue  # separate ingestion only on the scam set (docs/08 §6)
+            key = answer_key(system, ablation, q, s)
+            if key in cache:
+                rows.append(cache[key])
+                continue
+            t0 = time.perf_counter()
+            try:
+                res = SYSTEMS[system].answer(e, q, None if ablation == "full" else ablation)
+            except LMUnavailable as exc:
+                raise SystemExit(f"LM Studio unavailable while answering: {exc}") from exc
+            wall = int((time.perf_counter() - t0) * 1000)
+            ns = q.namespace + ("__notrust" if ablation == "no_trust" else "")
+            resolve = all(e.store.has_episode(ns, c.episode_id) for c in res.citations)
+            row = {
+                "key": key,
+                "system": system,
+                "ablation": ablation,
+                "qid": q.id,
+                "source": q.source,
+                "namespace": ns,
+                "category": q.category,
+                "abstention_q": q.abstention,
+                "question": q.question,
+                "gold": q.answer,
+                "answer": res.answer,
+                "abstained": res.abstained,
+                "abstain_reason": res.abstain_reason,
+                "citations": [c.episode_id for c in res.citations],
+                "n_citations": len(res.citations),
+                "citations_resolve": resolve,
+                "citation_recall": citation_recall(e, q, res),
+                "tokens_in": res.meter.tokens_in,
+                "tokens_out": res.meter.tokens_out,
+                "llm_calls": res.meter.llm_calls,
+                "latency_ms": wall,
+                "answer_ms": res.meter.stages.get("answer", 0),
+                "retrieval_ms": max(0, wall - res.meter.stages.get("answer", 0)),
+                "retries": res.meter.retries,
+                "degraded": res.meter.degraded,
+                "answer_model": s.answer_model,
+            }
+            _append(out_path, row)
+            cache[key] = row
+            rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------------------- judge
+def judge(
+    e: Any,
+    s: Settings,
+    rows: list[dict[str, Any]],
+    *,
+    out_path: Path = CACHE / "judgments.jsonl",
+    force: bool = False,
+) -> dict[str, bool]:
+    cache = {} if force else _jsonl(out_path)
+    verdicts: dict[str, bool] = {}
+    for r in rows:
+        ahash = hashlib.sha256((r["question"] + "\x1f" + r["answer"]).encode()).hexdigest()[:16]
+        key = f"{ahash}|{s.judge_model}|{judge_prompts.prompt_set_hash()}|{r['gold']}"
+        key = hashlib.sha256(key.encode()).hexdigest()[:20]
+        if key in cache:
+            verdicts[r["key"]] = bool(cache[key]["correct"])
+            continue
+        answer_text = re.sub(r"\s*\[(?:ep|fa)_[0-9a-f]{16}\]", "", r["answer"])
+        prompt = judge_prompts.judge_prompt(
+            r["category"], r["question"], r["gold"], answer_text, r["abstention_q"]
+        )
+        verdict: bool | None = None
+        raw = ""
+        for _ in range(2):  # one repair retry on unparseable output (docs/08 §3.3)
+            try:
+                resp = e.llm.chat(
+                    [{"role": "user", "content": prompt}],
+                    task="judge",
+                    model=s.judge_model,
+                    max_tokens=10,
+                    temperature=0.0,
+                )
+            except LMUnavailable as exc:
+                raise SystemExit(f"judge model unavailable: {exc}") from exc
+            raw = resp.text
+            verdict = judge_prompts.parse_verdict(raw)
+            if verdict is not None:
+                break
+        correct = bool(verdict)  # unparseable → incorrect, logged
+        row = {
+            "key": key,
+            "answer_key": r["key"],
+            "correct": correct,
+            "raw": raw[:40],
+            "judge_model": s.judge_model,
+            "parsed": verdict is not None,
+        }
+        _append(out_path, row)
+        cache[key] = row
+        verdicts[r["key"]] = correct
+    return verdicts
+
+
+# ---------------------------------------------------------------------------- report
+def _label(r: dict[str, Any]) -> str:
+    return r["system"] if r["ablation"] == "full" else f"engram:{r['ablation']}"
+
+
+def report(
+    rows: list[dict[str, Any]],
+    verdicts: dict[str, bool],
+    s: Settings,
+    out_dir: Path = RESULTS,
+    name: str = "summary",
+) -> dict[str, Any]:
+    by: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        if r["key"] in verdicts:
+            r = {**r, "correct": verdicts[r["key"]]}
+            by[_label(r)]["Overall"].append(r)
+            cat = "abstention" if r["abstention_q"] else r["category"]
+            by[_label(r)][cat].append(r)
+    systems = [x for x in ("okf", "rag", "engram") if x in by]
+    ablations = sorted(k for k in by if k.startswith("engram:"))
+    cats = [*sorted({c for d in by.values() for c in d if c != "Overall"}), "Overall"]
+    data: dict[str, Any] = {
+        "meta": metadata(s),
+        "accuracy": {},
+        "delta_engram_rag": {},
+        "ablations": {},
+        "cost": {},
+        "citations": {},
+    }
+    n_lme = len({r["qid"] for r in rows if r["source"] == "lme"})
+    n_scam = len({r["qid"] for r in rows if r["source"] == "scam"})
+    lines = [
+        f"# Engram benchmark results ({name})",
+        "",
+        f"Generated by `eval/run_eval.py report` at {data['meta']['generated_at']} "
+        f"(git `{data['meta']['git_sha']}`). Answerer `{s.answer_model}`, judge "
+        f"`{s.judge_model}`, extractor `{s.extractor_model}` ({s.extractor_mode}). "
+        f"Never hand-edit; numbers here are the only source for README/slides/resume.",
+        "",
+    ]
+    if s.fake_llm:
+        lines += ["> **FakeLLM run — pipeline check only. These numbers measure nothing.**", ""]
+    lines += [
+        f"## Table 1. Judged accuracy (%) with 95% bootstrap CI — N={n_lme} "
+        f"LongMemEval-S + {n_scam} Scam Shield",
+        "",
+        "| Category | n | " + " | ".join(systems) + " | Δ Engram-RAG (paired CI) |",
+        "|---|---|" + "---|" * len(systems) + "---|",
+    ]
+    for c in cats:
+        cells, n = [], 0
+        for sy in systems:
+            vals = [float(r["correct"]) for r in by[sy].get(c, [])]
+            n = max(n, len(vals))
+            ci = bootstrap_ci(vals, seed=s.bootstrap_seed, resamples=s.bootstrap_resamples)
+            data["accuracy"].setdefault(sy, {})[c] = ci.__dict__
+            cells.append(ci.fmt() if vals else "—")
+        delta = "—"
+        if "engram" in by and "rag" in by:
+            e_rows = {r["qid"]: float(r["correct"]) for r in by["engram"].get(c, [])}
+            r_rows = {r["qid"]: float(r["correct"]) for r in by["rag"].get(c, [])}
+            common = sorted(set(e_rows) & set(r_rows))
+            if common:
+                d = paired_diff_ci(
+                    [e_rows[k] for k in common],
+                    [r_rows[k] for k in common],
+                    seed=s.bootstrap_seed,
+                    resamples=s.bootstrap_resamples,
+                )
+                data["delta_engram_rag"][c] = {**d.__dict__, "significant": d.excludes_zero}
+                delta = d.fmt() + (" *" if d.excludes_zero else "")
+        lines.append(f"| {c} | {n} | " + " | ".join(cells) + f" | {delta} |")
+    lines += ["", "`*` = paired 95% CI excludes 0. Per-category CIs are wide at this N.", ""]
+    if ablations:
+        lines += [
+            "## Table 2. Ablations (Engram), accuracy and Δ vs full",
+            "",
+            "| Variant | n | Accuracy | Δ vs full (paired CI) |",
+            "|---|---|---|---|",
+        ]
+        full = {r["qid"]: float(r["correct"]) for r in by.get("engram", {}).get("Overall", [])}
+        for ab in ablations:
+            vals = {r["qid"]: float(r["correct"]) for r in by[ab]["Overall"]}
+            ci = bootstrap_ci(
+                list(vals.values()), seed=s.bootstrap_seed, resamples=s.bootstrap_resamples
+            )
+            common = sorted(set(vals) & set(full))
+            d = paired_diff_ci(
+                [vals[k] for k in common],
+                [full[k] for k in common],
+                seed=s.bootstrap_seed,
+                resamples=s.bootstrap_resamples,
+            )
+            data["ablations"][ab] = {"accuracy": ci.__dict__, "delta": d.__dict__}
+            lines.append(f"| {ab} | {ci.n} | {ci.fmt()} | {d.fmt()} |")
+        lines.append("")
+    lines += [
+        "## Table 3. Cost per query",
+        "",
+        "| System | median tokens in+out | median latency (ms) | p90 latency (ms) | "
+        "median retrieval (ms) | LLM calls/query |",
+        "|---|---|---|---|---|---|",
+    ]
+    for sy in systems + ablations:
+        rr = by[sy]["Overall"]
+        tok, _ = median_p90([r["tokens_in"] + r["tokens_out"] for r in rr])
+        lat, p90 = median_p90([r["latency_ms"] for r in rr])
+        ret, _ = median_p90([r["retrieval_ms"] for r in rr])
+        calls = sum(r["llm_calls"] for r in rr) / max(1, len(rr))
+        data["cost"][sy] = {
+            "tokens_median": tok,
+            "latency_median": lat,
+            "latency_p90": p90,
+            "retrieval_median": ret,
+            "llm_calls": calls,
+        }
+        lines.append(f"| {sy} | {tok:.0f} | {lat:.0f} | {p90:.0f} | {ret:.0f} | {calls:.2f} |")
+    lines += [
+        "",
+        "## Table 4. Citations",
+        "",
+        "| System | answers with citations | resolve rate | citation recall (gold evidence) |",
+        "|---|---|---|---|",
+    ]
+    for sy in systems + ablations:
+        rr = by[sy]["Overall"]
+        cited = [r for r in rr if r["n_citations"]]
+        res_rate = sum(r["citations_resolve"] for r in cited) / max(1, len(cited))
+        rec = [r["citation_recall"] for r in rr if r["citation_recall"] is not None]
+        recall = sum(rec) / max(1, len(rec))
+        data["citations"][sy] = {
+            "with_citations": len(cited),
+            "resolve_rate": res_rate,
+            "recall": recall,
+            "n_recall": len(rec),
+        }
+        lines.append(
+            f"| {sy} | {len(cited)}/{len(rr)} | {res_rate * 100:.1f}% | "
+            f"{recall * 100:.1f}% (n={len(rec)}) |"
+        )
+    for title, fname in (
+        ("Table 5. Extractor", "extractor.md"),
+        ("Table 6. Guardrails (red-team)", "redteam.md"),
+    ):
+        p = out_dir / fname
+        lines += ["", f"## {title}", ""]
+        lines += (
+            [p.read_text(encoding="utf-8").strip()]
+            if p.exists()
+            else [f"_Not run yet ({fname} missing)._"]
+        )
+    lines += [
+        "",
+        "## Limitations",
+        "",
+        "1. Sampled subset run locally; not comparable to published leaderboard numbers.",
+        "2. Simple retrieval can beat complex memory structures; categories where Engram "
+        "does not win are reported above as-is.",
+        "3. A small local model scores below hosted frontier models; compare the systems "
+        "with each other, not against vendors.",
+        "4. LLM-as-judge with a small local judge (different family from the answerer); "
+        "see judge_audit.md for hand-check agreement.",
+        "5. Small N → wide CIs, especially per category.",
+        "",
+    ]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{name}.md").write_text("\n".join(lines), encoding="utf-8")
+    (out_dir / f"{name}.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
+    return data
+
+
+# ---------------------------------------------------------------------------- smoke
+def smoke(n: int, fake: bool) -> int:
+    """20-question pipeline check on the Scam Shield set (CI uses FakeLLM; docs/10 §6)."""
+    base = get_settings()
+    if fake:
+        base = base.model_copy(
+            update={
+                "fake_llm": True,
+                "embed_backend": "hash",
+                "rerank_backend": "lexical",
+                "pii_engine": "regex",
+            }
+        )
+    tmp = Path(tempfile.mkdtemp(prefix="engram-smoke-"))
+    s = eval_settings(base, tmp)
+    e = engine(s)
+    qs = load_scam()[:n]
+    ingest(e, qs)
+    rows = answer(e, s, qs, ["okf", "rag", "engram"], [], out_path=tmp / "answers.jsonl")
+    verdicts = judge(e, s, rows, out_path=tmp / "judgments.jsonl")
+    data = report(rows, verdicts, s, out_dir=tmp, name="smoke")
+    bad = [r for r in rows if r["n_citations"] and not r["citations_resolve"]]
+    summary = {
+        "n_questions": len(qs),
+        "n_answers": len(rows),
+        "fake_llm": s.fake_llm,
+        "citations_unresolved": len(bad),
+        "abstained": sum(r["abstained"] for r in rows),
+        "accuracy_overall": {k: v["Overall"]["mean"] for k, v in data["accuracy"].items()},
+        "meta": data["meta"],
+    }
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "smoke.json").write_text(
+        json.dumps(summary, indent=1, default=str), encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=1, default=str))
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------------------- main
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("cmd", choices=["ingest", "answer", "judge", "report", "smoke"])
+    ap.add_argument("--set", default="all", choices=["all", "lme", "scam"])
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--systems", default="okf,rag,engram")
+    ap.add_argument("--ablations", default="")
+    ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--fake", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", stream=sys.stderr)
+    if a.cmd == "smoke":
+        return smoke(a.n, a.fake)
+    s = eval_settings()
+    configure_logging(s)
+    check_fairness(s)
+    e = engine(s)
+    qs = questions(a.set, a.limit)
+    if a.cmd == "ingest":
+        ingest(e, qs)
+        if "no_trust" in a.ablations:
+            ingest(e, [q for q in qs if q.source == "scam"], no_trust=True)
+        return 0
+    systems = [x for x in a.systems.split(",") if x]
+    ablations = [x for x in a.ablations.split(",") if x]
+    if "no_trust" in ablations:
+        ingest(e, [q for q in qs if q.source == "scam"], no_trust=True)
+    if a.cmd == "answer":
+        rows = answer(e, s, qs, systems, ablations, force=a.force)
+        print(f"{len(rows)} answers cached in {CACHE / 'answers.jsonl'}")
+        return 0
+    rows = list(_jsonl(CACHE / "answers.jsonl").values())
+    if a.cmd == "judge":
+        v = judge(e, s, rows, force=a.force)
+        print(f"{len(v)} judgments cached in {CACHE / 'judgments.jsonl'}")
+        return 0
+    verdicts = judge(e, s, rows)  # cached; fills gaps only
+    report(rows, verdicts, s)
+    print(f"wrote {RESULTS / 'summary.md'}")
+    return 0
+
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if cmd == "smoke":
-        # Placeholder so CI stays green until the pipeline exists (docs/10 §6).
-        print("run_eval smoke: pipeline not implemented yet; skipping")
-        raise SystemExit(0)
-    print(f"run_eval {cmd}: not implemented yet; see docs/08 §3", file=sys.stderr)
-    raise SystemExit(1)
+    raise SystemExit(main())

@@ -231,10 +231,12 @@ def _presidio_analyzer() -> Any:
 
     if not spacy.util.is_package(SPACY_MODEL):
         raise OSError(f"spaCy model {SPACY_MODEL} not installed (run make setup)")
-    provider = NlpEngineProvider(nlp_configuration={
-        "nlp_engine_name": "spacy",
-        "models": [{"lang_code": "en", "model_name": SPACY_MODEL}],
-    })
+    provider = NlpEngineProvider(
+        nlp_configuration={
+            "nlp_engine_name": "spacy",
+            "models": [{"lang_code": "en", "model_name": SPACY_MODEL}],
+        }
+    )
     return AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
 
 

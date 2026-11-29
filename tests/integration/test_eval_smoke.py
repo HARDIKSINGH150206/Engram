@@ -1,0 +1,54 @@
+"""Benchmark pipeline smoke with FakeLLM (docs/10 §6): ingest → answer → judge → report."""
+
+from __future__ import annotations
+
+import json
+
+from eval import run_eval
+from eval.judge_prompts import judge_prompt, parse_verdict
+
+
+def test_smoke_pipeline(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(run_eval, "RESULTS", tmp_path)
+    assert run_eval.smoke(6, fake=True) == 0
+    data = json.loads((tmp_path / "smoke.json").read_text())
+    assert data["n_answers"] == 18 and data["citations_unresolved"] == 0
+
+
+def test_answer_cache_is_reused(tmp_path, settings) -> None:
+    s = run_eval.eval_settings(settings, tmp_path)
+    e = run_eval.engine(s)
+    qs = run_eval.load_scam()[:2]
+    run_eval.ingest(e, qs)
+    out = tmp_path / "a.jsonl"
+    first = run_eval.answer(e, s, qs, ["engram"], [], out_path=out)
+    lines = out.read_text().count("\n")
+    again = run_eval.answer(e, s, qs, ["engram"], [], out_path=out)
+    assert [r["key"] for r in first] == [r["key"] for r in again]
+    assert out.read_text().count("\n") == lines  # nothing recomputed
+
+
+def test_judge_prompts_are_the_official_templates() -> None:
+    p = judge_prompt("knowledge-update", "Q?", "A", "resp", abstention=False)
+    assert "updated answer is the required answer" in p
+    assert "unanswerable question" in judge_prompt("multi-session", "Q", "A", "r", True)
+    assert parse_verdict("Yes.") is True and parse_verdict("no") is False
+    assert parse_verdict("maybe") is None
+
+
+def test_fairness_rule() -> None:
+    from engram.config import Settings
+
+    ok = Settings(
+        _env_file=None,
+        answer_model="qwen2.5-7b-instruct",
+        judge_model="meta-llama-3.1-8b-instruct",
+        fake_llm=False,
+    )
+    run_eval.check_fairness(ok)
+    bad = ok.model_copy(update={"judge_model": "qwen2.5-14b-instruct"})
+    try:
+        run_eval.check_fairness(bad)
+        raise AssertionError("same-family judge must be rejected")
+    except SystemExit:
+        pass
