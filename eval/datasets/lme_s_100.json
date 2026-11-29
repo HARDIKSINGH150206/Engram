@@ -1,0 +1,416 @@
+{
+ "_comment": "LongMemEval-S (xiaowu0162/longmemeval-cleaned, MIT) stratified sample; ids only. See docs/08 \u00a72.1.",
+ "seed": 13,
+ "n": 100,
+ "counts": {
+  "knowledge-update": 16,
+  "multi-session": 26,
+  "single-session-assistant": 11,
+  "single-session-preference": 6,
+  "single-session-user": 14,
+  "temporal-reasoning": 27
+ },
+ "abstention": 5,
+ "questions": [
+  {
+   "question_id": "06db6396",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "0ddfec37_abs",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "2133c1b5",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "22d2cb42",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "41698283",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "4d6b87c8",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "50635ada",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "5831f84d",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "603deb26",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "6a1eabeb",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "9ea5eabc",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "a2f3aa27",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "db467c8c",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "e493bb7c",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "f685340e",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "f685340e_abs",
+   "question_type": "knowledge-update"
+  },
+  {
+   "question_id": "099778bb",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "2311e44b_abs",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "28dc39ac",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "3fdac837",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "4adc0475",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "55241a1f",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "6456829e",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "6456829e_abs",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "73d42213",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "7405e8b1",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "88432d0a",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "91b15a6e",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "9d25d4e0",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "a08a253f",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "aae3761f",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "ba358f49_abs",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "d6062bb9",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "d682f1a2",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "e3038f8c",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "eeda8a6d",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "efc3f7c2",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "f35224e0",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "gpt4_15e38248",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "gpt4_372c3eed",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "gpt4_731e37d7",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "gpt4_e05b82a6",
+   "question_type": "multi-session"
+  },
+  {
+   "question_id": "1de5cff2",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "4baee567",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "5809eb10",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "6222b6eb",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "778164c6",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "8b9d4367",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "ac031881",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "b759caee",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "c4f10528",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "c7cf7dfd",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "ceb54acb",
+   "question_type": "single-session-assistant"
+  },
+  {
+   "question_id": "0a34ad58",
+   "question_type": "single-session-preference"
+  },
+  {
+   "question_id": "505af2f5",
+   "question_type": "single-session-preference"
+  },
+  {
+   "question_id": "95228167",
+   "question_type": "single-session-preference"
+  },
+  {
+   "question_id": "afdc33df",
+   "question_type": "single-session-preference"
+  },
+  {
+   "question_id": "d24813b1",
+   "question_type": "single-session-preference"
+  },
+  {
+   "question_id": "fca70973",
+   "question_type": "single-session-preference"
+  },
+  {
+   "question_id": "37d43f65",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "3b6f954b",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "51a45a95",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "545bd2b5",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "58bf7951",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "66f24dbb",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "6f9b354f",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "853b0a1d",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "8550ddae",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "95bcc1c8",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "c5e8278d",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "f4f1d8a4",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "f8c5f88b",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "faba32e5",
+   "question_type": "single-session-user"
+  },
+  {
+   "question_id": "08f4fc43",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "2a1811e2",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "370a8ff4",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "71017276",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "8077ef71",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "b29f3365",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "bbf86515",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "bcbe585f",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_1d4ab0c9",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_21adecb5",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_2312f94c",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_2487a7cb",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_2d58bcd6",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_2f56ae70",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_45189cb4",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_68e94288",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_6dc9b45b",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_70e84552",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_7abb270c",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_7ddcf75f",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_7de946e7",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_93f6379c",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_a2d1d1f6",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_b5700ca0",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_ec93e27f",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_f49edff3",
+   "question_type": "temporal-reasoning"
+  },
+  {
+   "question_id": "gpt4_fa19884d",
+   "question_type": "temporal-reasoning"
+  }
+ ]
+}

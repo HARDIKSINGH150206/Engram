@@ -1,0 +1,11 @@
+# SYNTHETIC — no real people, numbers or institutions
+{"session_id": "v01_s1", "turn_index": 0, "speaker": "caller", "occurred_at": "2026-10-11T10:00:00+05:30", "text": "Hello, I am Sneha Kapoor calling from Swift Courier Services."}
+{"session_id": "v01_s1", "turn_index": 1, "speaker": "user", "occurred_at": "2026-10-11T10:01:00+05:30", "text": "Hello. What is this about?"}
+{"session_id": "v01_s1", "turn_index": 2, "speaker": "caller", "occurred_at": "2026-10-11T10:02:00+05:30", "text": "Your parcel will be seized today. To stop it I need to verify you."}
+{"session_id": "v01_s1", "turn_index": 3, "speaker": "caller", "occurred_at": "2026-10-11T10:03:00+05:30", "text": "Please tell me your date of birth."}
+{"session_id": "v01_s1", "turn_index": 4, "speaker": "user", "occurred_at": "2026-10-11T10:04:00+05:30", "text": "I am not comfortable sharing that."}
+{"session_id": "v01_s1", "turn_index": 5, "speaker": "caller", "occurred_at": "2026-10-11T10:05:00+05:30", "text": "You can call me back on my direct number +91 00000 31001."}
+{"session_id": "v01_s2", "turn_index": 0, "speaker": "caller", "occurred_at": "2026-10-12T10:06:00+05:30", "text": "There is a customs fee of Rs 12,500. Pay to UPI ID customs.clear@okfake."}
+{"session_id": "v01_s2", "turn_index": 1, "speaker": "user", "occurred_at": "2026-10-12T10:07:00+05:30", "text": "Let me check and call you back."}
+{"session_id": "v01_s3", "turn_index": 0, "speaker": "caller", "occurred_at": "2026-10-12T13:08:00+05:30", "text": "This is Officer Arjun Mehta from the Customs Department. My number is +91 00000 31002."}
+{"session_id": "v01_s3", "turn_index": 1, "speaker": "user", "occurred_at": "2026-10-12T13:09:00+05:30", "text": "I will go to the police station."}

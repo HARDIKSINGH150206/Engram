@@ -26,6 +26,7 @@ setup:  ## create venv, install pinned deps, spaCy model, pre-commit
 	$(PY) -m ensurepip --upgrade >/dev/null 2>&1 || true
 	$(PY) -m pip install -U pip uv
 	$(BIN)/uv pip install --python $(PY) -r requirements.txt -r requirements-dev.txt $(TORCH_INDEX)
+	$(BIN)/uv pip install --python $(PY) -e . --no-deps
 	$(PY) -m spacy download en_core_web_sm
 	$(BIN)/pre-commit install
 	@test -f .env || cp .env.example .env
