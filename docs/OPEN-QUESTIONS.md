@@ -4,7 +4,7 @@
 
 | # | Question | Default if unanswered | Owner | Resolve by |
 |---|---|---|---|---|
-| Q1 | **OKF v0.2 spec details** (manifest, front-matter keys, link syntax, provenance) — doc 15 is provisional. | Keep provisional layout with an `x-engram` extension key. | Claude Code (read the spec) | H0.2 |
+| ~~Q1~~ | ~~OKF v0.2 spec details~~ — **resolved 2026-11-29, see ADR-0014.** | — | — | — |
 | Q2 | Exact LM Studio model identifiers and whether the 7B answerer runs fast enough at 8k context on the 4050. | Qwen2.5-7B Q4_K_M; drop to 3B if answer latency > 15 s. | Hardik + Claude Code | H0.8 |
 | Q3 | Eval size N after the throughput gate. | 100 if projected ingest ≤ 6 h, else 60, else 40. | Claude Code | H0.8 |
 | Q4 | Teacher endpoint for labels (which hosted provider/model, API key available?). | Local Qwen2.5-7B teacher, 600 examples. | Hardik | H3 |

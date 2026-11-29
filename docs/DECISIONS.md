@@ -22,7 +22,7 @@
 - **Consequences:** Lighter install, no extra LLM calls for rails, fully offline.
 
 ### ADR-0004 · OKF layout is provisional until the v0.2 spec is read
-- **Status:** provisional
+- **Status:** superseded by ADR-0014
 - **Context:** The foundation docs were written without access to the OKF v0.2 spec in `GoogleCloudPlatform/knowledge-catalog`.
 - **Decision:** Doc 15 defines a provisional layout with `[PROVISIONAL]` markers; Engram-specific fields go under an extension key. The writer/reader are isolated in `engram/okf/`.
 - **Consequences:** First task at H0.2 is to read the spec, correct doc 15 and update this ADR with the spec commit SHA.
@@ -75,3 +75,16 @@
 ---
 
 *Add new ADRs below this line.*
+
+### ADR-0014 · OKF bundle layout follows the real OKF v0.2 spec
+- **Status:** accepted (2026-11-29)
+- **Context:** ADR-0004 left the OKF layout provisional. The spec (`okf/SPEC.md`, GoogleCloudPlatform/knowledge-catalog @ `c7947f60eb8acedbf1b3a264d35ca8ef9edec5f2`, Apache-2.0) has now been read.
+- **Decision:** Differences from the provisional layout, all applied in doc 15:
+  1. **No `okf.yaml` manifest.** The bundle-root `index.md` carries `okf_version: "0.2"` in front matter (the only index allowed to); Engram counts go under `x-engram` there.
+  2. **Links are standard markdown links** with bundle-relative absolute paths (`/concepts/caller.md`), not `[[wiki-links]]`.
+  3. **No typed `relations` front-matter key in OKF.** Typed facts live under the `x-engram.facts` extension key; the body mirrors entity-object facts as links.
+  4. **Provenance uses `sources[]`** (`id`, `resource`, `title`, `author`) with per-claim **footnotes keyed by source id**; Engram uses the episode id as the source id.
+  5. **Trust/lifecycle use `generated`, `verified`, `status`.** `generated.by` = `engram/<version>`; USER_CONFIRMED facts add `verified: {by: human:user}` (human-reviewed tier); a concept with no current facts gets `status: deprecated`.
+  6. `index.md` files per directory and a `log.md` (date-grouped, newest first) are generated.
+  7. Concept ids are file paths without `.md` (`concepts/<slug>`, `sources/<ep_id>`, `topics/<slug>`).
+- **Consequences:** The bundle is conformant OKF v0.2 (every non-reserved file has a `type`); standard OKF consumers see entities, sources and links, and ignore `x-engram`. Engram's round-trip relies on `x-engram`, which consumers must preserve (spec §4.1).
