@@ -89,9 +89,11 @@ def validate(
     )
     if invalid:
         out.warnings.append(f"removed {len(invalid)} citation(s) not present in the evidence")
-    if pii.contains_raw_pii(out.answer):
-        out.answer = pii.redact(out.answer, owner="user", hmac_key=hmac_key).text
-        out.warnings.append("answer PII redacted by output guard")
+    context = "\n".join(e.text for e in evidence)
+    guarded, leaked = pii.redact_unseen(out.answer, context)
+    if leaked:
+        out.answer = guarded
+        out.warnings.append(f"answer PII not present in evidence redacted ({', '.join(leaked)})")
     for e in evidence:
         if e.ref_id in valid and e.node_id.startswith("fa_"):
             valid[e.ref_id].add(e.node_id)
