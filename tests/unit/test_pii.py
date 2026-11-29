@@ -56,7 +56,9 @@ def test_luhn_and_verhoeff() -> None:
 def test_user_pii_is_replaced_with_typed_placeholders() -> None:
     text = "My number is +91 98765 43210, email asha@example.com, PAN ABCDE1234F."
     r = pii.redact(text, owner="user", hmac_key=KEY)
-    assert "98765" not in r.text and "asha@example.com" not in r.text and "ABCDE1234F" not in r.text
+    assert (
+        "98765" not in r.text and "asha@example.com" not in r.text and "ABCDE1234F" not in r.text
+    )  # pragma: allowlist secret
     assert "<PHONE_1>" in r.text and "<EMAIL_1>" in r.text and "<PAN_1>" in r.text
     assert set(r.types) == {"PHONE_NUMBER", "EMAIL_ADDRESS", "IN_PAN"}
     assert r.identifiers == {}
