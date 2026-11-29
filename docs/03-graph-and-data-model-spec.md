@@ -227,8 +227,9 @@ CREATE TABLE IF NOT EXISTS facts (
   valid_from TEXT NOT NULL, valid_to TEXT, recorded_at TEXT NOT NULL,
   confidence REAL NOT NULL, trust INTEGER NOT NULL, status TEXT NOT NULL,
   episode_id TEXT NOT NULL REFERENCES episodes(id), extractor TEXT NOT NULL,
-  CHECK ((object_id IS NULL) <> (object_literal IS NULL))
+  CHECK ((object_id IS NULL) <> (object_literal IS NULL) OR status = 'forgotten')  -- forget wipes literals
 );
+CREATE INDEX IF NOT EXISTS ix_fa_episode ON facts(namespace, episode_id);
 CREATE INDEX IF NOT EXISTS ix_fa_open ON facts(namespace, subject_id, predicate, qualifier, valid_to);
 
 CREATE TABLE IF NOT EXISTS edges (
@@ -254,7 +255,7 @@ CREATE TABLE IF NOT EXISTS conflicts (
 CREATE TABLE IF NOT EXISTS audit_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, namespace TEXT NOT NULL,
   actor TEXT NOT NULL,            -- 'ingest' | 'ui' | 'mcp' | 'eval' | 'system'
-  action TEXT NOT NULL,           -- inserted|duplicate|superseded|blocked|flagged_conflict|quarantined|redacted|forgotten|conflict_resolved|corroborated
+  action TEXT NOT NULL,           -- see engram/audit.py Action (docs/17 §8)
   target_id TEXT, source_episode_id TEXT, trust INTEGER,
   decision TEXT NOT NULL, details TEXT NOT NULL DEFAULT '{}'
 );
@@ -264,7 +265,13 @@ CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit_log
 BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
 
 CREATE TABLE IF NOT EXISTS quarantine (
-  episode_id TEXT PRIMARY KEY, raw_output TEXT, error TEXT, created_at TEXT NOT NULL
+  episode_id TEXT PRIMARY KEY, namespace TEXT NOT NULL,   -- namespace on every row (§9)
+  raw_output TEXT, error TEXT, created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS asks (           -- read traces for why() (docs/16 §1)
+  id TEXT PRIMARY KEY, namespace TEXT NOT NULL, ts TEXT NOT NULL,
+  question TEXT NOT NULL, payload TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);  -- schema_version, etc.
@@ -276,7 +283,7 @@ Datetimes are stored as ISO‑8601 UTC strings (`2026-11-28T16:05:00Z`), which s
 
 ## 8. NetworkX view
 
-- `nx.MultiDiGraph`, one per namespace, built lazily from SQLite and cached; invalidated by a write counter in `meta`.
+- `nx.MultiDiGraph`, one per namespace, built lazily from SQLite and cached; invalidated by a per-namespace write counter in `meta` (`wc:<namespace>`, bumped on every committed write transaction).
 - Node attributes: `kind` (`entity|fact|episode|topic`) + the model fields needed for rendering and filtering (`name`, `type`, `predicate`, `valid_from`, `valid_to`, `trust`, `status`).
 - Edge attributes: `type`, `label`, `weight`.
 - PPR runs on an **undirected weighted projection** of the k-hop ego graph (see 16). Weights: `ABOUT 1.0`, `RELATES_TO 1.0`, `DERIVED_FROM 0.5`, `MENTIONS 0.3`, `SUPERSEDES 0.2` (historical queries raise this to 1.0), `IN_TOPIC 0.2`.
