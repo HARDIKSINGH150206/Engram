@@ -88,3 +88,9 @@
   6. `index.md` files per directory and a `log.md` (date-grouped, newest first) are generated.
   7. Concept ids are file paths without `.md` (`concepts/<slug>`, `sources/<ep_id>`, `topics/<slug>`).
 - **Consequences:** The bundle is conformant OKF v0.2 (every non-reserved file has a `type`); standard OKF consumers see entities, sources and links, and ignore `x-engram`. Engram's round-trip relies on `x-engram`, which consumers must preserve (spec §4.1).
+
+### ADR-0015 · Predicate additions and has_relationship cardinality
+- **Status:** accepted (2026-11-29)
+- **Context:** Doc 03 §4 listed `has_relationship` as multi in the table but "single per (subject, label)" in prose. The demo also needs a single-valued predicate for the user's judgement of the caller (the poisoning target in beat 5) and a predicate for the UPI id used.
+- **Decision:** `has_relationship` is multi-valued (two sisters are normal). Added `assessed_as` (single, literal) and `uses_payment_id` (multi, identifier entity). The qualifier is part of the supersession key and is appended to the fact-id hash only when present. API result types live in `engram/models.py`, errors in `engram/errors.py`.
+- **Consequences:** "Asha confirmed the caller is genuine" from an untrusted document becomes `caller assessed_as "genuine bank officer"`, which conflicts with the user-confirmed `assessed_as "scammer"` instead of superseding it.

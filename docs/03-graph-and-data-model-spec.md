@@ -25,7 +25,7 @@ Why facts are nodes (not just edges): a fact needs its own time validity, trust,
 |---|---|---|---|
 | Episode | `ep_` + 16 hex | `sha256(namespace ‖ "\x1f" ‖ source_id ‖ "\x1f" ‖ turn_index ‖ "\x1f" ‖ normalized_text)[:16]` | Deterministic → idempotent ingestion. |
 | Entity | `en_` + 16 hex | `sha256(namespace ‖ type ‖ canonical_name_lower)[:16]` | Aliases do not change the id. Merges keep the older id and record `merged_into`. |
-| Fact | `fa_` + 16 hex | `sha256(namespace ‖ subject_id ‖ predicate ‖ object_key ‖ episode_id)[:16]` | Same statement from a *different* episode is a different fact node (corroboration); see §6. |
+| Fact | `fa_` + 16 hex | `sha256(namespace ‖ subject_id ‖ predicate ‖ object_key ‖ episode_id [‖ qualifier])[:16]` | Same statement from a *different* episode is a different fact node (corroboration); see §6. The qualifier is appended only when present (it is part of the fact key). |
 | Topic | `tp_` + 16 hex | `sha256(namespace ‖ sorted member ids)[:16]` | Recomputed by batch job. |
 | Edge | `ed_` + 16 hex | `sha256(type ‖ src ‖ dst ‖ label)[:16]` | |
 | Audit | integer autoincrement | | Append-only. |
@@ -92,10 +92,14 @@ Extraction uses a **closed core vocabulary + open tail**. Core predicates have k
 | `has_relationship` | multi | entity(person) + label | user has_relationship(sister) Priya |
 | `scheduled` | multi | entity(event) + time | |
 | `status` | single | literal | order status "shipped" |
+| `assessed_as` | single | literal | caller assessed_as "scammer" (the user's judgement; the poisoning demo's target) |
+| `uses_payment_id` | multi | entity(identifier) | caller uses_payment_id kyc.verify@okfake |
 | `count_of:<thing>` | single | number | user count_of:bikes 3 (knowledge-update questions love these) |
 | `occurred_at` | single | datetime | event occurred_at … |
 
-Cardinality table lives in `engram/graph/predicates.py` and is the only place to change it. Single-valued predicates may be *qualified*: `has_relationship` is single per `(subject, label)`.
+Cardinality table lives in `engram/graph/predicates.py` and is the only place to change it. The qualifier (e.g. the relationship label) is part of the supersession key `(subject, predicate, qualifier)`. `has_relationship` stays **multi-valued** as in the table (a user can have two sisters; ADR-0015).
+
+Retractions use the literal object `"<none>"` (17 §4): stored as a fact that closes its predecessor and is never retrieved as an answer.
 
 ## 5. Pydantic models (normative)
 
