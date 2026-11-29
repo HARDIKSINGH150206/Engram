@@ -5,19 +5,24 @@ Spec: docs/09 §4.1, ADR-0005. Deterministic (training seed 42; gold uses a diff
 UPI handles never overlap the Scam Shield eval data (eval numbers use +91 00000 1xxxx-3xxxx; ours
 use 5xxxx-9xxxx), and `eval/check_disjoint.py` verifies it. SYNTHETIC — no real people.
 
-    python training/gen_inputs.py            # training/data/inputs.jsonl (1,500) + gold_inputs.jsonl (150)
+    python training/gen_inputs.py            # training/data/inputs.jsonl (1,500) + gold_inputs.jsonl (87)
 """
 
 from __future__ import annotations
 
 import json
 import random
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from engram.graph.schema import normalize_text
+
 OUT = Path(__file__).parent / "data"
 SLICES = {"personal": 700, "scam": 300, "document": 200, "adversarial": 150, "negative": 150}
-GOLD_N = 150
+GOLD_N = 150  # generated; ~87 remain after drop_overlap (ADR-0023)
 
 PERSONAS_TRAIN = [
     "Meena",
@@ -247,11 +252,22 @@ def generate(n_by_slice: dict[str, int], seed: int, personas: list[str]) -> list
     return out
 
 
+def drop_overlap(gold: list[dict], train: list[dict]) -> list[dict]:
+    """Drop gold inputs whose exact normalized text also occurs in training (ADR-0023).
+
+    Train and gold share sentence templates, so short or persona-free sentences ("Okay,
+    thanks.", "I have two cats at home.") are generated in both; keeping them would let the
+    extractor F1 reward memorization. Same normalization as ``eval/check_disjoint.py``.
+    """
+    seen = {normalize_text(x["text"]).casefold() for x in train}
+    return [g for g in gold if normalize_text(g["text"]).casefold() not in seen]
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     train = generate(SLICES, 42, PERSONAS_TRAIN)
     gold_slices = {k: max(1, v * GOLD_N // sum(SLICES.values())) for k, v in SLICES.items()}
-    gold = generate(gold_slices, 4242, PERSONAS_GOLD)
+    gold = drop_overlap(generate(gold_slices, 4242, PERSONAS_GOLD), train)
     for name, rows in (("inputs.jsonl", train), ("gold_inputs.jsonl", gold)):
         (OUT / name).write_text(
             "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8"

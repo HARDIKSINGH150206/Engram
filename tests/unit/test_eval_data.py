@@ -57,3 +57,59 @@ def test_disjointness_detects_copies() -> None:
     evals = ["Hello madam, I am Rahul Verma calling from Kaveri National Bank."]
     assert check(["hello madam,  i am rahul verma calling from kaveri national bank."], evals)
     assert not check(["I moved to Pune last month and started a new job."], evals)
+
+
+# ---- gold-vs-train disjointness (ADR-0023) ---------------------------------------------------
+
+_MARK = "TEXT (extract facts from this only):\n"
+
+
+def _sft(text: str) -> str:
+    return json.dumps(
+        {
+            "id": "x",
+            "prompt": [
+                {"role": "system", "content": "s"},
+                {"role": "user", "content": f"Speaker: user\n{_MARK}{text}"},
+            ],
+        }
+    )
+
+
+def test_check_gold_flags_exact_text_at_any_length() -> None:
+    from eval.check_disjoint import check_gold
+
+    train = ["Okay, thanks.", "I moved to Bhopal last month."]
+    gold = ["okay,  THANKS.", "I moved to Bhopal last month.", "I moved to Pune last month."]
+    assert check_gold(train, gold) == ["okay,  THANKS.", "I moved to Bhopal last month."]
+    assert check_gold(train, ["Something new entirely."]) == []
+
+
+def test_turns_read_sft_prompts_and_keep_gold_separate(tmp_path: Path) -> None:
+    from eval.check_disjoint import check_gold, gold_turns, training_turns
+
+    (tmp_path / "inputs.jsonl").write_text(json.dumps({"text": "raw input"}) + "\n")
+    (tmp_path / "train.jsonl").write_text(_sft("I have two cats at home.") + "\n")
+    (tmp_path / "labels_checkpoint.jsonl").write_text(json.dumps({"id": "x"}) + "\n")
+    (tmp_path / "gold_inputs.jsonl").write_text(json.dumps({"text": "I have two cats at home."}))
+    (tmp_path / "gold_test_raw.jsonl").write_text(_sft("gold only sentence") + "\n")
+    train, gold = training_turns(tmp_path), gold_turns(tmp_path)
+    assert sorted(train) == ["I have two cats at home.", "raw input"]  # prompt body, not header
+    assert sorted(gold) == ["I have two cats at home.", "gold only sentence"]
+    assert check_gold(train, gold) == ["I have two cats at home."]
+
+
+def test_generated_gold_has_no_training_text() -> None:
+    from eval.check_disjoint import check_gold
+    from training import gen_inputs
+
+    train = gen_inputs.generate(gen_inputs.SLICES, 42, gen_inputs.PERSONAS_TRAIN)
+    n = gen_inputs.GOLD_N
+    slices = {
+        k: max(1, v * n // sum(gen_inputs.SLICES.values())) for k, v in gen_inputs.SLICES.items()
+    }
+    raw = gen_inputs.generate(slices, 4242, gen_inputs.PERSONAS_GOLD)
+    gold = gen_inputs.drop_overlap(raw, train)
+    assert check_gold([x["text"] for x in train], [x["text"] for x in raw])  # templates collide
+    assert check_gold([x["text"] for x in train], [x["text"] for x in gold]) == []
+    assert 0 < len(gold) < len(raw)
