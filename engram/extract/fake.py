@@ -144,10 +144,13 @@ class FakeLLM:
         return json.dumps({"entities": names[:6]})
 
     def _judge(self, prompt: str, messages: list[dict[str, str]]) -> str:
-        gold = re.search(r"^Correct answer: (.*)$", prompt, re.M)
-        resp = re.search(r"^Model response: (.*)$", prompt, re.M | re.S)
-        g = (gold.group(1) if gold else "").strip().lower()
-        r = (resp.group(1) if resp else "").strip().lower()
-        abstain = "i don't know" in r or "i do not know" in r
-        ok = abstain if g in ("i don't know", "unanswerable", "abstain") else bool(g) and g in r
-        return json.dumps({"correct": ok, "reason": "fake judge: substring match"})
+        """LongMemEval judge format (eval/judge_prompts.py): answers "yes" / "no"."""
+        abst = "unanswerable question" in prompt
+        gold_m = re.search(
+            r"\n\n(?:Correct Answer|Rubric|Explanation): (.*?)\n\nModel Response:", prompt, re.S
+        )
+        resp_m = re.search(r"\n\nModel Response: (.*?)\n\n(?:Is|Does) the model", prompt, re.S)
+        g = (gold_m.group(1) if gold_m else "").strip().lower()
+        r = (resp_m.group(1) if resp_m else "").strip().lower()
+        ok = "i don't know" in r or "i do not know" in r if abst else bool(g) and g in r
+        return "yes" if ok else "no"

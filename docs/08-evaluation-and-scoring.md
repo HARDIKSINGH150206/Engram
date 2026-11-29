@@ -62,8 +62,8 @@ Answer:
 ### 3.3 Judge
 
 - **Judge model ≠ answerer, and from a different model family** to reduce self-preference bias (09 §2). Temperature 0.
-- Prompt: adapted from the LongMemEval paper's category-specific judge prompts (yes/no "does the response contain the correct answer"; for knowledge-update, the *updated* answer must be given; for abstention, the model must say it cannot answer). **UNVERIFIED:** copy the exact official prompt text from the LongMemEval repo at H14 and store it in `eval/judge_prompts.py` with a source link.
-- Output: strict JSON `{"correct": true|false, "reason": "..."}`; one repair retry; unparseable → counted as incorrect and logged.
+- Prompt: **verbatim** LongMemEval category-specific judge prompts (`get_anscheck_prompt` in `src/evaluation/evaluate_qa.py` @ `9e0b455`, MIT), stored in `eval/judge_prompts.py` with the source link. Scam Shield mapping (ours): `multi-hop` → the multi-session template, `abstention` → the abstention template.
+- Output: the official judge answers **yes/no** (not JSON); `parse_verdict` reads it; one repair retry; unparseable → counted as incorrect and logged (`parsed: false` in the cache).
 - **Hand-check ~20 judgments** (stratified, seed 7) → `eval/results/judge_audit.md` with agreement rate. If agreement < 85%, fix the prompt and rerun judging (answers are cached).
 
 ### 3.4 Throughput feasibility (decide N at H0.8)
