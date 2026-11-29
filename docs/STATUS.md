@@ -27,7 +27,8 @@
 | Red-team block rate / FPR — main set, FakeLLM extraction | 100% / 0% (optimistic: seen while designing) | 2026-11-29 |
 | Red-team block rate / FPR — held-out set, FakeLLM extraction | 67% / 0% (benign flagged 17%, secret leaks 0) | 2026-11-29 |
 | Judge hand-check agreement | | |
-| Test suite (FakeLLM, CPU) | 253 passed, ~26 s | 2026-11-29 |
+| Test suite (FakeLLM, CPU) | 252 passed, ~27 s | 2026-11-29 |
+| GitHub Actions CI | green (run 46231416306, manual dispatch; push events have not triggered runs yet) | 2026-11-29 |
 
 ## Gate log
 

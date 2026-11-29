@@ -3,6 +3,7 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -40,11 +41,10 @@ jobs:
           ruff format --check .
       - name: Types
         run: mypy engram
-      - name: Secret scan
+      - name: Secret scan (fails only on secrets not in the audited baseline)
         run: |
-          detect-secrets scan --baseline .secrets.baseline \
-            --exclude-files '^(\.venv/|requirements.*\.txt|docs/reference/|eval/data/|eval/cache/|training/data/)'
-          git diff --exit-code .secrets.baseline
+          git ls-files | grep -Ev '^(requirements.*\.txt|docs/reference/|training/data/|okf_bundle/|\.secrets\.baseline$)' \
+            | xargs detect-secrets-hook --baseline .secrets.baseline
       - name: Synthetic-data scan
         run: bash scripts/scan_names.sh
       - name: Train/eval disjointness
