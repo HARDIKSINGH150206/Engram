@@ -22,7 +22,7 @@ extend-exclude = ["training/*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
-ignore = ["E501"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]  # typographic characters in docs are intentional
 
 [tool.ruff.lint.per-file-ignores]
 # Homoglyph / zero-width test inputs are intentional.
