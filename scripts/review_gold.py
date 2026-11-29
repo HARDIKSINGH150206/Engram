@@ -131,6 +131,8 @@ def validate(content: str, source: str) -> tuple[ExtractionResult | None, list[s
 
 def render(item: dict[str, Any], content: str, pos: str) -> str:
     lines = [f"\n{'=' * 78}", f"{pos}  {item['id']}  slice={item.get('slice', '?')}", ""]
+    if item.get("prefixed"):
+        lines.insert(2, f"auto-corrected by scripts/prefix_gold.py: {', '.join(item['prefixed'])}")
     lines += ["TEXT:", *[f"  {ln}" for ln in input_text(item).splitlines()], ""]
     try:
         r = ExtractionResult.model_validate_json(extract_json(content))
@@ -191,7 +193,7 @@ def build_gold(items: list[dict[str, Any]], progress: dict[str, dict[str, Any]])
         row = progress.get(it["id"])
         if not row or row["action"] not in ("accepted", "edited"):
             continue
-        rec = {k: v for k, v in it.items() if k not in ("needs_review", "completion")}
+        rec = {k: v for k, v in it.items() if k not in ("needs_review", "completion", "prefixed")}
         rec["completion"] = [{"role": "assistant", "content": row["content"]}]
         rec["review"] = row["action"]
         out.append(rec)
