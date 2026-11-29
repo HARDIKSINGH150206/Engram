@@ -13,6 +13,8 @@ normalize → hash_check ─(dup)→ record_duplicate → END
 
 `WriteState`: `ns, raw_text, text, episode, guard{redactions, flags, blocked_reason, trust}, extraction, resolved{entity_map}, decisions[], audit_ids[]`.
 
+**As implemented** (`engram/agent/write_graph.py`): LangGraph nodes `normalize → hash_check → guard_in → extract → commit → side_effects`, with `record_terminal` for duplicates and blocks. Validation and repair happen inside `extract` (the extractor re-asks once and quarantines on the second failure). `resolve_entities`, `supersede_and_gate`, `write` and `audit` run as **one `commit` node inside a single SQLite transaction**, so a crash cannot leave an episode half-written. Blocked secret-storage requests store **nothing** (not even the episode); only an id-only `blocked` audit row. If LM Studio is down, the episode is stored (still retrievable by RAG), marked `queued`, and written to `data/pending/` for `retry_pending`.
+
 Batching: for conversations, the extractor sees a **window** (current turn + previous 2 turns as context, marked "context only, do not extract") so pronouns resolve; facts are attributed to the current turn's episode.
 
 ## 2. Guard-in stage (details in 18)
