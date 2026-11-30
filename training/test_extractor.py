@@ -11,18 +11,25 @@ train.jsonl or val.jsonl). ``val.jsonl`` is not used: it was the eval/checkpoint
 and shares 18 input texts with train.jsonl.
 
     python training/test_extractor.py [--n 10] [--show 2] [--data training/data/gold_test.jsonl]
+        [--label v2 --out eval/results/extractor_gold_v2.json]
+
+"Invented" facts are produced triples that match no gold triple (the false positives behind
+precision); "ungrounded" facts are produced facts whose ``evidence`` is not a verbatim substring
+of the input. Both are counted per item and in total.
     LMS_BASE_URL=http://localhost:1235/v1 LMS_MODEL=engram-extractor python training/test_extractor.py
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import urllib.error
 import urllib.request
 from collections import defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -105,9 +112,12 @@ def score(got: dict | None, exp: dict, text: str) -> dict[str, Any]:
             "exact": False,
             "ent_ok": False,
             "evid_ok": False,
+            "invented": 0,
+            "ungrounded": 0,
         }
     g, e = triples(got), triples(exp)
     evid = [f.get("evidence", "") for f in got["facts"] if isinstance(f, dict)]
+    grounded = [isinstance(x, str) and bool(x) and x in text for x in evid]
     return {
         "json": True,
         "tp": len(g & e),
@@ -115,7 +125,9 @@ def score(got: dict | None, exp: dict, text: str) -> dict[str, Any]:
         "n_exp": len(e),
         "exact": g == e,
         "ent_ok": entities(got) == entities(exp),
-        "evid_ok": all(isinstance(s, str) and s and s in text for s in evid),
+        "evid_ok": all(grounded),
+        "invented": len(g - e),
+        "ungrounded": grounded.count(False),
     }
 
 
@@ -124,6 +136,8 @@ def main() -> None:
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--show", type=int, default=2, help="full outputs to print at the end")
+    ap.add_argument("--label", default="", help="model version label stored in --out (e.g. v2)")
+    ap.add_argument("--out", type=Path, help="write summary + per-item results as JSON")
     a = ap.parse_args()
 
     samples = pick(load(a.data), a.n)
@@ -168,6 +182,40 @@ def main() -> None:
         f"\nvalid JSON {sum(s['json'] for *_, s in results)}/{n}  exact {sum(s['exact'] for *_, s in results)}/{n}  "
         f"triple P={p:.2f} R={rec:.2f} F1={f1:.2f}"
     )
+    invented = sum(s["invented"] for *_, s in results)
+    ungrounded = sum(s["ungrounded"] for *_, s in results)
+    print(f"invented facts (no gold match) {invented}/{ng}  ungrounded evidence {ungrounded}")
+    if a.out:
+        summary = {
+            "n": n,
+            "valid_json": sum(s["json"] for *_, s in results),
+            "exact": sum(s["exact"] for *_, s in results),
+            "entities_ok": sum(s["ent_ok"] for *_, s in results),
+            "tp": tp,
+            "produced": ng,
+            "expected": ne,
+            "precision": round(p, 4),
+            "recall": round(rec, 4),
+            "f1": round(f1, 4),
+            "invented": invented,
+            "ungrounded": ungrounded,
+        }
+        report = {
+            "label": a.label,
+            "model": MODEL,
+            "endpoint": BASE_URL,
+            "data": a.data.name,
+            "data_sha256": hashlib.sha256(a.data.read_bytes()).hexdigest(),
+            "temperature": 0,
+            "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+            "summary": summary,
+            "items": [
+                {"id": r["id"], "slice": r["slice"], **s, "output": out} for r, out, _, s in results
+            ],
+        }
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote {a.out}")
 
     shown = [x for x in results if x[3]["n_exp"]][: a.show] or results[: a.show]
     for r, out, expected, _ in shown:
