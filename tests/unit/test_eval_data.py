@@ -93,9 +93,11 @@ def test_turns_read_sft_prompts_and_keep_gold_separate(tmp_path: Path) -> None:
     (tmp_path / "labels_checkpoint.jsonl").write_text(json.dumps({"id": "x"}) + "\n")
     (tmp_path / "gold_inputs.jsonl").write_text(json.dumps({"text": "I have two cats at home."}))
     (tmp_path / "gold_test_raw.jsonl").write_text(_sft("gold only sentence") + "\n")
+    # any gold_* file is test data, e.g. the local prefixed drafts (not training)
+    (tmp_path / "gold_test_prefixed.jsonl").write_text(_sft("gold only sentence") + "\n")
     train, gold = training_turns(tmp_path), gold_turns(tmp_path)
     assert sorted(train) == ["I have two cats at home.", "raw input"]  # prompt body, not header
-    assert sorted(gold) == ["I have two cats at home.", "gold only sentence"]
+    assert sorted(gold) == ["I have two cats at home.", "gold only sentence", "gold only sentence"]
     assert check_gold(train, gold) == ["I have two cats at home."]
 
 

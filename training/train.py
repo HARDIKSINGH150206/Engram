@@ -18,7 +18,8 @@ then fails at the first optimizer step (``_amp_foreach_non_finite_check_and_unsc
 implemented for BFloat16). We wrap the model with ``get_peft_model`` ourselves, check dtypes,
 and after the trainer is built restore the trainable (LoRA) params to fp32 and check again.
 
-Records are TRL *prompt/completion* conversations, so the loss is on the assistant completion
+Data: ``train_fixed.jsonl`` / ``val_fixed.jsonl`` (teacher labels with the gold template corrections,
+ADR-0026). Records are TRL *prompt/completion* conversations, so the loss is on the assistant completion
 only (``completion_only_loss``; Qwen2.5's chat template has no generation markers, which
 ``assistant_only_loss`` would need).
 
@@ -53,6 +54,9 @@ HP = {  # docs/09 §5
     "seed": 42,
 }
 DATA = Path(__file__).parent / "data"
+# gold template corrections applied (scripts/fix_sft_labels.py, ADR-0026)
+TRAIN_FILE = DATA / "train_fixed.jsonl"
+VAL_FILE = DATA / "val_fixed.jsonl"
 
 
 def load(path: Path) -> list[dict]:
@@ -225,8 +229,8 @@ def main() -> None:
     model = get_peft_model(model, peft_cfg)  # default autocast_adapter_dtype=True: LoRA in fp32
     check_param_dtypes(model, bf16, "after get_peft_model")
     cols = ("prompt", "completion")
-    train = Dataset.from_list([{k: r[k] for k in cols} for r in load(DATA / "train.jsonl")])
-    val = Dataset.from_list([{k: r[k] for k in cols} for r in load(DATA / "val.jsonl")])
+    train = Dataset.from_list([{k: r[k] for k in cols} for r in load(TRAIN_FILE)])
+    val = Dataset.from_list([{k: r[k] for k in cols} for r in load(VAL_FILE)])
     cfg = SFTConfig(**sft_kwargs(a.out, len(train), a.epochs, bf16))
     trainer = SFTTrainer(
         model=model,

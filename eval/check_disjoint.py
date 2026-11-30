@@ -8,10 +8,11 @@ whole-turn containment for turns ≥ 40 characters. Texts shorter than ``MIN_CHA
 chit-chat negatives "Hi!", "Okay, thanks.") are exempt: they occur in any chat corpus, including
 LongMemEval haystacks, and carry no information about the eval answers.
 
-Second check (ADR-0023): the extractor's **gold test set** (``gold_inputs.jsonl``,
-``gold_test*.jsonl``) must share no exact normalized text with the training data (inputs and the
-SFT ``train``/``val`` prompts), at any length: the extractor F1 is measured on gold, so a gold
-sentence seen in training would inflate it. Gold files are not training data.
+Second check (ADR-0023): the extractor's **gold test set** (every ``gold_*.jsonl`` file:
+inputs, drafts, prefixed drafts, review progress, the final set) must share no exact normalized
+text with the training data (inputs and the SFT ``train``/``val`` prompts), at any length: the
+extractor F1 is measured on gold, so a gold sentence seen in training would inflate it.
+Gold files are not training data.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ from engram.graph.schema import normalize_text
 
 TRAIN_DIR = Path("training/data")
 MIN_CHARS = 12
-GOLD_FILES = ("gold_inputs.jsonl", "gold_test.jsonl", "gold_test_raw.jsonl")
+GOLD_PREFIX = "gold_"  # every gold_* file is test data, never training (ADR-0023)
 _MARKER = "TEXT (extract facts from this only):\n"
 
 
@@ -58,13 +59,13 @@ def training_turns(d: Path = TRAIN_DIR) -> list[str]:
     paths = [
         p
         for p in sorted(d.glob("*.jsonl"))
-        if p.name not in GOLD_FILES and not p.name.endswith("_checkpoint.jsonl")
+        if not p.name.startswith(GOLD_PREFIX) and not p.name.endswith("_checkpoint.jsonl")
     ]
     return _turns(paths)
 
 
 def gold_turns(d: Path = TRAIN_DIR) -> list[str]:
-    return _turns(d / n for n in GOLD_FILES if (d / n).exists())
+    return _turns(sorted(d.glob(f"{GOLD_PREFIX}*.jsonl")))
 
 
 def eval_turns() -> Iterable[str]:
