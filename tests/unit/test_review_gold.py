@@ -204,3 +204,85 @@ def test_only_can_delete_a_previously_accepted_item(tmp_path: Path) -> None:
         say=lambda _s: None,
     )
     assert [g["id"] for g in read_jsonl(tmp_path / "gold_test.jsonl")] == ["s4242_00001"]
+
+
+def _write_gold(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+
+
+def _gold_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A gold file produced elsewhere (e.g. prefix_gold / template fixes): extra fields, own
+    content, and no matching decisions in the progress log."""
+    rows = []
+    for it in items:
+        content = _result(confidence=0.7)
+        rows.append({**it, "completion": [{"role": "assistant", "content": content}],
+                     "review": "accepted", "extra": it["id"]})  # fmt: skip
+    return rows
+
+
+def test_only_merges_into_existing_gold_and_never_truncates(tmp_path: Path) -> None:
+    items = [_ids_item(n) for n in (1, 3, 18, 26)]
+    gold_path = tmp_path / "gold_test.jsonl"
+    before = _gold_rows(items)
+    _write_gold(gold_path, before)
+    # empty progress log: the --only run's decisions are the only ones it will ever hold
+    fixed = _result(confidence=0.5)
+    review(
+        items,
+        tmp_path / "progress.jsonl",
+        gold_path,
+        only={"s4242_00018", "s4242_00026"},
+        ask=_keys("e", "s"),
+        edit=_editor(fixed),
+        say=lambda _s: None,
+    )
+    after = read_jsonl(gold_path)
+    assert [g["id"] for g in after] == [g["id"] for g in before]  # nothing dropped, same order
+    by_id = {g["id"]: g for g in after}
+    edited = by_id["s4242_00018"]
+    assert edited["review"] == "edited" and edited["extra"] == "s4242_00018"
+    assert json.loads(edited["completion"][0]["content"])["facts"][0]["confidence"] == 0.5
+    for g, b in zip(after, before, strict=True):  # every other row unchanged, skipped one too
+        if g["id"] != "s4242_00018":
+            assert g == b
+    assert not (tmp_path / "gold_test.jsonl.tmp").exists()
+
+
+def test_only_starts_from_current_gold_content_not_the_raw_draft(tmp_path: Path) -> None:
+    items = [_ids_item(n) for n in (1, 3)]
+    gold_path = tmp_path / "gold_test.jsonl"
+    _write_gold(gold_path, _gold_rows(items))
+    shown: list[str] = []
+
+    def edit(content: str, _source: str) -> str:
+        shown.append(content)
+        return content
+
+    review(
+        items,
+        tmp_path / "progress.jsonl",
+        gold_path,
+        only={"s4242_00003"},
+        ask=_keys("e"),
+        edit=edit,
+        say=lambda _s: None,
+    )
+    assert json.loads(shown[0])["facts"][0]["confidence"] == 0.7  # gold content, not raw 0.9
+    assert len(read_jsonl(gold_path)) == 2
+
+
+def test_only_quit_and_delete_merge_without_touching_other_rows(tmp_path: Path) -> None:
+    items = [_ids_item(n) for n in (1, 3, 18)]
+    gold_path = tmp_path / "gold_test.jsonl"
+    before = _gold_rows(items)
+    _write_gold(gold_path, before)
+    review(
+        items,
+        tmp_path / "progress.jsonl",
+        gold_path,
+        only={"s4242_00003", "s4242_00018"},
+        ask=_keys("d", "q"),
+        say=lambda _s: None,
+    )
+    assert read_jsonl(gold_path) == [before[0], before[2]]
