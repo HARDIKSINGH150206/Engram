@@ -151,3 +151,11 @@ def test_committed_fixed_splits_validate_and_avoid_gold(name: str) -> None:
     if gold:  # gold is local-only until committed
         keys = {fix_sft_labels._key(input_text(g)) for g in gold}
         assert not [r["id"] for r in rows if fix_sft_labels._key(input_text(r)) in keys]
+
+
+def test_train_py_uses_the_fixed_splits() -> None:
+    from training import train
+
+    assert train.TRAIN_FILE.name == "train_fixed.jsonl"
+    assert train.VAL_FILE.name == "val_fixed.jsonl"
+    assert train.TRAIN_FILE.exists() and train.VAL_FILE.exists()
