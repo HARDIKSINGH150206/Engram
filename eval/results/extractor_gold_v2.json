@@ -3,7 +3,7 @@
   "model": "engram-extractor",
   "endpoint": "http://localhost:1235/v1",
   "data": "gold_test.jsonl",
-  "data_sha256": "c5f64c16d7901c9f3990e31d51cb14b178ff279bc72ae86622c7c9091267519a",
+  "data_rows": 87,
   "temperature": 0,
   "created_utc": "2026-11-30T13:55:18+00:00",
   "summary": {
