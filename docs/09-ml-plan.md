@@ -104,14 +104,18 @@ Artifacts: adapter → `training/out/engram-extractor-lora/` (gitignored), pushe
 
 ## 7. Extractor evaluation (`eval/eval_extractor.py`)
 
-On `gold_test.jsonl` (150), for prompt-only base vs QLoRA:
+On `gold_test.jsonl` (87 items after the ADR-0023 disjointness trim), for prompt-only base vs QLoRA. Each request is rebuilt with `prompts.extractor_messages` from the record's own `Speaker` / `Time` header, so it is identical to the record's `prompt` (the QLoRA training format):
 
 | Metric | Definition |
 |---|---|
 | JSON validity | % outputs that validate first try / after repair |
 | Entity F1 | match on normalized name (casefold, strip honorifics, rapidfuzz ≥ 90) + type |
 | Fact F1 | match on (subject, predicate after synonym map, object normalized) |
-| Invented-fact rate | % predicted facts whose evidence span is not in the input **or** that a hand check marks unsupported (sample 50) |
+| Invented-fact rate | % predicted facts the guard drops in `post_validate` (evidence span not in the input, or subject / entity object not declared in `entities`) **or** that a hand check marks unsupported (sample 50; not done yet) |
+| Facts not in gold | count of predicted fact keys that match no gold fact (the false positives behind fact precision; reported next to the invented-fact rate, which only counts ungrounded evidence) |
+| Per-slice fact F1 | fact P/R/F1 per gold `slice` (personal, scam, document, adversarial) |
+| Guard drop reasons (diagnostic) | the guard's "invented" count split into undeclared subject / undeclared entity object / evidence not in input (`post_validate` drops all three; ADR-0027) |
+| Pre-guard fact F1 (diagnostic) | fact P/R/F1 on the raw model output before schema validation and the guard; separates extraction quality from schema compliance (ADR-0027) |
 | Secret leakage | count of facts containing PIN/OTP/CVV/full card patterns (must be 0) |
 | Latency | median ms per episode in LM Studio |
 
