@@ -9,7 +9,7 @@ One item at a time: input text + draft facts in readable form. Keys:
     q      save and quit
 
 Every decision is appended to ``gold_review_progress.jsonl`` at once, so a rerun resumes where
-you left off. ``gold_test.jsonl`` is rewritten from the decisions on every quit / finish.
+you left off. A full review rewrites ``gold_test.jsonl`` from the decisions on every quit / finish.
 
     python scripts/review_gold.py
     python scripts/review_gold.py --only 003,018,026     # re-review just these ids
@@ -17,6 +17,10 @@ you left off. ``gold_test.jsonl`` is rewritten from the decisions on every quit 
 ``--only`` takes id numbers (``003`` = ``s4242_00003``; the number after the last ``_``),
 reopens those items whatever their earlier decision, and leaves every other decision as it is.
 A reopened item that is skipped (or not reached before ``q``) keeps its earlier decision.
+With ``--only``, ``gold_test.jsonl`` is never rebuilt: the session's decisions are merged into the
+existing file (edited/accepted rows replaced in place, deleted rows removed, everything else kept
+byte-for-byte), and a reopened item starts from its current gold content, not the raw draft, so
+later corrections (prefix_gold, template fixes) are not lost. Writes are atomic (temp + rename).
 """
 
 from __future__ import annotations
@@ -205,6 +209,36 @@ def build_gold(items: list[dict[str, Any]], progress: dict[str, dict[str, Any]])
     return out
 
 
+def merge_gold(
+    existing: list[dict[str, Any]],
+    items: list[dict[str, Any]],
+    decisions: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Apply ``decisions`` (id → progress row) to the existing gold rows; keep every other row.
+
+    Edited/accepted rows are replaced in place (other fields kept), deleted rows removed. A decided
+    id that is not in ``existing`` yet is appended, built from its raw item.
+    """
+    out: list[dict[str, Any]] = []
+    present = set()
+    for row in existing:
+        present.add(row["id"])
+        d = decisions.get(row["id"])
+        if d is None:
+            out.append(row)
+        elif d["action"] in ("accepted", "edited"):
+            completion = [{"role": "assistant", "content": d["content"]}]
+            out.append({**row, "completion": completion, "review": d["action"]})
+    new = [it for it in items if it["id"] in decisions and it["id"] not in present]
+    return out + build_gold(new, decisions)
+
+
+def write_jsonl_atomic(path: Path, rows: list[dict[str, Any]]) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+    os.replace(tmp, path)
+
+
 def counts(items: list[dict[str, Any]], progress: dict[str, dict[str, Any]]) -> dict[str, int]:
     c = dict.fromkeys(ACTIONS, 0)
     for it in items:
@@ -244,8 +278,18 @@ def review(
     ask: Callable[[str], str] = input,
     edit: Callable[[str, str], str] = edit_in_editor,
     say: Callable[[str], None] = print,
+    decided: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, int]:
+    """Interactive loop. ``decided`` (if given) collects this session's decisions by id."""
     progress = load_progress(progress_path)
+    session: dict[str, dict[str, Any]] = {} if decided is None else decided
+    merge = session if only is not None else None
+    current = {r["id"]: r for r in read_jsonl(out_path)} if only is not None else {}
+
+    def record(row: dict[str, Any]) -> None:
+        append_progress(progress_path, row)
+        session[row["id"]] = row
+
     if only is not None:
         todo = [it for it in items if it["id"] in only]
         say(f"re-reviewing {len(todo)} of {len(items)} gold drafts (--only); others unchanged")
@@ -254,7 +298,8 @@ def review(
         reviewed = len(items) - len(todo)
         say(f"{len(items)} gold drafts: {reviewed} already reviewed, {len(todo)} to go")
     for n, it in enumerate(todo, 1):
-        source, content = input_text(it), draft_content(it)
+        source = input_text(it)
+        content = draft_content(current.get(it["id"], it))
         pending: str | None = None  # last (invalid) edit, reopened by the next 'e'
         done = n if only is not None else len(items) - len(todo) + n
         prev = progress.get(it["id"], {}).get("action")
@@ -263,11 +308,11 @@ def review(
         while True:
             key = ask("[Enter]=accept  e=edit  d=delete  s=skip  q=save+quit > ").strip().lower()
             if key == "q":
-                return finish(items, progress_path, out_path, say)
+                return finish(items, progress_path, out_path, say, merge=merge)
             if key == "s":
                 break
             if key == "d":
-                append_progress(progress_path, {"id": it["id"], "action": "deleted"})
+                record({"id": it["id"], "action": "deleted"})
                 break
             if key == "":
                 result, errors, _ = validate(content, source)
@@ -278,7 +323,7 @@ def review(
                     )
                     continue
                 row = {"id": it["id"], "action": "accepted", "content": result.model_dump_json()}
-                append_progress(progress_path, row)
+                record(row)
                 break
             if key == "e":
                 edited = edit(pending or content, source)
@@ -291,22 +336,38 @@ def review(
                 for w in warnings:
                     say(f"  ! {w}")
                 row = {"id": it["id"], "action": "edited", "content": result.model_dump_json()}
-                append_progress(progress_path, row)
+                record(row)
                 say(render(it, row["content"], "  saved →"))
                 break
             say("Unknown key.")
-    return finish(items, progress_path, out_path, say)
+    return finish(items, progress_path, out_path, say, merge=merge)
 
 
 def finish(
-    items: list[dict[str, Any]], progress_path: Path, out_path: Path, say: Callable[[str], None]
+    items: list[dict[str, Any]],
+    progress_path: Path,
+    out_path: Path,
+    say: Callable[[str], None],
+    *,
+    merge: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, int]:
+    """Write the gold file. ``merge`` given (--only): merge those decisions into the existing
+    file instead of rebuilding it from the progress log, so no other row is touched."""
     progress = load_progress(progress_path)
-    gold = build_gold(items, progress)
-    out_path.write_text(
-        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in gold), encoding="utf-8"
-    )
     c = counts(items, progress)
+    if merge is not None:
+        existing = read_jsonl(out_path)
+        gold = merge_gold(existing, items, merge)
+        write_jsonl_atomic(out_path, gold)
+        acts = [d["action"] for d in merge.values()]
+        say(
+            f"\nmerged {len(merge)} decision(s) into {out_path} ({len(existing)} → {len(gold)} "
+            f"items): edited {acts.count('edited')}, accepted {acts.count('accepted')}, "
+            f"deleted {acts.count('deleted')}"
+        )
+        return c
+    gold = build_gold(items, progress)
+    write_jsonl_atomic(out_path, gold)
     say(
         f"\nwrote {len(gold)} items → {out_path}\n"
         f"accepted {c['accepted']}, edited {c['edited']}, deleted {c['deleted']}, "
@@ -334,11 +395,12 @@ def main() -> int:
             print(f"no item with id number: {', '.join(missing)} (ids in {a.raw.name} have gaps)")
         if not only:
             return 1
+    decided: dict[str, dict[str, Any]] = {}
     try:
-        review(items, a.progress, a.out, only=only)
+        review(items, a.progress, a.out, only=only, decided=decided)
     except (KeyboardInterrupt, EOFError):
         print("\ninterrupted; progress is saved. Rerun to resume.")
-        finish(items, a.progress, a.out, print)
+        finish(items, a.progress, a.out, print, merge=decided if only is not None else None)
     return 0
 
 
