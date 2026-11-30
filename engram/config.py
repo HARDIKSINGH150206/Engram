@@ -127,7 +127,7 @@ class Settings(BaseSettings):
     eval_seed: int = 13
     bootstrap_seed: int = 7
     bootstrap_resamples: int = 10_000
-    eval_n: int = 100
+    eval_n: int = 40  # decided at G0 (eval/results/bench.json); picks lme_s_<n>.json
     longmemeval_path: Path = Path("eval/data/longmemeval_s.json")
 
     # ---- Testing ----

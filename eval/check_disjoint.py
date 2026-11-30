@@ -75,11 +75,11 @@ def eval_turns() -> Iterable[str]:
                 yield json.loads(line)["text"]
     yield Path("data/scam_chats/poison.txt").read_text(encoding="utf-8")
     lme = Path("eval/data/longmemeval_s_cleaned.json")
-    sample = Path("eval/datasets/lme_s_100.json")
-    if lme.exists() and sample.exists():
+    samples = sorted(Path("eval/datasets").glob("lme_s_*.json"))  # every committed EVAL_N sample
+    if lme.exists() and samples:
         from eval.datasets import lme_items
 
-        wanted = {q["question_id"] for q in json.loads(sample.read_text())["questions"]}
+        wanted = {q["question_id"] for p in samples for q in json.loads(p.read_text())["questions"]}
         for qid, q in lme_items(lme).items():
             if qid in wanted:
                 for sess in q["haystack_sessions"]:

@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from eval.check_disjoint import check
 from eval.datasets import load_scam, parse_lme_date, scam_files
 from eval.sample_questions import stratified
@@ -115,3 +117,20 @@ def test_generated_gold_has_no_training_text() -> None:
     assert check_gold([x["text"] for x in train], [x["text"] for x in raw])  # templates collide
     assert check_gold([x["text"] for x in train], [x["text"] for x in gold]) == []
     assert 0 < len(gold) < len(raw)
+
+
+def test_eval_n_picks_the_committed_stratified_sample() -> None:
+    from eval.datasets import lme_sample_path
+
+    for n in (40, 100):
+        d = json.loads(lme_sample_path(n).read_text(encoding="utf-8"))
+        assert d["n"] == len(d["questions"]) == n and d["seed"] == 13
+        for c in ("knowledge-update", "multi-session", "temporal-reasoning"):  # docs/08 floors
+            assert d["counts"][c] >= 12
+
+
+def test_questions_fails_loudly_without_a_sample_for_eval_n() -> None:
+    from eval.run_eval import questions
+
+    with pytest.raises(SystemExit, match=r"lme_s_7\.json missing for EVAL_N=7"):
+        questions("lme", None, 7)

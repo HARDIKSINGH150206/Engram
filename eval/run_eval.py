@@ -37,6 +37,7 @@ from engram.graph.schema import SourceType
 from eval import judge_prompts
 from eval.datasets import (
     EvalQuestion,
+    lme_sample_path,
     lme_sessions,
     load_lme,
     load_scam,
@@ -89,13 +90,20 @@ def engine(s: Settings) -> Any:
     return Engram(s)
 
 
-def questions(which: str, limit: int | None) -> list[EvalQuestion]:
+def questions(which: str, limit: int | None, eval_n: int = 100) -> list[EvalQuestion]:
+    """Scam set + the stratified LongMemEval sample for ``EVAL_N`` (docs/08 §2.1, §3.4)."""
     out: list[EvalQuestion] = []
     if which in ("all", "scam"):
         out += load_scam()
     if which in ("all", "lme"):
+        sample = lme_sample_path(eval_n)
+        if not sample.exists():
+            raise SystemExit(
+                f"{sample} missing for EVAL_N={eval_n}: run "
+                f"python eval/sample_questions.py --n {eval_n} --out {sample}"
+            )
         try:
-            out += load_lme()
+            out += load_lme(sample=sample)
         except FileNotFoundError as exc:
             if which == "lme":
                 raise SystemExit(str(exc)) from exc
@@ -126,6 +134,8 @@ def metadata(s: Settings) -> dict[str, Any]:
         "rerank_model": s.rerank_model if s.rerank_backend == "cross_encoder" else "lexical",
         "lmstudio_version": os.environ.get("LMSTUDIO_VERSION", "unrecorded"),
         "seeds": {"eval": s.eval_seed, "bootstrap": s.bootstrap_seed},
+        "eval_n": s.eval_n,
+        "lme_sample": str(lme_sample_path(s.eval_n)),
         "answer_prompt_hash": prompts.prompt_hash(),
         "judge_prompt_hash": judge_prompts.prompt_set_hash(),
         "fake_llm": s.fake_llm,
@@ -558,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
     configure_logging(s)
     check_fairness(s)
     e = engine(s)
-    qs = questions(a.set, a.limit)
+    qs = questions(a.set, a.limit, s.eval_n)
     if a.cmd == "ingest":
         ingest(e, qs)
         if "no_trust" in a.ablations:
