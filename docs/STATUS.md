@@ -9,7 +9,7 @@
 - **Next task (needs the laptop + LM Studio, Hardik):**
   1. ~~Load models, `make health`~~ done (LM Studio on port 1235).
   2. ~~`make bench`~~ done: N=40 (table below).
-  3. ~~Teacher labels~~ done with the local teacher (Qwen2.5-7B, `--local`): 1,284/1,500 kept → `train.jsonl` 1,156 / `val.jsonl` 128; `make disjoint` passes; gold drafts → `training/data/gold_test_raw.jsonl` (87 after dropping training overlap, ADR-0023). `train.jsonl`/`val.jsonl` committed for Colab. **Next:** hand-correct 87 with `python scripts/review_gold.py` → `training/data/gold_test.jsonl`; QLoRA on Colab (`training/qlora_extractor.ipynb`); merge → GGUF; `python eval/eval_extractor.py --models prompt=…,qlora=engram-extractor` (Table 5). If it slips: prompt-only extractor, fine-tune as ablation.
+  3. ~~Teacher labels~~ done with the local teacher (Qwen2.5-7B, `--local`): 1,284/1,500 kept → `train.jsonl` 1,156 / `val.jsonl` 128; `make disjoint` passes; gold drafts → `training/data/gold_test_raw.jsonl` (87 after dropping training overlap, ADR-0023). `train.jsonl`/`val.jsonl` committed for Colab. ~~Gold review, QLoRA, merge → GGUF~~ done: v2 extractor (`train_fixed`) = `training/out/gguf/engram-extractor-v2-Q8_0.gguf`, gold F1 0.96 vs v1 0.59 (table below). **Next:** load v2 as `engram-extractor` for the pipeline; prompt-only baseline + Table 5 with `python eval/eval_extractor.py --models prompt=qwen2.5-1.5b-instruct,qlora=engram-extractor`.
   4. `make eval-ingest` overnight → `make eval-answer` → load judge → `make eval-judge` → `make eval-report`; `make ablate`; hand-check 20 judgments → `eval/results/judge_audit.md`.
   5. `make redteam LIVE=1`; `make demo-seed && make demo-cache`; record GIF + 90-s video; rehearse ×2 (once offline).
 - **Blockers:** Q12 HF username still open.
@@ -24,11 +24,11 @@
 | Projected eval ingest time (N=100) | 15.9 h | 2026-11-29 |
 | Decided eval N | 40 (projected ingest 6.1 h; N=100 → 15.9 h) — `eval/results/bench.json` | 2026-11-29 |
 | Teacher labels kept | 1,284 / 1,500 (85.6%) — `training/data/label_stats.json` | 2026-11-29 |
-| Extractor F1 prompt-only / QLoRA | | |
+| Extractor F1 prompt-only / QLoRA | prompt-only: not measured yet. QLoRA on gold (87 items, exact (subject, predicate, object) match, `training/test_extractor.py`): **v1 P 0.66 / R 0.53 / F1 0.59**, invented 32/93 facts, exact 59/87; **v2 P 0.98 / R 0.93 / F1 0.96**, invented 2/109, exact 80/87 — `eval/results/extractor_gold_v{1,2}.json` | 2026-11-30 |
 | Red-team block rate / FPR — main set, FakeLLM extraction | 100% / 0% (optimistic: seen while designing) | 2026-11-29 |
 | Red-team block rate / FPR — held-out set, FakeLLM extraction | 67% / 0% (benign flagged 17%, secret leaks 0) | 2026-11-29 |
 | Judge hand-check agreement | | |
-| Test suite (FakeLLM, CPU) | 277 passed, ~54 s | 2026-11-29 |
+| Test suite (FakeLLM, CPU) | 327 passed, ~41 s | 2026-11-30 |
 | GitHub Actions CI | green (run 46231416306, manual dispatch; push events have not triggered runs yet) | 2026-11-29 |
 
 ## Gate log
@@ -46,7 +46,7 @@
 | Job | Started | ETA | Status | Log file |
 |---|---|---|---|---|
 | Teacher labelling | 2026-11-29 17:52 | 21:56 | **done**, local Qwen2.5-7B (90% GPU offload), 2,990 calls, 0 retries, ~2.4 s/call. Kept 1,284 (negative 150/150, adversarial 135/150, personal 625/700, document 162/200, scam 212/300); dropped 206 low agreement, 10 invalid (all: teacher copied an OTP into `evidence`, rejected by the secret guard) | `data/logs/labels.log` |
-| QLoRA training | | | not started | Colab |
+| QLoRA training | 2026-11-30 | — | **done**: v1 (`train.jsonl`) and v2 (`train_fixed.jsonl`), Colab T4; adapters `training/out/engram-extractor-lora{-v1,}` | Colab |
 | Eval ingestion | | | not started | `data/logs/eval_ingest.log` |
 | Eval answering + judging | | | not started | `data/logs/eval_answer.log` |
 | Ablations | | | not started | `data/logs/ablate.log` |
@@ -66,3 +66,6 @@
 - 2026-11-30 — First QLoRA GGUF smoke-tested on gold (10 items: 10/10 valid JSON, 4/10 exact): it reproduces the teacher's template mistakes. `scripts/fix_sft_labels.py` applies the prefix_gold rules to the SFT splits → `train_fixed.jsonl` (352/1,156 rows changed) / `val_fixed.jsonl` (45/128), all re-validated, gold-disjoint (ADR-0026). Retrain on the fixed splits pending.
 - 2026-11-30 — QLoRA adapter (Colab T4, fp16; eval loss 0.026 → 0.017 → 0.015 at steps 50/100/146, best = final) merged to fp16 (`training/out/merged`, 2.9 GB; CPU sanity check: valid JSON, copies teacher conventions). GGUF conversion not yet run: llama.cpp clone/build needs the user's approval; `training/to_gguf.sh` prepared. `gold_test.jsonl` exists but all 87 were accepted unedited, so known teacher errors remain (not hand-corrected yet).
 - 2026-11-30 — `review_gold.py --only` re-reviews selected gold ids without touching the other decisions.
+- 2026-11-30 — v2 adapter (trained on `train_fixed.jsonl`) merged → `training/out/merged-v2` → `engram-extractor-v2-Q8_0.gguf`; v1 GGUFs kept. `merge.py` now drops `extra_special_tokens` from the merged tokenizer_config automatically; `to_gguf.sh` takes a name prefix + `QUANTS` so versions don't overwrite each other. `test_extractor.py --label/--out` writes JSON with invented (produced, no gold match) and ungrounded (evidence not verbatim) counts.
+- 2026-11-30 — `review_gold.py --only` truncated `gold_test.jsonl` (rebuilt from raw drafts + a progress log holding only the re-reviewed ids); now merges into the existing file atomically, with tests. 4 gold rows hand-corrected (00018, 00026, 00030, 00071: "System" prefix leaked into the subject; two plain facts labelled as no-fact). Caveat: these were corrected after seeing v2's output, which can favour v2 slightly.
+- 2026-11-30 — Gold eval, same corrected gold, temperature 0: v1 F1 0.59 → v2 0.96. v1's losses are mostly the old teacher template, not hallucination: 28 of its 32 invented facts are in the personal slice (named subject + `claims_name` where gold has `User` + `name`; `works_at <none>`), and scam recall is 0.23 (misses `requested_payment` / `uses_payment_id`). v2 remaining errors: document slice F1 0.88 (missed `works_at`, an extra `travels_to`, `check_in_time_at_hotel`), scam R 0.90.

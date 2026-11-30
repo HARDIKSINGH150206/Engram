@@ -8,7 +8,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 
 | Brief item | Spec | Code / test | State |
 |---|---|---|---|
-| Fact extractor (QLoRA small model) | 09 | `engram/extract/`, `training/`, `eval/eval_extractor.py` · `test_extractor.py`, `test_rails.py`, `test_training_data.py` | 🟨 prompt-mode extractor + full QLoRA pipeline built; labeller resumable + quota-aware (ADR-0022, `test_llm_errors.py`); 1,284 teacher labels (local Qwen2.5-7B) + 87 gold drafts (gold-vs-train disjoint, ADR-0023, `test_eval_data.py`); gold hand-correction, training and F1 pending |
+| Fact extractor (QLoRA small model) | 09 | `engram/extract/`, `training/`, `eval/eval_extractor.py` · `test_extractor.py`, `test_rails.py`, `test_training_data.py` | 🟨 prompt-mode extractor + full QLoRA pipeline built; labeller resumable + quota-aware (ADR-0022, `test_llm_errors.py`); 1,284 teacher labels (local Qwen2.5-7B) + 87 gold drafts (gold-vs-train disjoint, ADR-0023, `test_eval_data.py`); gold reviewed (4 rows hand-corrected); QLoRA v1/v2 trained, merged, GGUF Q8_0; gold F1 v1 0.59 / v2 0.96 (`eval/results/extractor_gold_v{1,2}.json`); prompt-only baseline (Table 5) pending |
 | Graph + OKF writer | 03, 15 | `engram/graph/store.py`, `engram/okf/` · `test_store.py`, `test_okf_roundtrip.py` (round-trip, byte-identical, conformance) | ✅ |
 | LangGraph router + reranker + sufficiency retry | 16 | `engram/agent/read_graph.py`, `engram/retrieve/` · `test_router.py`, `test_graph_walk.py`, `test_retrieval.py`, `test_write_read_fake.py` | ✅ (FakeLLM) |
 | Supersession with history | 17 §4 | `engram/graph/supersede.py` · `test_supersession_props.py`, `test_supersede.py` | ✅ |
@@ -37,7 +37,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 | Cross-namespace mixing | `test_two_namespaces_isolated`, `test_dense_always_filters_by_namespace` | ✅ |
 | Spoofed/missing citations | `test_invalid_citation_abstains`, smoke `citations_unresolved == 0` | ✅ |
 | MCP tool abuse | `test_mcp_tools.py` | ✅ |
-| Extractor hallucination | evidence check + `eval_extractor.py` invented-fact rate | 🟨 code ✅, measurement pending |
+| Extractor hallucination | evidence check + `eval_extractor.py` invented-fact rate | 🟨 code ✅; gold invented-fact rate (`training/test_extractor.py`): v1 32/93, v2 2/109, evidence ungrounded v1 1 / v2 0; `eval_extractor.py` run pending |
 | LM Studio failure | `test_degraded_mode_when_lm_down`, `test_lm_down_queues_episode` | ✅ (live stop test pending) |
 
 ## Hardening controls
