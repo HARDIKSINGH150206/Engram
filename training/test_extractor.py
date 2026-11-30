@@ -22,7 +22,6 @@ of the input. Both are counted per item and in total.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import sys
@@ -205,7 +204,7 @@ def main() -> None:
             "model": MODEL,
             "endpoint": BASE_URL,
             "data": a.data.name,
-            "data_sha256": hashlib.sha256(a.data.read_bytes()).hexdigest(),
+            "data_rows": len(load(a.data)),
             "temperature": 0,
             "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
             "summary": summary,
