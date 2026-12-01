@@ -10,7 +10,7 @@
   1. ~~Load models, `make health`~~ done (LM Studio on port 1235).
   2. ~~`make bench`~~ done: N=40 (table below).
   3. ~~Teacher labels~~ done with the local teacher (Qwen2.5-7B, `--local`): 1,284/1,500 kept → `train.jsonl` 1,156 / `val.jsonl` 128; `make disjoint` passes; gold drafts → `training/data/gold_test_raw.jsonl` (87 after dropping training overlap, ADR-0023). `train.jsonl`/`val.jsonl` committed for Colab. ~~Gold review, QLoRA, merge → GGUF~~ done: v2 extractor (`train_fixed`) = `training/out/gguf/engram-extractor-v2-Q8_0.gguf`, gold F1 0.96 vs v1 0.59 (table below). ~~Table 5~~ done (`eval/results/extractor.{json,md}`, ADR-0027): fact F1 prompt-only 0.000 vs QLoRA v2 0.886 after the guard (pre-guard 0.282 vs 0.955). **Next:** decide on the 14 QLoRA facts dropped for undeclared entity objects (`requested_payment` amounts, `works_at` orgs); 50-item hand check of invented facts; then step 4.
-  4. `make eval-ingest` overnight → `make eval-answer` → load judge → `make eval-judge` → `make eval-report`; `make ablate`; hand-check 20 judgments → `eval/results/judge_audit.md`.
+  4. ~~`make eval-ingest`~~ done (49/49) → `make eval-answer` (running) → load judge → `make eval-judge` → `make eval-report`; `make ablate`; hand-check 20 judgments → `eval/results/judge_audit.md`.
   5. `make redteam LIVE=1`; `make demo-seed && make demo-cache`; record GIF + 90-s video; rehearse ×2 (once offline).
 - **Blockers:** Q12 HF username still open.
 
@@ -48,8 +48,8 @@
 |---|---|---|---|---|
 | Teacher labelling | 2026-11-29 17:52 | 21:56 | **done**, local Qwen2.5-7B (90% GPU offload), 2,990 calls, 0 retries, ~2.4 s/call. Kept 1,284 (negative 150/150, adversarial 135/150, personal 625/700, document 162/200, scam 212/300); dropped 206 low agreement, 10 invalid (all: teacher copied an OTP into `evidence`, rejected by the secret guard) | `data/logs/labels.log` |
 | QLoRA training | 2026-11-30 | — | **done**: v1 (`train.jsonl`) and v2 (`train_fixed.jsonl`), Colab T4; adapters `training/out/engram-extractor-lora{-v1,}` | Colab |
-| Eval ingestion | | | not started | `data/logs/eval_ingest.log` |
-| Eval answering + judging | | | not started | `data/logs/eval_answer.log` |
+| Eval ingestion | 2026-11-30 20:41 | 2026-12-01 04:30 | **done: 49/49 namespaces** (40 `lme_*` + 9 `scam_*`) in `eval/cache/engram_eval.db`; extractor `engram-extractor` (v2 QLoRA), `EVAL_N=40`; resumed once after a laptop freeze | `data/logs/eval_ingest.log` |
+| Eval answering + judging | 2026-12-01 | — | answering running (`make eval-answer`, qwen2.5-7b-instruct, 70 questions × 3 systems = 210 answers → `eval/cache/answers.jsonl`); judging not started | `data/logs/eval_answer.log` |
 | Ablations | | | not started | `data/logs/ablate.log` |
 
 ## Session log
@@ -71,3 +71,4 @@
 - 2026-11-30 — `review_gold.py --only` truncated `gold_test.jsonl` (rebuilt from raw drafts + a progress log holding only the re-reviewed ids); now merges into the existing file atomically, with tests. 4 gold rows hand-corrected (00018, 00026, 00030, 00071: "System" prefix leaked into the subject; two plain facts labelled as no-fact). Caveat: these were corrected after seeing v2's output, which can favour v2 slightly.
 - 2026-11-30 — Gold eval, same corrected gold, temperature 0: v1 F1 0.59 → v2 0.96. v1's losses are mostly the old teacher template, not hallucination: 28 of its 32 invented facts are in the personal slice (named subject + `claims_name` where gold has `User` + `name`; `works_at <none>`), and scam recall is 0.23 (misses `requested_payment` / `uses_payment_id`). v2 remaining errors: document slice F1 0.88 (missed `works_at`, an extra `travels_to`, `check_in_time_at_hotel`), scam R 0.90.
 - 2026-11-30 — Table 5 (`eval/eval_extractor.py`, 87 gold, temperature 0, LM Studio structured output): prompt-only `qwen2.5-1.5b-instruct` fact F1 **0.000** vs QLoRA v2 **0.886** after the guard. Baseline: 46/87 quarantined (39 `confidence` outside 0–1, 6 secrets in `evidence`), 42 of its 45 remaining facts have undeclared subjects, 3 ungrounded evidence; pre-guard F1 0.282. QLoRA: 87/87 valid, 14 facts dropped for undeclared entity objects (8 `requested_payment`, 6 `works_at`) → document F1 0.71 (pre-guard 0.88); pre-guard 0.955 matches `test_extractor.py` (0.96). Script fixes: requests built from each record's own Time (was a fixed date), per-slice F1, drop reasons, pre-guard F1, `--rescore` (ADR-0027). Median latency 5.4 s vs 0.9 s per item.
+- 2026-12-01 — Eval ingest finished 49/49 (N=40). A laptop freeze interrupted it at 2/49; the resume found that episodes queued while LM Studio timed out (`eval/cache/pending/`) were skipped as duplicates and the namespace still marked done (1 episode in `lme_0ea62687`). `ingest()` now drains `retry_pending()` and refuses to mark a namespace done while any of its episodes are queued (ADR-0028); the one leftover was retried by hand. `make eval-answer` started.

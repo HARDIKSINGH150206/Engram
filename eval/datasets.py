@@ -16,6 +16,13 @@ from typing import Any
 
 LME_PATH = Path("eval/data/longmemeval_s_cleaned.json")
 LME_SAMPLE = Path("eval/datasets/lme_s_100.json")
+
+
+def lme_sample_path(n: int) -> Path:
+    """The committed stratified sample for ``EVAL_N`` = n (``eval/sample_questions.py --n n``)."""
+    return Path(f"eval/datasets/lme_s_{n}.json")
+
+
 SCAM_30 = Path("eval/datasets/scam_30.json")
 SCAM_FILES = {
     "scam_main": [

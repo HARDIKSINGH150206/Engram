@@ -14,7 +14,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 | Supersession with history | 17 §4 | `engram/graph/supersede.py` · `test_supersession_props.py`, `test_supersede.py` | ✅ |
 | Citations + subgraph | 16 §7 | `engram/agent/citations.py`, `read_graph.py` · `test_write_read_fake.py` | ✅ |
 | Guardrails (PII, injection, poisoning, schema, abstain) | 18 | `engram/guardrails/` · `test_pii.py`, `test_injection.py`, `test_rails.py`, `tests/redteam/` | ✅ |
-| Benchmark (OKF-only vs RAG-only vs Engram, one command) | 08 | `eval/run_eval.py`, `eval/systems/`, `engram/baselines/` · `test_eval_smoke.py`, `test_baselines.py` | 🟨 pipeline ✅ (FakeLLM smoke); real-model run pending |
+| Benchmark (OKF-only vs RAG-only vs Engram, one command) | 08 | `eval/run_eval.py`, `eval/systems/`, `engram/baselines/` · `test_eval_smoke.py`, `test_baselines.py` | 🟨 pipeline ✅ (FakeLLM smoke); real-model ingest ✅ 49/49 (N=40); answering running; judge + report pending |
 
 ## Add-ons
 
