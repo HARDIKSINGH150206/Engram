@@ -175,6 +175,15 @@ def ingest(e: Any, qs: list[EvalQuestion], *, no_trust: bool = False) -> None:
                         actor="eval",
                         no_trust=no_trust,
                     )
+        # Episodes queued while LM Studio timed out are skipped as duplicates on re-ingest, so
+        # drain the queue now; never mark a namespace done with unextracted episodes.
+        e.retry_pending()
+        left = sorted(e.settings.engram_db_path.parent.glob(f"pending/{target}__*.json"))
+        if left:
+            raise RuntimeError(
+                f"{target}: {len(left)} episode(s) still queued (LM Studio down?); "
+                "not marking ingested. Re-run `make eval-ingest`."
+            )
         e.store.set_meta(target, "eval_ingested", "1")
         e.okf.export(target)
         done.add(target)
