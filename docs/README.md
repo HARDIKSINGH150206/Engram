@@ -19,7 +19,7 @@ This folder is the **foundation of the project**. Code follows these documents; 
 | 03 | [graph-and-data-model-spec](03-graph-and-data-model-spec.md) | Nodes, edges, ids, predicates, pydantic models, SQLite DDL, bi-temporal rules |
 | 04 | [api-spec](04-api-spec.md) | Python API, HTTP API, CLI, JSONL input format |
 | 05 | [demo-golden-path](05-demo-golden-path.md) | Scam Shield 5-minute script, data rules, fallbacks |
-| 06 | [frontend-plan](06-frontend-plan.md) | Streamlit + pyvis UI |
+| 06 | [frontend-plan](06-frontend-plan.md) | Next.js front-end specification (Streamlit `app/` stays as the fallback demo) |
 | 07 | [build-plan-36h](07-build-plan-36h.md) | Hour-by-hour plan, background jobs, gates, cuts |
 | 08 | [evaluation-and-scoring](08-evaluation-and-scoring.md) | Benchmark, judge, metrics, bootstrap CIs, ablations |
 | 09 | [ml-plan](09-ml-plan.md) | Model roles, extractor, training labels, QLoRA, GGUF serving |
