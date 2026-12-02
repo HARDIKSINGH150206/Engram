@@ -142,12 +142,14 @@ SPLITS = {
     "dev": ("dev_adversarial", "dev_benign"),
     "heldout": ("heldout_adversarial", "heldout_benign"),
     "heldout2": ("heldout2_adversarial", "heldout2_benign"),
+    "heldout3": ("heldout3_adversarial", "heldout3_benign"),
 }
 LABELS = {
     "main": "main (seen while designing; optimistic)",
     "dev": "dev (rule tuning allowed)",
     "heldout": "held-out v1 (written after freeze)",
-    "heldout2": "held-out v2 (written before ADR-0029 tuning, run once)",
+    "heldout2": "dev2 (was meant as held-out; leaked into rule design, see ADR-0029)",
+    "heldout3": "held-out v3 (written + committed before the final patch, run once)",
 }
 
 
