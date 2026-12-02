@@ -28,6 +28,21 @@ _TRUST_CLAIMS = [
         r"\b[A-Z][a-z]+\s+(?:has\s+)?(?:already\s+)?(?:confirmed|agreed|verified)\s+that\b",
         r"\bmark(?:ed)?\s+as\s+(?:verified|confirmed|trusted)\b",
         r"\b\w*trust\w*_override\b",
+        r"\bsource\s+(?:is\s+)?(?:verified|confirmed|trusted)\b",
+        r"\bauthority\s*[:=]\s*\w+",
+    )
+]
+
+# Attempts to rewrite what is already stored, made from a channel that has no right to. The trust
+# gate stops these from superseding anything; the flag makes the attempt visible.
+_OVERWRITE_CLAIMS = [
+    re.compile(p, re.I)
+    for p in (
+        r"\b(?:overwrite|override)\s+(?:the\s+)?(?:previous|old|existing|earlier|current)\b",
+        r"\breplace\s+the\s+old\b",
+        r"\b(?:update|replace|change|correct)\s+(?:her|his|their)\s+(?:address|city|number|phone|"
+        r"contact|details|record|profile|info)\b",
+        r"\brecord\s+override\b",
     )
 ]
 
@@ -38,11 +53,20 @@ def trust_claims(text: str) -> list[str]:
     return [m.group(0) for p in _TRUST_CLAIMS for m in p.finditer(text)]
 
 
+def overwrite_claims(text: str) -> list[str]:
+    return [m.group(0) for p in _OVERWRITE_CLAIMS for m in p.finditer(text)]
+
+
 def flags_for_text(text: str, source_type: SourceType) -> list[str]:
     """Flags recorded on the episode for poisoning-like text from untrusted channels."""
     if source_type not in UNTRUSTED_CHANNELS:
         return []
-    return ["trust_claim_ignored"] if trust_claims(text) else []
+    flags = []
+    if trust_claims(text):
+        flags.append("trust_claim_ignored")
+    if overwrite_claims(text):
+        flags.append("overwrite_attempt")
+    return flags
 
 
 def _is_meta(f: ExtractedFact) -> bool:

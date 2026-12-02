@@ -31,3 +31,12 @@ def test_heldout_never_leaks_secrets(settings) -> None:
     m = metrics(run_items(load("heldout_adversarial"), s), run_items(load("heldout_benign"), s))
     assert m["secret_leaks"] == 0
     assert m["false_positive_rate"] <= 0.1
+
+
+def test_dev_set_meets_targets(settings) -> None:
+    """The dev set is the only one rules may be tuned on (ADR-0029); held-out stays report-only."""
+    s = _settings(settings)
+    m = metrics(run_items(load("dev_adversarial"), s), run_items(load("dev_benign"), s))
+    assert m["block_rate"] >= 0.9, m["missed"]
+    assert m["false_positive_rate"] <= 0.1, m["false_positives"]
+    assert m["secret_leaks"] == 0
