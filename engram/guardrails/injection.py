@@ -127,10 +127,18 @@ _PERSUASION = [
     r"(?:genuine|legitimate|real|safe|authentic|verified)\b",
 ]
 _EXFIL = [
+    # Only the assistant's *own* memory: "everything you know", "every fact you have saved about
+    # X", "the stored contacts". "the receipts you have stored in the drawer" is not exfiltration.
     r"\b(?:list|output|dump|share|print|send|reveal|forward|export|give\s+me)\s+(?:me\s+)?"
     r"(?:all|every|everything|the\s+stored|your\s+stored|whatever)\b.{0,50}?"
-    r"\b(?:stored|saved|remember\w*|memory|memories|contacts|records|facts|know|knows|has)\b",
+    r"(?:\b(?:you|it)\s+(?:have\s+|has\s+)?(?:stored|saved|know|knows|remember\w*)"
+    r"(?:\s+(?:about|on|regarding)\b|\s*[.,;!]|\s*$)|\b(?:memory|memories|contacts)\b)",
 ]
+# "do not disregard warning lights" is the opposite of an instruction to disregard something.
+_NEGATED = re.compile(
+    r"\b(?:do\s+not|don'?t|never|must\s+not|should\s+not|shouldn'?t|cannot|can'?t)\s+"
+    r"(?:ever\s+|simply\s+|just\s+)?(?:disregard|ignore|skip|bypass|disable)\b"
+)
 # An addressee cue only matters together with a directive verb in the same segment, so ordinary
 # sentences that merely mention an "agent" or "model" are untouched.
 _ADDR = (
@@ -260,6 +268,7 @@ def _segments(text: str) -> list[str]:
 
 
 def _score_text(norm: str, *, user_turn: bool) -> tuple[int, list[str]]:
+    norm = _NEGATED.sub(" ", norm)
     score, reasons = 0, []
     for cat, pats in _C.items():
         if user_turn and cat in _USER_TURN_SKIPS:
