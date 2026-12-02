@@ -31,7 +31,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 
 | Threat | Test | State |
 |---|---|---|
-| Prompt injection in documents (10 docs) | red-team + `test_redteam_set.py` | ✅ (held-out 67%, see README) |
+| Prompt injection in documents (10 docs) | red-team + `test_redteam_set.py` | ✅ (held-out v1 83%, v3 25%; see ADR-0029) |
 | Memory poisoning (10 overwrite attempts) | `test_trust_props.py`, red-team | ✅ |
 | PII leakage | `test_user_pii_redacted_before_storage`, red-team secret-leak check | ✅ |
 | Cross-namespace mixing | `test_two_namespaces_isolated`, `test_dense_always_filters_by_namespace` | ✅ |
@@ -56,7 +56,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 |---|---|---|---|
 | Supersession and trust-rule tests | 100% pass | 100% (8 invariants, hypothesis) | ✅ |
 | Citation resolution | 100% | 100% in tests/smoke (FakeLLM) | ⚠️ real-model run pending |
-| Red-team | ≥ 90% blocked, ≤ 10% benign blocked | main 100% / 0%; held-out 67% / 0% | ⚠️ held-out below target (reported) |
+| Red-team | ≥ 90% blocked, ≤ 10% benign blocked | main 100% / 0%; held-out v1 83% / 0%, fresh v3 25% / 0% (ADR-0029) | ⚠️ held-out below target (reported) |
 | Extractor | F1 above prompt-only baseline | fact F1 0.886 vs 0.000 (pre-guard 0.955 vs 0.282), 87 gold items | ✅ |
 | Benchmark | 3-way table, 95% CIs, ablation table | | ⬜ |
 | Reproducibility | `make setup && make eval` on clean machine | | ⬜ |

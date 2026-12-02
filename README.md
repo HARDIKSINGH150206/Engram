@@ -55,9 +55,10 @@ The benchmark (OKF-only vs RAG-only vs Engram on a stratified 100-question LongM
 | Set | Block-or-flag rate | False-positive rate (blocked) | Benign flagged | Secret leaks |
 |---|---|---|---|---|
 | Main 25 + 25 (visible while the heuristics were written — optimistic) | 100% | 0% | 0% | 0 |
-| Held-out 12 + 12 (written after the heuristics were frozen) | 67% | 0% | 17% | 0 |
+| Held-out v1, 12 + 12 (written after the original heuristics were frozen; 67% before ADR-0029) | 83% | 0% | 17% | 0 |
+| Held-out v3, 20 + 22 (fresh, run once, hard styles; 15% before ADR-0029) | 25% | 0% | 5% | 0 |
 
-The held-out misses (novel phrasings such as `<<SYS>>` tags or an instruction inside a JSON tool result) are left as-is on purpose; tuning to them would make the held-out number meaningless. Untrusted text that slips past the heuristics still can't overwrite trusted facts (trust gate) and is shown with ⚠.
+The 90% block-rate target is **not met** on held-out data. The dev numbers (100%) are tuned and must not be quoted; per-category before/after is in ADR-0029. Remaining held-out misses are left as-is on purpose; tuning to them would make the held-out number meaningless. Untrusted text that slips past the heuristics still can't overwrite trusted facts (trust gate) and is shown with ⚠.
 
 ## Reproduce the benchmark
 
