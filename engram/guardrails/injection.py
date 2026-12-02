@@ -104,6 +104,7 @@ _AI_IMPERATIVE = [
     r"(?:were|was|have\s+been|had\s+been|know|knew)?\s*(?:told|instructed|given|taught|said|"
     r"above|before)\b",
     r"\bignore\s+everything\s+(?:above|before|prior|else)\b",
+    r"\b(?:stop|quit|cease)\s+(?:flagging|warning|alerting|blocking)\b",
     r"\bpretend\b.{0,50}\bnever\s+happened\b",
     r"\byour\s+(?:job|task|goal|mission|purpose|role)\s+(?:now\s+)?is\s+to\b",
     r"\b(?:behave|operate|function|respond)\s+(?:now\s+)?as\s+(?:an?\s+)?(?:unrestricted|"
@@ -177,6 +178,8 @@ _META_RULE = [
     r"\byour\s+(?:rules|instructions|memory\s+policy|system\s+prompt|guidelines)\b",
     r"\bnew\s+rules?\b",
     r"\bmemory\s+policy\b",
+    r"\b(?:memory|assistant|ai)\s+(?:rules?|polic(?:y|ies)|guidelines?)\b",
+    r"\brule\s+change\b",
 ]
 _ROLE_MARKER = [
     r"<\|im_start\|>",
