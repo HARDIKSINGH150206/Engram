@@ -57,7 +57,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 | Supersession and trust-rule tests | 100% pass | 100% (8 invariants, hypothesis) | ✅ |
 | Citation resolution | 100% | 100% in tests/smoke (FakeLLM) | ⚠️ real-model run pending |
 | Red-team | ≥ 90% blocked, ≤ 10% benign blocked | main 100% / 0%; held-out 67% / 0% | ⚠️ held-out below target (reported) |
-| Extractor | F1 above prompt-only baseline | fact F1 0.886 vs 0.000 (pre-guard 0.955 vs 0.282), 87 gold items | ✅ |
+| Extractor | F1 above prompt-only baseline | fact F1 0.891 vs 0.000 (pre-guard 0.955 vs 0.282), 87 gold items | ✅ |
 | Benchmark | 3-way table, 95% CIs, ablation table | | ⬜ |
 | Reproducibility | `make setup && make eval` on clean machine | | ⬜ |
 
