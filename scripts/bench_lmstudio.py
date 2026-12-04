@@ -46,7 +46,7 @@ def measure(client: LMStudioClient, model: str) -> dict[str, float]:
 
 def extracted_tokens(n: int) -> tuple[int, int]:
     """(extracted prompt tokens, extracted episodes) over the first n sampled questions."""
-    from eval.datasets import LME_SAMPLE, lme_items
+    from eval.eval_data import LME_SAMPLE, lme_items
 
     ids = [q["question_id"] for q in json.loads(LME_SAMPLE.read_text())["questions"]][:n]
     raw = lme_items()

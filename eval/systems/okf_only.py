@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 from engram.models import AskResult
-from eval.datasets import EvalQuestion
+from eval.eval_data import EvalQuestion
 
 NAME = "okf"
 

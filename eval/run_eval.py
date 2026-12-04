@@ -35,7 +35,7 @@ from engram.errors import LMUnavailable
 from engram.extract import prompts
 from engram.graph.schema import SourceType
 from eval import judge_prompts
-from eval.datasets import (
+from eval.eval_data import (
     EvalQuestion,
     lme_sample_path,
     lme_sessions,
