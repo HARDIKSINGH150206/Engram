@@ -57,6 +57,9 @@ class Settings(BaseSettings):
     embed_backend: Literal["st", "hash"] = "st"
     # "cross_encoder" = bge-reranker; "lexical" = token-overlap scorer (tests/CI/offline)
     rerank_backend: Literal["cross_encoder", "lexical"] = "cross_encoder"
+    # True = a missing local model raises instead of silently using the hash/lexical stand-in
+    # (set by eval/run_eval.py so a benchmark can never run on fallback backends)
+    strict_backends: bool = False
     embed_query_prefix: str = "Represent this sentence for searching relevant passages: "
 
     # ---- Storage ----

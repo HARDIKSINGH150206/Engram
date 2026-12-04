@@ -15,6 +15,7 @@ from functools import lru_cache
 from typing import Protocol
 
 from engram.config import Settings
+from engram.errors import BackendUnavailable
 from engram.extract.lmstudio import count_tokens
 from engram.models import Candidate
 
@@ -113,10 +114,17 @@ def _ce(model: str, device: str, batch: int) -> CrossEncoderReranker:
 
 def get_reranker(settings: Settings) -> Reranker:
     if settings.rerank_backend == "lexical":
+        if settings.strict_backends:
+            raise BackendUnavailable("strict_backends is on but RERANK_BACKEND=lexical")
         return LexicalReranker()
     try:
         return _ce(settings.rerank_model, settings.torch_device, settings.rerank_batch)
     except Exception as exc:
+        if settings.strict_backends:
+            raise BackendUnavailable(
+                f"reranker {settings.rerank_model!r} failed to load ({exc!r}); "
+                "refusing the lexical fallback (strict_backends)"
+            ) from exc
         LOG.warning("reranker unavailable (%s); using lexical scorer", exc)
         return LexicalReranker()
 
