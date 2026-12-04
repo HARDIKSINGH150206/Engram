@@ -6,6 +6,7 @@ answerer and prompt hash) and judgments (``eval/cache/judgments.jsonl`` keyed by
 judge and judge-prompt hash). Reruns are free; ``--force`` invalidates.
 
     python eval/run_eval.py ingest  [--set all|lme|scam] [--limit N]
+    python eval/run_eval.py reindex [--set all|lme|scam]   # derived indexes, real embedder only
     python eval/run_eval.py answer  --systems okf,rag,engram [--ablations no_graph,...]
     python eval/run_eval.py judge
     python eval/run_eval.py report
@@ -31,7 +32,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from engram.config import Settings, configure_logging, get_settings
-from engram.errors import LMUnavailable
+from engram.errors import BackendUnavailable, LMUnavailable
 from engram.extract import prompts
 from engram.graph.schema import SourceType
 from eval import judge_prompts
@@ -64,8 +65,37 @@ def eval_settings(base: Settings | None = None, root: Path = CACHE) -> Settings:
             "log_dir": Path("data/logs"),
             "okf_autowrite": False,
             "user_aliases": "Asha",
+            "strict_backends": not (base or get_settings()).fake_llm,
         }
     )
+
+
+def backend_tag(s: Settings) -> str:
+    """Retrieval backends an answer was produced with; part of the answer cache key."""
+    emb = s.embed_model if s.embed_backend == "st" else "hash-384"
+    rr = s.rerank_model if s.rerank_backend == "cross_encoder" else "lexical"
+    return f"{emb}|{rr}|{'strict' if s.strict_backends else 'lenient'}"
+
+
+def reindex_namespaces(existing: list[str], qs: list[EvalQuestion]) -> list[str]:
+    """Namespaces of these questions that exist, including ablation copies (``<ns>__notrust``),
+    whose vectors may still sit in a fallback embedder's collection."""
+    wanted = {q.namespace for q in qs}
+    return sorted(ns for ns in existing if ns.split("__", 1)[0] in wanted)
+
+
+def preflight_backends(s: Settings) -> None:
+    """Load the real embedder and reranker or fail: a benchmark must never run on the hashing /
+    lexical stand-ins (they silently replaced bge in the 2026-12-01 run, see STATUS)."""
+    if not s.strict_backends:
+        return
+    from engram.retrieve.dense import get_embedder
+    from engram.retrieve.rerank import get_reranker
+
+    emb, rr = get_embedder(s), get_reranker(s)
+    LOG.info("backends: embedder=%s reranker=%s", emb.name, rr.name)
+    if emb.name.startswith("hash") or rr.name == "lexical":
+        raise BackendUnavailable(f"fallback backend in use: embedder={emb.name} reranker={rr.name}")
 
 
 def family(model: str) -> str:
@@ -139,6 +169,7 @@ def metadata(s: Settings) -> dict[str, Any]:
         "answer_prompt_hash": prompts.prompt_hash(),
         "judge_prompt_hash": judge_prompts.prompt_set_hash(),
         "fake_llm": s.fake_llm,
+        "strict_backends": s.strict_backends,
     }
 
 
@@ -213,6 +244,7 @@ def _append(path: Path, row: dict[str, Any]) -> None:
 
 def answer_key(system: str, ablation: str, q: EvalQuestion, s: Settings) -> str:
     raw = f"{system}|{ablation}|{q.source}:{q.id}|{s.answer_model}|{prompts.prompt_hash()}"
+    raw += f"|{backend_tag(s)}"  # an answer from other (or fallback) backends is never reused
     return hashlib.sha256(raw.encode()).hexdigest()[:20]
 
 
@@ -286,6 +318,7 @@ def answer(
                 "retries": res.meter.retries,
                 "degraded": res.meter.degraded,
                 "answer_model": s.answer_model,
+                "backends": backend_tag(s),
             }
             _append(out_path, row)
             cache[key] = row
@@ -561,7 +594,7 @@ def smoke(n: int, fake: bool) -> int:
 # ---------------------------------------------------------------------------- main
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("cmd", choices=["ingest", "answer", "judge", "report", "smoke"])
+    ap.add_argument("cmd", choices=["ingest", "reindex", "answer", "judge", "report", "smoke"])
     ap.add_argument("--set", default="all", choices=["all", "lme", "scam"])
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--systems", default="okf,rag,engram")
@@ -573,11 +606,29 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", stream=sys.stderr)
     if a.cmd == "smoke":
         return smoke(a.n, a.fake)
+    try:
+        return run(a)
+    except BackendUnavailable as exc:
+        print(
+            f"run_eval {a.cmd}: ERROR {exc}\n"
+            "The benchmark only runs on the real embedder and reranker (bge). Check that "
+            "sentence-transformers imports and the models are downloaded, then rerun.",
+            file=sys.stderr,
+        )
+        return 2
+
+
+def run(a: argparse.Namespace) -> int:
     s = eval_settings()
     configure_logging(s)
     check_fairness(s)
+    preflight_backends(s)
     e = engine(s)
     qs = questions(a.set, a.limit, s.eval_n)
+    if a.cmd == "reindex":  # rebuild Chroma + BM25 for every eval namespace (real bge, strict)
+        for ns in reindex_namespaces(e.store.admin_namespaces(), qs):
+            LOG.info("reindex %s: %d documents", ns, e.reindex(namespace=ns))
+        return 0
     if a.cmd == "ingest":
         ingest(e, qs)
         if "no_trust" in a.ablations:

@@ -12,7 +12,7 @@ PY := $(BIN)/python
 NS ?= scamshield
 
 .PHONY: help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
-        eval eval-ingest eval-answer eval-judge eval-report eval-smoke ablate redteam \
+        eval eval-ingest eval-reindex eval-answer eval-judge eval-report eval-smoke ablate redteam \
         export-okf reindex clean-state demo-cache scan disjoint
 
 help:  ## list targets
@@ -76,13 +76,15 @@ mcp:  ## MCP stdio server
 
 eval-ingest:  ## ingest eval namespaces (cached by episode hash)
 	$(PY) eval/run_eval.py ingest
+eval-reindex:  ## rebuild Chroma + BM25 for the eval namespaces (fails if bge is unavailable)
+	$(PY) eval/run_eval.py reindex
 eval-answer:  ## answer with the three systems
 	$(PY) eval/run_eval.py answer --systems okf,rag,engram
 eval-judge:  ## judge cached answers (loads judge model)
 	$(PY) eval/run_eval.py judge
 eval-report:  ## tables + bootstrap CIs -> eval/results/summary.md
 	$(PY) eval/run_eval.py report
-eval: eval-ingest eval-answer eval-judge eval-report  ## full benchmark
+eval: eval-ingest eval-reindex eval-answer eval-judge eval-report  ## full benchmark
 
 eval-smoke:  ## 20-question smoke eval (add FAKE=1 for the offline FakeLLM pipeline check)
 	$(PY) eval/run_eval.py smoke --n 20 $(if $(FAKE),--fake,)
