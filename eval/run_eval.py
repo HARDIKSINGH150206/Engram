@@ -393,6 +393,13 @@ def answer(
 
 
 # ---------------------------------------------------------------------------- judge
+def judgment_key(r: dict[str, Any], s: Settings) -> str:
+    """Cache key of an LLM judgment: same question, answer text and gold share one verdict."""
+    ahash = hashlib.sha256((r["question"] + "\x1f" + r["answer"]).encode()).hexdigest()[:16]
+    key = f"{ahash}|{s.judge_model}|{judge_prompts.prompt_set_hash()}|{r['gold']}"
+    return hashlib.sha256(key.encode()).hexdigest()[:20]
+
+
 def judge(
     e: Any,
     s: Settings,
@@ -429,9 +436,7 @@ def judge(
                 _append(out_path, row)
                 cache[rkey] = row
             continue
-        ahash = hashlib.sha256((r["question"] + "\x1f" + r["answer"]).encode()).hexdigest()[:16]
-        key = f"{ahash}|{s.judge_model}|{judge_prompts.prompt_set_hash()}|{r['gold']}"
-        key = hashlib.sha256(key.encode()).hexdigest()[:20]
+        key = judgment_key(r, s)
         if key in cache and cache[key].get("parsed") and cache[key].get("correct") is not None:
             verdicts[r["key"]] = bool(cache[key]["correct"])
             continue
