@@ -30,12 +30,19 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ns", default="scamshield")
     a = ap.parse_args()
-    e = Engram(get_settings())
+    cfg = get_settings()
+    e = Engram(cfg)
     data = json.loads(CACHED.read_text(encoding="utf-8")) if CACHED.exists() else {}
     for q in QUESTIONS:
         res = e.ask(q, namespace=a.ns, actor="cli")
         naive = e.ask_baseline(q, namespace=a.ns, system="rag")
-        data[f"{a.ns}|{norm_q(q)}|now"] = {
+        key = f"{a.ns}|{norm_q(q)}|now"
+        if cfg.fake_llm and data.get(key, {}).get("generated_by", "fake") != "fake":
+            print(f"kept real-model entry: {q}")  # never overwrite real answers with FakeLLM
+            continue
+        data[key] = {
+            # "fake" = deterministic offline answerer (plumbing check, not model quality)
+            "generated_by": "fake" if cfg.fake_llm else cfg.answer_model,
             "engram": res.model_dump(mode="json"),
             "naive": naive.model_dump(mode="json"),
         }

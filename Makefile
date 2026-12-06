@@ -13,7 +13,7 @@ NS ?= scamshield
 
 .PHONY: review-gold help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
         eval eval-ingest eval-reindex eval-answer eval-judge eval-report eval-smoke ablate redteam \
-        export-okf reindex clean-state demo-cache scan disjoint
+        export-okf reindex clean-state demo-cache demo-offline scan disjoint
 
 help:  ## list targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -64,6 +64,12 @@ data:  ## download LongMemEval-S and write the stratified sample
 
 demo-seed:  ## load the seeded Scam Shield namespace
 	$(PY) -m engram seed-demo
+
+demo-offline:  ## ONE command: seed + cache + UI with no LM Studio and no network (FakeLLM)
+	FAKE_LLM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ENGRAM_DB_PATH=data/demo/engram.db \
+	  CHROMA_DIR=data/demo/chroma OKF_DIR=data/demo/okf LOG_DIR=data/demo/logs \
+	  sh -c 'rm -rf data/demo && $(PY) -m engram seed-demo && \
+	  $(PY) scripts/cache_demo_answers.py && $(BIN)/streamlit run app/streamlit_app.py'
 
 demo:  ## Streamlit UI on :8501
 	$(BIN)/streamlit run app/streamlit_app.py
