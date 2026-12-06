@@ -48,6 +48,7 @@ from eval.stats import bootstrap_ci, median_p90, paired_diff_ci
 from eval.systems import SYSTEMS
 
 LOG = logging.getLogger("engram.eval")
+JUDGE_ATTEMPTS = 3
 CACHE = Path("eval/cache")
 RESULTS = Path("eval/results")
 ABLATIONS = ["no_graph", "no_rerank", "no_supersession", "no_trust"]
@@ -334,14 +335,21 @@ def judge(
     *,
     out_path: Path = CACHE / "judgments.jsonl",
     force: bool = False,
-) -> dict[str, bool]:
+) -> dict[str, bool | None]:
+    """Verdict per answer key: True / False, or ``None`` = judge error (unparsed output).
+
+    The request forces a ``{"verdict": "yes"|"no"}`` JSON schema and carries no tools. Unparsed
+    output is retried (with a reminder from the second try), then recorded as an *error*, never
+    as "incorrect"; errors are not cached, so a rerun judges them again. Answers with identical
+    (question, answer, gold) share one judgment (same key) on purpose.
+    """
     cache = {} if force else _jsonl(out_path)
-    verdicts: dict[str, bool] = {}
+    verdicts: dict[str, bool | None] = {}
     for r in rows:
         ahash = hashlib.sha256((r["question"] + "\x1f" + r["answer"]).encode()).hexdigest()[:16]
         key = f"{ahash}|{s.judge_model}|{judge_prompts.prompt_set_hash()}|{r['gold']}"
         key = hashlib.sha256(key.encode()).hexdigest()[:20]
-        if key in cache:
+        if key in cache and cache[key].get("parsed") and cache[key].get("correct") is not None:
             verdicts[r["key"]] = bool(cache[key]["correct"])
             continue
         answer_text = re.sub(r"\s*\[(?:ep|fa)_[0-9a-f]{16}\]", "", r["answer"])
@@ -350,14 +358,18 @@ def judge(
         )
         verdict: bool | None = None
         raw = ""
-        for _ in range(2):  # one repair retry on unparseable output (docs/08 §3.3)
+        for attempt in range(JUDGE_ATTEMPTS):
+            messages = [{"role": "user", "content": prompt}]
+            if attempt:  # temperature 0 repeats itself, so the retry must change the request
+                messages.insert(0, {"role": "system", "content": judge_prompts.RETRY_REMINDER})
             try:
                 resp = e.llm.chat(
-                    [{"role": "user", "content": prompt}],
+                    messages,
                     task="judge",
                     model=s.judge_model,
-                    max_tokens=10,
+                    max_tokens=30,
                     temperature=0.0,
+                    json_schema=judge_prompts.VERDICT_SCHEMA,
                 )
             except LMUnavailable as exc:
                 raise SystemExit(f"judge model unavailable: {exc}") from exc
@@ -365,18 +377,21 @@ def judge(
             verdict = judge_prompts.parse_verdict(raw)
             if verdict is not None:
                 break
-        correct = bool(verdict)  # unparseable → incorrect, logged
+        if verdict is None:
+            LOG.error("judge error: unparsed output %r for answer %s", raw[:60], r["key"])
         row = {
             "key": key,
             "answer_key": r["key"],
-            "correct": correct,
-            "raw": raw[:40],
+            "correct": verdict,
+            "status": "ok" if verdict is not None else "error",
+            "raw": raw[:60],
             "judge_model": s.judge_model,
             "parsed": verdict is not None,
         }
         _append(out_path, row)
-        cache[key] = row
-        verdicts[r["key"]] = correct
+        if verdict is not None:
+            cache[key] = row
+        verdicts[r["key"]] = verdict
     return verdicts
 
 
@@ -387,14 +402,15 @@ def _label(r: dict[str, Any]) -> str:
 
 def report(
     rows: list[dict[str, Any]],
-    verdicts: dict[str, bool],
+    verdicts: dict[str, bool | None],
     s: Settings,
     out_dir: Path = RESULTS,
     name: str = "summary",
 ) -> dict[str, Any]:
     by: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
+    errors = [r for r in rows if r["key"] in verdicts and verdicts[r["key"]] is None]
     for r in rows:
-        if r["key"] in verdicts:
+        if r["key"] in verdicts and verdicts[r["key"]] is not None:
             r = {**r, "correct": verdicts[r["key"]]}
             by[_label(r)]["Overall"].append(r)
             cat = "abstention" if r["abstention_q"] else r["category"]
@@ -421,6 +437,19 @@ def report(
         f"Never hand-edit; numbers here are the only source for README/slides/resume.",
         "",
     ]
+    n_judged = sum(v is not None for v in verdicts.values())
+    lines += [f"Judge verdicts parsed: **{n_judged}/{len(verdicts)}**.", ""]
+    if errors:
+        by_sys: dict[str, int] = defaultdict(int)
+        for r in errors:
+            by_sys[_label(r)] += 1
+        lines += [
+            f"> **JUDGE ERRORS: {len(errors)} answer(s) have no parsed verdict and are EXCLUDED "
+            f"from every accuracy below ({dict(sorted(by_sys.items()))}). These numbers are not "
+            "reportable until `judge` is rerun with no errors.**",
+            "",
+        ]
+    data["judge"] = {"verdicts": len(verdicts), "parsed": n_judged, "errors": len(errors)}
     if s.fake_llm:
         lines += ["> **FakeLLM run — pipeline check only. These numbers measure nothing.**", ""]
     lines += [
@@ -645,12 +674,14 @@ def run(a: argparse.Namespace) -> int:
     rows = list(_jsonl(CACHE / "answers.jsonl").values())
     if a.cmd == "judge":
         v = judge(e, s, rows, force=a.force)
-        print(f"{len(v)} judgments cached in {CACHE / 'judgments.jsonl'}")
-        return 0
+        n_err = sum(x is None for x in v.values())
+        print(f"{len(v) - n_err}/{len(v)} verdicts parsed, {n_err} judge errors")
+        return 1 if n_err else 0
     verdicts = judge(e, s, rows)  # cached; fills gaps only
     report(rows, verdicts, s)
-    print(f"wrote {RESULTS / 'summary.md'}")
-    return 0
+    n_err = sum(x is None for x in verdicts.values())
+    print(f"wrote {RESULTS / 'summary.md'} ({len(verdicts) - n_err}/{len(verdicts)} parsed)")
+    return 1 if n_err else 0
 
 
 if __name__ == "__main__":

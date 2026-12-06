@@ -9,6 +9,8 @@ answers "yes"/"no"; we parse that (docs/08 §3.3, Q7).
 from __future__ import annotations
 
 import hashlib
+import json
+import re
 
 SOURCE = (
     "https://github.com/xiaowu0162/LongMemEval/blob/"
@@ -75,13 +77,30 @@ def judge_prompt(category: str, question: str, answer: str, response: str, abste
     return TEMPLATES[category].format(question, answer, response)
 
 
+# Forced structured output for the judge: constrained decoding makes the model emit this object
+# and nothing else (Llama-3.1 otherwise answers with tool-call JSON such as {"name": ...}).
+VERDICT_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {"verdict": {"type": "string", "enum": ["yes", "no"]}},
+    "required": ["verdict"],
+    "additionalProperties": False,
+}
+RETRY_REMINDER = (
+    'Reply with exactly {"verdict": "yes"} or {"verdict": "no"}. Do not call any function or tool.'
+)
+
+
 def parse_verdict(text: str) -> bool | None:
-    t = text.strip().lower()
-    if t.startswith("yes") or (" yes" in t[:20] and "no" not in t[:5]):
-        return True
-    if t.startswith("no") or " no" in t[:20]:
-        return False
-    return None
+    """True / False for a clear yes / no, else None (the caller records an error, never "no")."""
+    t = text.strip()
+    if t.startswith("{"):  # structured output: only {"verdict": "yes"|"no"} counts
+        try:
+            v = json.loads(t).get("verdict")
+        except (json.JSONDecodeError, AttributeError):
+            return None
+        return {"yes": True, "no": False}.get(v.strip().lower()) if isinstance(v, str) else None
+    m = re.match(r"(yes|no)\b", t.lower())  # plain answers (FakeLLM, older runs): "Yes." / "no"
+    return None if m is None else m.group(1) == "yes"
 
 
 def prompt_set_hash() -> str:

@@ -174,3 +174,9 @@
 - **Decision:** `eval/run_eval.py ingest()` calls `retry_pending()` before `set_meta(eval_ingested)` and raises if any of that namespace's episodes are still queued. A rerun resumes from the unmarked namespace.
 - **Consequence:** an ingest can no longer silently under-extract; LM Studio being down stops the run instead of producing a thinner graph.
 
+
+### ADR-0029 · Judge returns a forced JSON verdict; unparsed output is an error, never "incorrect"
+- **Status:** accepted (Claude Code, 2026-12-05)
+- **Context:** the 2026-12-04 benchmark finished with every judgment unparsed (278/280): `meta-llama-3.1-8b-instruct` answered with tool-call JSON (`{"name": "get_upi_id", …}`), and `judge()` scored unparseable output as incorrect, so accuracy showed 0% instead of failing. The 2026-12-01 run had the same defect (`judgments.invalid-toolcall-output.jsonl`).
+- **Decision:** the judge request sends `response_format` = JSON schema `{"verdict": "yes"|"no"}` and no tools; the LongMemEval prompt text is unchanged (so `prompt_set_hash` and the official wording are untouched). `parse_verdict` accepts only that object or a plain yes/no. Unparsed output is retried (3 attempts; the retries add a system reminder because temperature 0 repeats itself), then stored as `status: "error"`, `correct: null`, not cached. Reports exclude errors from accuracy, print `Judge verdicts parsed: N/M` and a JUDGE ERRORS banner, and `run_eval.py judge|report` exit 1 on any error.
+- **Consequence:** 450/450 verdicts parsed on re-judge; a broken judge now stops the run. Answers with identical (question, answer, gold) share one judgment by design (450 answers → 280 judgments). Seven stale duplicate okf answers (keys from an older prompt hash) were dropped from `answers.jsonl`; the backup is `eval/cache/answers.pre-dedupe.jsonl`.
