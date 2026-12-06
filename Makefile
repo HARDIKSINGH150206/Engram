@@ -11,7 +11,7 @@ endif
 PY := $(BIN)/python
 NS ?= scamshield
 
-.PHONY: help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
+.PHONY: review-gold help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
         eval eval-ingest eval-reindex eval-answer eval-judge eval-report eval-smoke ablate redteam \
         export-okf reindex clean-state demo-cache scan disjoint
 
@@ -102,6 +102,9 @@ demo-cache:  ## pre-compute cached demo answers (real models loaded)
 
 scan:  ## pre-push scan: synthetic numbers / no real bank names (docs/11 §7)
 	bash scripts/scan_names.sh
+
+review-gold:  ## review gold extractor labels in the terminal, resumable (ARGS="--only 003,018")
+	$(PY) scripts/review_gold.py $(ARGS)
 
 disjoint:  ## training vs eval overlap check
 	$(PY) eval/check_disjoint.py
