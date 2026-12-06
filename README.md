@@ -126,6 +126,8 @@ All stages are cached (extraction by episode hash, answers by system/question/mo
 
 ## Use it from Claude Desktop (MCP)
 
+**Status (2026-12-06): works over stdio** — a stdio client listed the 4 tools, `add_memory` / `list_facts` / `ask_memory` succeeded on a throwaway namespace and a non-allowlisted namespace was rejected (FakeLLM extraction; not yet driven from the Claude Desktop app itself). Add the namespace to `MCP_ALLOWED_NAMESPACES` in `.env` (default `default,scamshield`).
+
 `add_memory`, `ask_memory`, `list_facts`, `forget` over **stdio** (mcp 2.x `MCPServer`). Namespace allowlist, size limits, 30 calls/min, two-step forget with a single-use token, and MCP can never raise trust to `user_confirmed`.
 
 ```json

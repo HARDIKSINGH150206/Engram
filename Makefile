@@ -69,7 +69,7 @@ demo-offline:  ## ONE command: seed + cache + UI with no LM Studio and no networ
 	FAKE_LLM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ENGRAM_DB_PATH=data/demo/engram.db \
 	  CHROMA_DIR=data/demo/chroma OKF_DIR=data/demo/okf LOG_DIR=data/demo/logs \
 	  sh -c 'rm -rf data/demo && $(PY) -m engram seed-demo && \
-	  $(PY) scripts/cache_demo_answers.py && $(BIN)/streamlit run app/streamlit_app.py'
+	  $(PY) scripts/cache_demo_answers.py && $(BIN)/streamlit run app/streamlit_app.py --server.headless true --browser.gatherUsageStats false'
 
 demo:  ## Streamlit UI on :8501
 	$(BIN)/streamlit run app/streamlit_app.py
