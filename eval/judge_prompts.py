@@ -118,6 +118,9 @@ def mask_matches(masked: str, gold: str) -> bool:
     return re.fullmatch(pattern, gold.strip(), re.I) is not None
 
 
+MASKED_REASON = "masked id consistent with gold"
+
+
 def rule_verdict(row: dict) -> tuple[bool, str] | None:
     """Deterministic verdicts that the LLM judge must not override; ``None`` = ask the judge.
 
@@ -136,7 +139,7 @@ def rule_verdict(row: dict) -> tuple[bool, str] | None:
         tokens = [t.rstrip(".,;:") for t in _MASKED.findall(answer)]
         if tokens:
             if any(mask_matches(t, gold) for t in tokens):
-                return True, "masked id consistent with gold"
+                return True, MASKED_REASON
             return False, "masked id does not match gold"
     return None
 

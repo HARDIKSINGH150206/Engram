@@ -32,7 +32,7 @@ from eval.run_eval import judgment_key
 from eval.stats import bootstrap_ci, paired_diff_ci
 
 JUDGMENTS = Path("eval/cache/judgments.jsonl")
-MASKED = "masked id consistent with gold"
+MASKED = judge_prompts.MASKED_REASON
 
 
 def read_rows(path: Path, system: str | None) -> list[dict[str, Any]]:

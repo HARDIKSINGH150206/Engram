@@ -144,3 +144,33 @@ def test_judge_applies_rules_without_calling_the_model(tmp_path: Path) -> None:
     assert {r["status"] for r in saved} == {"rule"} and all(r["parsed"] for r in saved)
     out2, llm2 = _run(tmp_path, ['{"verdict": "yes"}'], rows)  # rerun: same, still no model call
     assert out2 == out and llm2.calls == []
+
+
+def test_report_adds_no_masked_id_credit_rows(tmp_path: Path) -> None:
+    def mk(i: str, sy: str, answer: str, ab: str = "full") -> dict[str, Any]:
+        r = {**_row(f"{sy}{ab}{i}", answer), "system": sy, "ablation": ab, "qid": f"q{i}"}
+        r.update(source="scam", gold="jobs.reg@okfake", abstention_q=False, category="multi-hop")
+        r.update(namespace="n", latency_ms=1, answer_ms=1, retrieval_ms=0, tokens_in=1)
+        r.update(tokens_out=1, llm_calls=1, n_citations=0, citations_resolve=True, abstained=False)
+        r.update(citation_recall=None, citations=[], degraded=False, retries=0, abstain_reason="")
+        return r
+
+    masked, exact = "It is job•••@okfake.", "It is jobs.reg@okfake."
+    rows = [
+        mk("1", "rag", masked),
+        mk("2", "rag", exact),
+        mk("1", "engram", masked),
+        mk("2", "engram", masked),
+        mk("1", "engram", masked, "no_graph"),
+        mk("2", "engram", exact, "no_graph"),
+    ]
+    verdicts = {r["key"]: True for r in rows}  # the exact answers are judged correct by the LLM
+    s = Settings(judge_model="meta-llama-3.1-8b-instruct")
+    data = run_eval.report(rows, verdicts, s, out_dir=tmp_path, name="t")
+    acc = data["accuracy"]
+    assert acc["rag"]["Overall"]["mean"] == 1.0
+    assert acc["rag"]["Overall, no masked-id credit"]["mean"] == 0.5
+    assert acc["engram"]["Overall, no masked-id credit"]["mean"] == 0.0
+    ab = data["ablations"]["engram:no_graph"]
+    assert ab["accuracy_no_masked"]["mean"] == 0.5 and ab["delta_no_masked"]["mean"] == 0.5
+    assert "Overall, no masked-id credit" in (tmp_path / "t.md").read_text()
