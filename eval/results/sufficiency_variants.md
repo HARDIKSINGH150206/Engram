@@ -4,7 +4,7 @@ Engram only, the 5 scam multi-hop questions it abstained on (`scam_main_04`, `sc
 `scam_v04_04`, `scam_v05_01`, `scam_v08_01`), same models and cache as the benchmark
 (`qwen2.5-7b-instruct`, `EVAL_N=40`, temperature 0), **old answer prompt** (ADR-0033 came
 after). Raw rows (with the gate trace and evidence): `answers_suff_{default,rule_only,fail_open}.jsonl`.
-Defaults are unchanged: `SUFFICIENCY_MODE=default`.
+(The mode called `default` here is now `llm_check`; the default became `rule_only` in ADR-0034.)
 
 | Variant | Correct (current judge rules) | Exact answer stated | LLM calls / question | Median latency | What it does |
 |---|---|---|---|---|---|

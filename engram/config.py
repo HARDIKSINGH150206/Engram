@@ -102,10 +102,11 @@ class Settings(BaseSettings):
     router_llm: bool = False  # one cheap LLM call when no routing rule fires (docs/16 §2)
     query_entities_llm: bool = False  # extractor "query mode" for entity linking (docs/16 §3)
     sufficiency_llm: bool = True  # LLM yes/no when the rule gate says insufficient (docs/16 §6)
-    # default = docs/16 §6 (LLM check when the rule fails or the plan is multi-hop; "no" twice =
-    # abstain). rule_only = skip the LLM when the rule gate passes. fail_open = after the one
-    # rewrite, answer anyway if there is evidence. Experimental: defaults unchanged (ADR-0032).
-    sufficiency_mode: Literal["default", "rule_only", "fail_open"] = "default"
+    # rule_only (default, ADR-0034) = skip the LLM check when the rule gate passes.
+    # llm_check = the original docs/16 §6 flow (LLM check when the rule fails or the plan is
+    # multi-hop; "no" twice = abstain). fail_open = llm_check, but after the one rewrite answer
+    # anyway if there is evidence (ADR-0032).
+    sufficiency_mode: Literal["rule_only", "llm_check", "fail_open"] = "rule_only"
     strict_citations: bool = True  # abstain if a cited sentence loses all its citations
 
     # ---- Guardrails (docs/18) ----

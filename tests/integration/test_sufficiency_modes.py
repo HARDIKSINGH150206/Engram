@@ -1,4 +1,4 @@
-"""Sufficiency gate variants (docs/16 §6, ADR-0032): default, rule_only, fail_open.
+"""Sufficiency gate variants (docs/16 §6, ADR-0032): rule_only (default), llm_check, fail_open.
 
 A multi-hop question (plan.hops == 2) with an LLM gate that always says "not sufficient".
 """
@@ -59,14 +59,14 @@ def _trace(e: Engram, res: Any) -> list[dict[str, Any]]:
     return _trace_ns(e, res, NS)
 
 
-def test_default_abstains_when_the_llm_gate_says_no_twice(make: Any) -> None:
-    e, tasks = make("default")
+def test_llm_check_abstains_when_the_llm_gate_says_no_twice(make: Any) -> None:
+    e, tasks = make("llm_check")
     res = e.ask(Q, namespace=NS)
     assert res.abstained and res.abstain_reason == "insufficient_evidence"
     assert tasks.count("sufficiency") == 2 and "answer" not in tasks
     first = _sufficiency(_trace(e, res))[0]
     # the reason is logged: mode, the model's "missing" text and its raw reply
-    assert first["mode"] == "default" and first["missing"] == "the caller's number"
+    assert first["mode"] == "llm_check" and first["missing"] == "the caller's number"
     assert '"sufficient": false' in first["raw"] and first["fail_open"] is False
 
 
@@ -98,3 +98,7 @@ def test_fail_open_needs_evidence(make: Any) -> None:
     res = e.ask(Q, namespace="nothing_here")  # no episodes -> no evidence
     assert res.abstained and "answer" not in tasks
     assert all(not t["fail_open"] for t in _sufficiency(_trace_ns(e, res, "nothing_here")))
+
+
+def test_rule_only_is_the_default_mode() -> None:
+    assert Settings(_env_file=None).sufficiency_mode == "rule_only"
