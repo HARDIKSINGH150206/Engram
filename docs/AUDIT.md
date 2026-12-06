@@ -14,7 +14,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 | Supersession with history | 17 §4 | `engram/graph/supersede.py` · `test_supersession_props.py`, `test_supersede.py` | ✅ |
 | Citations + subgraph | 16 §7 | `engram/agent/citations.py`, `read_graph.py` · `test_write_read_fake.py` | ✅ |
 | Guardrails (PII, injection, poisoning, schema, abstain) | 18 | `engram/guardrails/` · `test_pii.py`, `test_injection.py`, `test_rails.py`, `tests/redteam/` | ✅ |
-| Benchmark (OKF-only vs RAG-only vs Engram, one command) | 08 | `eval/run_eval.py`, `eval/systems/`, `engram/baselines/` · `test_eval_smoke.py`, `test_baselines.py` | 🟨 pipeline ✅ (FakeLLM smoke); real-model ingest ✅ 49/49 (N=40); answering running; judge + report pending |
+| Benchmark (OKF-only vs RAG-only vs Engram, one command) | 08 | `eval/run_eval.py`, `eval/systems/`, `engram/baselines/` · `test_eval_smoke.py`, `test_baselines.py` | ✅ real-model run done (70 questions, rule_only, new prompt): `eval/results/summary.md`; noise measured (`rule_only_ablations/`); judge hand-check pending |
 
 ## Add-ons
 
@@ -58,7 +58,7 @@ States: ⬜ not started · 🟨 in progress · ✅ done and tested · ✂️ cut
 | Citation resolution | 100% | 100% in tests/smoke (FakeLLM) | ⚠️ real-model run pending |
 | Red-team | ≥ 90% blocked, ≤ 10% benign blocked | main 100% / 0%; held-out v1 83% / 0%, fresh v3 25% / 0% (ADR-0029) | ⚠️ held-out below target (reported) |
 | Extractor | F1 above prompt-only baseline | fact F1 0.891 vs 0.000 (pre-guard 0.955 vs 0.282), 87 gold items | ✅ |
-| Benchmark | 3-way table, 95% CIs, ablation table | | ⬜ |
+| Benchmark | 3-way table, 95% CIs, ablation table | Engram 68.6 vs RAG 72.9 (Δ −4.3 [−19, 9]) vs OKF 27.1; only no_rerank clearly worse (−17); noise measured | ✅ (losses reported: knowledge-update, temporal) |
 | Reproducibility | `make setup && make eval` on clean machine | | ⬜ |
 
 ## Submission checklist

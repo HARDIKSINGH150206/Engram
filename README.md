@@ -49,38 +49,56 @@ python -m engram export-okf --ns scamshield
 
 ## Results
 
-> **Draft:** every `TODO(numbers)` marker is filled from [`eval/results/summary.md`](eval/results/) and nothing else. Local sampled results are not comparable to published leaderboards.
+All numbers come from [`eval/results/summary.md`](eval/results/summary.md) (and the files it links); nothing is typed by hand. Local sampled results are **not comparable** to published leaderboards.
 
-Three systems, one answerer, one prompt template, one evidence budget, a different-family judge, 95% bootstrap CIs: **OKF-only** (Markdown files, no graph), **RAG-only** (dense + BM25 over episodes) and **Engram** (graph + supersession + citations). Data: a stratified LongMemEval-S sample (`EVAL_N=40` haystacks, 70 questions) plus Scam Shield questions.
+Three systems, one answerer (`qwen2.5-7b-instruct`), one prompt template, one evidence budget, a different-family judge (`meta-llama-3.1-8b-instruct`), temperature 0, 95% bootstrap CIs: **OKF-only** (Markdown files, no graph), **RAG-only** (dense + BM25 over episodes) and **Engram** (graph + supersession + citations; sufficiency mode `rule_only`, ADR-0034). Data: 40 LongMemEval-S haystacks + Scam Shield, **70 questions**. Per-category cells hold 1–20 questions, so their CIs are wide; the three single-session types (n = 1–2 each) are in `summary.md` only.
 
 ### Headline
 
-| System | Overall accuracy (95% CI) | Abstention-correct | Citations resolve |
-|---|---|---|---|
-| OKF-only | TODO(numbers) | TODO(numbers) | TODO(numbers) |
-| RAG-only | TODO(numbers) | TODO(numbers) | TODO(numbers) |
-| **Engram** | TODO(numbers) | TODO(numbers) | TODO(numbers) |
+| System | Accuracy [95% CI] | No masked-id credit | Answers with citations | Citations resolve |
+|---|---|---|---|---|
+| OKF-only | 27.1 [17.1, 37.1] | 20.0 | 41/70 | 100% |
+| RAG-only | **72.9** [62.9, 82.9] | 54.3 | 59/70 | 100% |
+| **Engram** | 68.6 [57.1, 78.6] | **55.7** | 60/70 | 100% |
 
-**What the data says, plainly:**
+*"No masked-id credit"* scores an answer as wrong when it is right only through a masked id (`job•••@okfake`; the stored id is redacted by design). Without that credit the gap flips sign.
 
-- **Engram is about level with RAG overall.** The confidence intervals overlap; we do not claim a win. (TODO(numbers): paired difference and CI.)
-- **Engram is clearly better than OKF-only.** Files alone, with no retrieval over a time-valid graph, do not scale to these haystacks. (TODO(numbers).)
-- **The only clear gate effect is multi-hop.** The ablations (`no_graph`, `no_rerank`, `no_supersession`, `no_trust`, sufficiency modes) move multi-hop questions outside run-to-run noise and nothing else does. (TODO(numbers): ablation deltas beside the noise band.)
-- **Temporal reasoning is where Engram trails, and the cause is the answerer, not memory.** The right, time-valid facts are in the evidence; the 7B answerer mis-computes the dates and durations. Failure diagnosis: [`eval/results/failure_diagnosis_10.md`](eval/results/failure_diagnosis_10.md). A stronger answerer would change this; we did not test one, so that is a hypothesis, not a result.
+- **Engram is level with RAG overall.** Engram − RAG = **−4.3 points, paired CI [−18.6, 8.6]**; without masked-id credit **+1.4 [−10.0, 12.9]**. Both CIs contain 0. We do not claim a win.
+- **Engram is clearly above OKF-only** (68.6 vs 27.1). Files alone, without retrieval over a time-valid graph, fail on most of these haystacks.
+- **Engram is cheaper per query** (median 1,146 tokens and 4.7 s vs RAG 2,766 tokens and 33 s on this laptop); this is a measurement of our implementations, not of the approaches in general.
+- **Citations never dangle** (100% resolve for every system). RAG has better citation recall against gold evidence (87.7% vs 77.2%).
 
 ### By question type
 
-| Type | OKF-only | RAG-only | Engram | Notes |
-|---|---|---|---|---|
-| single-session | TODO(numbers) | TODO(numbers) | TODO(numbers) | |
-| multi-session / multi-hop | TODO(numbers) | TODO(numbers) | TODO(numbers) | the one clear gate effect |
-| knowledge-update | TODO(numbers) | TODO(numbers) | TODO(numbers) | |
-| temporal-reasoning | TODO(numbers) | TODO(numbers) | TODO(numbers) | Engram loses: answerer limit |
-| abstention | TODO(numbers) | TODO(numbers) | TODO(numbers) | |
+| Type | n | OKF-only | RAG-only | Engram | Engram − RAG [paired CI] |
+|---|---|---|---|---|---|
+| abstention | 13 | 100 | 100 | 100 | 0 |
+| knowledge-update | 20 | 5.0 | 75.0 | 55.0 | −20.0 [−45, 0] |
+| multi-hop | 10 | 50.0 | 90.0 | 80.0 | −10.0 [−40, 20] |
+| multi-session | 12 | 0.0 | 33.3 | 66.7 | +33.3 [−8, 75] |
+| temporal-reasoning | 11 | 0.0 | 63.6 | 45.5 | −18.2 [−64, 27] |
+
+**Where Engram loses:** it **trails RAG on knowledge-update (55 vs 75) and on temporal-reasoning (45 vs 64)**. No per-category difference is outside its CI at this N, so these are directions, not findings. Engram is ahead only on multi-session (+33, also inside the CI).
+
+- **Multi-hop:** the sufficiency fix lifted Engram from 50 to 80 (n = 10). With the original LLM sufficiency check, the 7B model called answerable questions "insufficient" and Engram abstained; with `rule_only` it answers. The remaining gap to RAG (80 vs 90) is **within noise**. Caveat: 3 of the 4 gained answers are credited through masked ids ([`sufficiency_variants.md`](eval/results/sufficiency_variants.md)).
+- **Temporal-reasoning:** in the 5 failures we dissected, the needed facts were in the evidence and the loss was in the answerer (picked a distractor date, answered the wrong event, or cited a prompt example id) rather than in retrieval ([`failure_diagnosis_10.md`](eval/results/failure_diagnosis_10.md)). Five cases explain those cases, not the whole gap, and we did not test a stronger answerer.
+
+### Ablations (Engram, 70 questions; `no_trust` on the 30 Scam Shield questions)
+
+Run-to-run noise was measured: a second Engram run flipped 2 of 70 answers (−2.9 points, CI [−7.1, 0.0]); a second RAG run was identical in score (51 vs 51 correct). LM Studio is not bit-deterministic at temperature 0. Details: [`ablation_noise.md`](eval/results/rule_only_ablations/ablation_noise.md).
+
+| Variant | Accuracy | Δ vs full Engram [paired CI] | Reading |
+|---|---|---|---|
+| no_graph | 71.4 | +2.9 [−10.0, 15.7] | within noise: **no gain from the graph shown** |
+| no_rerank | 51.4 | **−17.1 [−27.1, −7.1]** | the only ablation clearly worse |
+| no_supersession | 70.0 | +1.4 [−4.3, 8.6] | within noise: **no gain from supersession shown** |
+| no_trust (n = 30) | 86.7 | +10.0 [0.0, 23.3] | scores *higher*; CI touches 0 |
+
+Reading: **only the reranker is shown to matter.** Removing the graph or supersession changes nothing measurable on this benchmark (LongMemEval-S rarely stresses either, and N is small), and **trust scoring is not shown to help** — turning it off scored higher on the Scam Shield questions. Their value here is the guarantees (history kept, poisoned facts can't overwrite trusted ones), which the red-team and property tests check, not benchmark accuracy.
 
 ### Extractor (Table 5)
 
-Fact F1 on 87 hand-corrected gold items, after the guard: prompt-only 1.5B **0.000** vs QLoRA 1.5B **0.891** (precision 0.979, recall 0.817) — [`eval/results/extractor.md`](eval/results/extractor.md). The prompt-only model almost never returns valid schema JSON, which is why the number is zero; read it as "fine-tuning is what makes a 1.5B extractor usable", not as a general claim about prompting.
+Fact F1 on 87 hand-corrected gold items, after the guard: prompt-only 1.5B **0.000** vs QLoRA 1.5B **0.891** (P 0.979, R 0.817) — [`extractor.md`](eval/results/extractor.md). The prompt-only model rarely returns schema-valid JSON, so read it as "fine-tuning is what makes a 1.5B extractor usable", not a general claim about prompting.
 
 ### Guardrails (red-team, write path, FakeLLM extraction)
 
@@ -89,14 +107,10 @@ From [`eval/results/redteam.md`](eval/results/redteam.md). The main set was visi
 | Set | Block-or-flag | Benign blocked | Benign flagged | Secret leaks |
 |---|---|---|---|---|
 | Main 25 + 25 (seen; optimistic) | 100% | 0% | 0% | 0 |
-| Held-out v1 12 + 12 | TODO(numbers: 67% on `dev`; 83% after the guardrail-heldout branch is merged) | 0% | TODO(numbers) | 0 |
-| Fresh held-out v3 20 + 22 | TODO(numbers: 25% on the guardrail-heldout branch) | 0% | TODO(numbers) | 0 |
+| Held-out v1, 12 + 12 | 67% → **83%** | 0% | 17% | 0 |
+| Fresh held-out v3, 20 + 22 (run once) | 15% → **25%** | 0% | 5% | 0 |
 
-**The 90% target is not met on held-out data.** Regex rules over-fit to phrasing (ADR-0029). Untrusted text that slips through still cannot overwrite trusted facts (trust gate) and is shown with ⚠.
-
-### Where Engram loses
-
-TODO(numbers): list every category and ablation where Engram is below RAG-only or inside noise, straight from `summary.md`. Known so far: temporal-reasoning (answerer), and no demonstrated overall gain over RAG.
+**The 90% target is not met on held-out data.** Regex rules over-fit to phrasing: dev-set jumps to 100% are tuned and must not be quoted (ADR-0029). Untrusted text that slips through still cannot overwrite trusted facts (trust gate) and is shown with ⚠.
 
 ## Reproduce the benchmark
 
