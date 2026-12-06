@@ -32,7 +32,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from engram.config import Settings, configure_logging, get_settings
-from engram.errors import BackendUnavailable, LMUnavailable
+from engram.errors import BackendUnavailable, LMUnavailable, NotFound
 from engram.extract import prompts
 from engram.graph.schema import SourceType
 from eval import judge_prompts
@@ -302,6 +302,30 @@ def recompute_citation_recall(
     return out
 
 
+def ask_debug(e: Any, ns: str, system: str, res: Any) -> dict[str, Any]:
+    """What the answerer was given, for diagnosing a loss: the evidence lines sent, and for
+    Engram the read plan, the stage trace (sufficiency gate included) and the scored candidates
+    (read from the ask record ``save_ask`` already wrote)."""
+    out: dict[str, Any] = {
+        "ask_id": res.ask_id,
+        "evidence": [ev.model_dump(mode="json") for ev in res.evidence],
+    }
+    if system != "engram":
+        return out
+    try:
+        payload = e.store.get_ask(ns, res.ask_id)["payload"]
+    except NotFound:
+        return out
+    out["plan"] = payload.get("plan")
+    out["trace"] = [
+        {"stage": t["stage"], "ms": t["ms"], "details": t["details"]}
+        for t in payload.get("trace", [])
+    ]
+    keys = ("node_id", "kind", "score", "rerank", "ppr", "rrf")
+    out["candidates"] = [{k: c.get(k) for k in keys} for c in payload.get("candidates", [])]
+    return out
+
+
 def answer(
     e: Any,
     s: Settings,
@@ -359,6 +383,7 @@ def answer(
                 "degraded": res.meter.degraded,
                 "answer_model": s.answer_model,
                 "backends": backend_tag(s),
+                **ask_debug(e, ns, system, res),
             }
             _append(out_path, row)
             cache[key] = row
@@ -670,6 +695,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--fake", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--qids", default="", help="answer only these question ids (comma-separated)")
+    ap.add_argument("--out", type=Path, default=None, help="answers file (default: the cache)")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", stream=sys.stderr)
     if a.cmd == "smoke":
@@ -707,8 +734,15 @@ def run(a: argparse.Namespace) -> int:
     if "no_trust" in ablations:
         ingest(e, [q for q in qs if q.source == "scam"], no_trust=True)
     if a.cmd == "answer":
-        rows = answer(e, s, qs, systems, ablations, force=a.force)
-        print(f"{len(rows)} answers cached in {CACHE / 'answers.jsonl'}")
+        out_path = a.out or CACHE / "answers.jsonl"
+        if a.qids:
+            wanted = {x.strip() for x in a.qids.split(",") if x.strip()}
+            qs = [q for q in qs if q.id in wanted]
+            if {q.id for q in qs} != wanted:
+                print(f"unknown question ids: {sorted(wanted - {q.id for q in qs})}")
+                return 1
+        rows = answer(e, s, qs, systems, ablations, force=a.force, out_path=out_path)
+        print(f"{len(rows)} answers cached in {out_path}")
         return 0
     rows = list(_jsonl(CACHE / "answers.jsonl").values())
     if a.cmd == "judge":
