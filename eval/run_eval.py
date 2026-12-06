@@ -309,6 +309,7 @@ def ask_debug(e: Any, ns: str, system: str, res: Any) -> dict[str, Any]:
     out: dict[str, Any] = {
         "ask_id": res.ask_id,
         "evidence": [ev.model_dump(mode="json") for ev in res.evidence],
+        "warnings": list(res.warnings),
     }
     if system != "engram":
         return out
