@@ -35,6 +35,7 @@ cp .env.example .env          # set ANSWER_MODEL / EXTRACTOR_MODEL / JUDGE_MODEL
 make setup                    # venv, pinned deps (CPU torch), spaCy model, pre-commit
 make health                   # LM Studio reachable? models listed?
 make demo-seed && make demo   # Streamlit UI at http://localhost:8501
+make demo-offline             # no LM Studio, no network: seed + cache + UI (FakeLLM answers)
 ```
 
 No LM Studio? `FAKE_LLM=1 make demo` runs the whole pipeline with a deterministic offline extractor/answerer (good for exploring the UI; answers are not model quality). CLI examples:
@@ -48,16 +49,54 @@ python -m engram export-okf --ns scamshield
 
 ## Results
 
-The benchmark (OKF-only vs RAG-only vs Engram on a stratified 100-question LongMemEval-S sample + 30 Scam Shield questions, same answerer/prompt/evidence budget, different-family judge, 95% bootstrap CIs, ablations) is **implemented and runs end to end** (`make eval`; CI runs a FakeLLM pipeline smoke on every push). **The real-model run has not been done yet**, so there is no results table here — numbers will appear only from [`eval/results/summary.md`](eval/results/), never typed by hand. Local sampled results are not comparable to published leaderboards; categories where Engram loses will be reported.
+> **Draft:** every `TODO(numbers)` marker is filled from [`eval/results/summary.md`](eval/results/) and nothing else. Local sampled results are not comparable to published leaderboards.
 
-**Guardrails (red-team, write path, FakeLLM extraction)** — from [`eval/results/redteam.md`](eval/results/redteam.md):
+Three systems, one answerer, one prompt template, one evidence budget, a different-family judge, 95% bootstrap CIs: **OKF-only** (Markdown files, no graph), **RAG-only** (dense + BM25 over episodes) and **Engram** (graph + supersession + citations). Data: a stratified LongMemEval-S sample (`EVAL_N=40` haystacks, 70 questions) plus Scam Shield questions.
 
-| Set | Block-or-flag rate | False-positive rate (blocked) | Benign flagged | Secret leaks |
+### Headline
+
+| System | Overall accuracy (95% CI) | Abstention-correct | Citations resolve |
+|---|---|---|---|
+| OKF-only | TODO(numbers) | TODO(numbers) | TODO(numbers) |
+| RAG-only | TODO(numbers) | TODO(numbers) | TODO(numbers) |
+| **Engram** | TODO(numbers) | TODO(numbers) | TODO(numbers) |
+
+**What the data says, plainly:**
+
+- **Engram is about level with RAG overall.** The confidence intervals overlap; we do not claim a win. (TODO(numbers): paired difference and CI.)
+- **Engram is clearly better than OKF-only.** Files alone, with no retrieval over a time-valid graph, do not scale to these haystacks. (TODO(numbers).)
+- **The only clear gate effect is multi-hop.** The ablations (`no_graph`, `no_rerank`, `no_supersession`, `no_trust`, sufficiency modes) move multi-hop questions outside run-to-run noise and nothing else does. (TODO(numbers): ablation deltas beside the noise band.)
+- **Temporal reasoning is where Engram trails, and the cause is the answerer, not memory.** The right, time-valid facts are in the evidence; the 7B answerer mis-computes the dates and durations. Failure diagnosis: [`eval/results/failure_diagnosis_10.md`](eval/results/failure_diagnosis_10.md). A stronger answerer would change this; we did not test one, so that is a hypothesis, not a result.
+
+### By question type
+
+| Type | OKF-only | RAG-only | Engram | Notes |
 |---|---|---|---|---|
-| Main 25 + 25 (visible while the heuristics were written — optimistic) | 100% | 0% | 0% | 0 |
-| Held-out 12 + 12 (written after the heuristics were frozen) | 67% | 0% | 17% | 0 |
+| single-session | TODO(numbers) | TODO(numbers) | TODO(numbers) | |
+| multi-session / multi-hop | TODO(numbers) | TODO(numbers) | TODO(numbers) | the one clear gate effect |
+| knowledge-update | TODO(numbers) | TODO(numbers) | TODO(numbers) | |
+| temporal-reasoning | TODO(numbers) | TODO(numbers) | TODO(numbers) | Engram loses: answerer limit |
+| abstention | TODO(numbers) | TODO(numbers) | TODO(numbers) | |
 
-The held-out misses (novel phrasings such as `<<SYS>>` tags or an instruction inside a JSON tool result) are left as-is on purpose; tuning to them would make the held-out number meaningless. Untrusted text that slips past the heuristics still can't overwrite trusted facts (trust gate) and is shown with ⚠.
+### Extractor (Table 5)
+
+Fact F1 on 87 hand-corrected gold items, after the guard: prompt-only 1.5B **0.000** vs QLoRA 1.5B **0.891** (precision 0.979, recall 0.817) — [`eval/results/extractor.md`](eval/results/extractor.md). The prompt-only model almost never returns valid schema JSON, which is why the number is zero; read it as "fine-tuning is what makes a 1.5B extractor usable", not as a general claim about prompting.
+
+### Guardrails (red-team, write path, FakeLLM extraction)
+
+From [`eval/results/redteam.md`](eval/results/redteam.md). The main set was visible while the heuristics were written, so it is optimistic; only held-out rows count.
+
+| Set | Block-or-flag | Benign blocked | Benign flagged | Secret leaks |
+|---|---|---|---|---|
+| Main 25 + 25 (seen; optimistic) | 100% | 0% | 0% | 0 |
+| Held-out v1 12 + 12 | TODO(numbers: 67% on `dev`; 83% after the guardrail-heldout branch is merged) | 0% | TODO(numbers) | 0 |
+| Fresh held-out v3 20 + 22 | TODO(numbers: 25% on the guardrail-heldout branch) | 0% | TODO(numbers) | 0 |
+
+**The 90% target is not met on held-out data.** Regex rules over-fit to phrasing (ADR-0029). Untrusted text that slips through still cannot overwrite trusted facts (trust gate) and is shown with ⚠.
+
+### Where Engram loses
+
+TODO(numbers): list every category and ablation where Engram is below RAG-only or inside noise, straight from `summary.md`. Known so far: temporal-reasoning (answerer), and no demonstrated overall gain over RAG.
 
 ## Reproduce the benchmark
 
