@@ -1,0 +1,239 @@
+{
+ "n_questions": 70,
+ "runs": {
+  "engram:all": {
+   "noise": {
+    "n": 70,
+    "diff": -0.02857142857142858,
+    "ci": [
+     -0.0714285714285714,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 2
+   },
+   "noise_no_masked": {
+    "n": 70,
+    "diff": -0.02857142857142858,
+    "ci": [
+     -0.07142857142857145,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 2
+   },
+   "identical_text": 54
+  },
+  "engram:scam only": {
+   "noise": {
+    "n": 30,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "noise_no_masked": {
+    "n": 30,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "identical_text": 23
+  },
+  "rag:all": {
+   "noise": {
+    "n": 70,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "noise_no_masked": {
+    "n": 70,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "identical_text": 69
+  },
+  "rag:scam only": {
+   "noise": {
+    "n": 30,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "noise_no_masked": {
+    "n": 30,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "identical_text": 30
+  }
+ },
+ "ablations": {
+  "no_graph": {
+   "n": 70,
+   "accuracy": 0.7142857142857143,
+   "effect": {
+    "n": 70,
+    "diff": 0.02857142857142858,
+    "ci": [
+     -0.09999999999999998,
+     0.15714285714285714
+    ],
+    "gained": 11,
+    "lost": 9
+   },
+   "effect_no_masked": {
+    "n": 70,
+    "diff": -0.014285714285714346,
+    "ci": [
+     -0.12857142857142861,
+     0.10000000000000003
+    ],
+    "gained": 8,
+    "lost": 9
+   },
+   "noise_same_questions": {
+    "n": 70,
+    "diff": -0.02857142857142858,
+    "ci": [
+     -0.0714285714285714,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 2
+   },
+   "reading": "within noise"
+  },
+  "no_rerank": {
+   "n": 70,
+   "accuracy": 0.5142857142857142,
+   "effect": {
+    "n": 70,
+    "diff": -0.17142857142857149,
+    "ci": [
+     -0.27142857142857146,
+     -0.0714285714285714
+    ],
+    "gained": 2,
+    "lost": 14
+   },
+   "effect_no_masked": {
+    "n": 70,
+    "diff": -0.12857142857142861,
+    "ci": [
+     -0.2142857142857143,
+     -0.04285714285714287
+    ],
+    "gained": 1,
+    "lost": 10
+   },
+   "noise_same_questions": {
+    "n": 70,
+    "diff": -0.02857142857142858,
+    "ci": [
+     -0.0714285714285714,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 2
+   },
+   "reading": "beyond noise"
+  },
+  "no_supersession": {
+   "n": 70,
+   "accuracy": 0.7,
+   "effect": {
+    "n": 70,
+    "diff": 0.014285714285714235,
+    "ci": [
+     -0.04285714285714293,
+     0.08571428571428563
+    ],
+    "gained": 3,
+    "lost": 2
+   },
+   "effect_no_masked": {
+    "n": 70,
+    "diff": 0.014285714285714235,
+    "ci": [
+     -0.04285714285714293,
+     0.08571428571428563
+    ],
+    "gained": 3,
+    "lost": 2
+   },
+   "noise_same_questions": {
+    "n": 70,
+    "diff": -0.02857142857142858,
+    "ci": [
+     -0.0714285714285714,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 2
+   },
+   "reading": "within noise"
+  },
+  "no_trust": {
+   "n": 30,
+   "accuracy": 0.8666666666666667,
+   "effect": {
+    "n": 30,
+    "diff": 0.09999999999999998,
+    "ci": [
+     0.0,
+     0.2333333333333334
+    ],
+    "gained": 3,
+    "lost": 0
+   },
+   "effect_no_masked": {
+    "n": 30,
+    "diff": 0.033333333333333326,
+    "ci": [
+     0.0,
+     0.10000000000000003
+    ],
+    "gained": 1,
+    "lost": 0
+   },
+   "noise_same_questions": {
+    "n": 30,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0
+   },
+   "reading": "beyond noise (CI spans 0)"
+  }
+ }
+}
