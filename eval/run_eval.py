@@ -726,6 +726,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--qids", default="", help="answer only these question ids (comma-separated)")
     ap.add_argument("--out", type=Path, default=None, help="answers file (default: the cache)")
+    ap.add_argument("--answers", type=Path, default=None, help="judge: score this answers file")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", stream=sys.stderr)
     if a.cmd == "smoke":
@@ -773,11 +774,12 @@ def run(a: argparse.Namespace) -> int:
         rows = answer(e, s, qs, systems, ablations, force=a.force, out_path=out_path)
         print(f"{len(rows)} answers cached in {out_path}")
         return 0
-    rows = list(_jsonl(CACHE / "answers.jsonl").values())
+    rows = list(_jsonl(a.answers or CACHE / "answers.jsonl").values())
     if a.cmd == "judge":
         v = judge(e, s, rows, force=a.force)
         n_err = sum(x is None for x in v.values())
-        print(f"{len(v) - n_err}/{len(v)} verdicts parsed, {n_err} judge errors")
+        n_ok = sum(x is True for x in v.values())
+        print(f"{len(v) - n_err}/{len(v)} verdicts parsed, {n_err} judge errors, {n_ok} correct")
         return 1 if n_err else 0
     verdicts = judge(e, s, rows)  # cached; fills gaps only
     report(recompute_citation_recall(e, qs, rows), verdicts, s)
