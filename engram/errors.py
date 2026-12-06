@@ -38,3 +38,8 @@ class ConfirmationRequired(EngramError):
 
 class NotFound(EngramError):
     """Unknown id in this namespace."""
+
+
+class BackendUnavailable(EngramError):
+    """A required local model (embedder / reranker) could not load and ``strict_backends`` forbids
+    the hashing / lexical stand-in. Raised so a benchmark can never run on fallback backends."""

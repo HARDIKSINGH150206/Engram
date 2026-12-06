@@ -102,7 +102,8 @@ def _state(engram: Engram, ns: str) -> tuple[list[Chunk], BM25Index, str]:
             for i in range(0, len(docs), 128):
                 engram.indexes.dense.upsert(key, docs[i : i + 128])
         except Exception:  # dense is optional for the baseline; BM25 still works
-            pass
+            if engram.settings.strict_backends:  # eval: never silently drop dense retrieval
+                raise
     return cache.chunks[ns], cache.bm25[ns], key
 
 
@@ -116,6 +117,8 @@ def answer(engram: Engram, ns: str, question: str, *, as_of: datetime) -> AskRes
     try:
         dn = [i for i, _ in engram.indexes.dense.query(key, question, s.dense_top_k) if i in by_id]
     except Exception:
+        if s.strict_backends:
+            raise
         dn = []
     fused = rrf([b, dn], k=s.rrf_k)[: s.rerank_top_n]
     meter.stages["retrieve"] = int((time.perf_counter() - t0) * 1000)

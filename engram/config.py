@@ -57,6 +57,9 @@ class Settings(BaseSettings):
     embed_backend: Literal["st", "hash"] = "st"
     # "cross_encoder" = bge-reranker; "lexical" = token-overlap scorer (tests/CI/offline)
     rerank_backend: Literal["cross_encoder", "lexical"] = "cross_encoder"
+    # True = a missing local model raises instead of silently using the hash/lexical stand-in
+    # (set by eval/run_eval.py so a benchmark can never run on fallback backends)
+    strict_backends: bool = False
     embed_query_prefix: str = "Represent this sentence for searching relevant passages: "
 
     # ---- Storage ----
@@ -99,6 +102,11 @@ class Settings(BaseSettings):
     router_llm: bool = False  # one cheap LLM call when no routing rule fires (docs/16 §2)
     query_entities_llm: bool = False  # extractor "query mode" for entity linking (docs/16 §3)
     sufficiency_llm: bool = True  # LLM yes/no when the rule gate says insufficient (docs/16 §6)
+    # rule_only (default, ADR-0034) = skip the LLM check when the rule gate passes.
+    # llm_check = the original docs/16 §6 flow (LLM check when the rule fails or the plan is
+    # multi-hop; "no" twice = abstain). fail_open = llm_check, but after the one rewrite answer
+    # anyway if there is evidence (ADR-0032).
+    sufficiency_mode: Literal["rule_only", "llm_check", "fail_open"] = "rule_only"
     strict_citations: bool = True  # abstain if a cited sentence loses all its citations
 
     # ---- Guardrails (docs/18) ----

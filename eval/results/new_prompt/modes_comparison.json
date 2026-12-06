@@ -1,0 +1,680 @@
+{
+ "answer_model": "qwen2.5-7b-instruct",
+ "judge_model": "meta-llama-3.1-8b-instruct",
+ "prompt_hash": "4f03ac2147ea",
+ "base": "engram",
+ "systems": {
+  "okf": {
+   "n": 70,
+   "correct": 19,
+   "accuracy": 0.2714285714285714,
+   "ci": [
+    0.17142857142857143,
+    0.37142857142857144
+   ],
+   "by_category": {
+    "abstention": {
+     "n": 13,
+     "correct": 13,
+     "accuracy": 1.0
+    },
+    "knowledge-update": {
+     "n": 20,
+     "correct": 1,
+     "accuracy": 0.05
+    },
+    "multi-hop": {
+     "n": 10,
+     "correct": 5,
+     "accuracy": 0.5
+    },
+    "multi-session": {
+     "n": 12,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-assistant": {
+     "n": 2,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-preference": {
+     "n": 1,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-user": {
+     "n": 1,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "temporal-reasoning": {
+     "n": 11,
+     "correct": 0,
+     "accuracy": 0.0
+    }
+   },
+   "answerable": {
+    "n": 57,
+    "correct": 6,
+    "abstained": 46,
+    "masked_only_correct": 5,
+    "exact_or_judged_correct": 1,
+    "masked_only_qids": [
+     "scam_v01_04",
+     "scam_v02_01",
+     "scam_v03_02",
+     "scam_v05_01",
+     "scam_v08_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "correct_abstentions": 13,
+    "wrong": []
+   },
+   "cost": {
+    "median_latency_ms": 8121,
+    "mean_llm_calls": 4.26,
+    "median_tokens_in": 5037
+   }
+  },
+  "rag": {
+   "n": 70,
+   "correct": 51,
+   "accuracy": 0.7285714285714285,
+   "ci": [
+    0.6285714285714286,
+    0.8285714285714286
+   ],
+   "by_category": {
+    "abstention": {
+     "n": 13,
+     "correct": 13,
+     "accuracy": 1.0
+    },
+    "knowledge-update": {
+     "n": 20,
+     "correct": 15,
+     "accuracy": 0.75
+    },
+    "multi-hop": {
+     "n": 10,
+     "correct": 9,
+     "accuracy": 0.9
+    },
+    "multi-session": {
+     "n": 12,
+     "correct": 4,
+     "accuracy": 0.3333333333333333
+    },
+    "single-session-assistant": {
+     "n": 2,
+     "correct": 2,
+     "accuracy": 1.0
+    },
+    "single-session-preference": {
+     "n": 1,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-user": {
+     "n": 1,
+     "correct": 1,
+     "accuracy": 1.0
+    },
+    "temporal-reasoning": {
+     "n": 11,
+     "correct": 7,
+     "accuracy": 0.6363636363636364
+    }
+   },
+   "answerable": {
+    "n": 57,
+    "correct": 38,
+    "abstained": 11,
+    "masked_only_correct": 13,
+    "exact_or_judged_correct": 25,
+    "masked_only_qids": [
+     "scam_main_01",
+     "scam_main_03",
+     "scam_v01_01",
+     "scam_v01_04",
+     "scam_v02_01",
+     "scam_v03_01",
+     "scam_v03_02",
+     "scam_v04_01",
+     "scam_v04_04",
+     "scam_v05_01",
+     "scam_v06_01",
+     "scam_v06_02",
+     "scam_v08_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "correct_abstentions": 13,
+    "wrong": []
+   },
+   "cost": {
+    "median_latency_ms": 33112,
+    "mean_llm_calls": 1.0,
+    "median_tokens_in": 2694
+   }
+  },
+  "engram": {
+   "n": 70,
+   "correct": 43,
+   "accuracy": 0.6142857142857143,
+   "ci": [
+    0.5,
+    0.7285714285714285
+   ],
+   "by_category": {
+    "abstention": {
+     "n": 13,
+     "correct": 13,
+     "accuracy": 1.0
+    },
+    "knowledge-update": {
+     "n": 20,
+     "correct": 11,
+     "accuracy": 0.55
+    },
+    "multi-hop": {
+     "n": 10,
+     "correct": 5,
+     "accuracy": 0.5
+    },
+    "multi-session": {
+     "n": 12,
+     "correct": 6,
+     "accuracy": 0.5
+    },
+    "single-session-assistant": {
+     "n": 2,
+     "correct": 2,
+     "accuracy": 1.0
+    },
+    "single-session-preference": {
+     "n": 1,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-user": {
+     "n": 1,
+     "correct": 1,
+     "accuracy": 1.0
+    },
+    "temporal-reasoning": {
+     "n": 11,
+     "correct": 5,
+     "accuracy": 0.45454545454545453
+    }
+   },
+   "answerable": {
+    "n": 57,
+    "correct": 30,
+    "abstained": 16,
+    "masked_only_correct": 6,
+    "exact_or_judged_correct": 24,
+    "masked_only_qids": [
+     "scam_main_03",
+     "scam_v01_04",
+     "scam_v03_02",
+     "scam_v04_01",
+     "scam_v06_02",
+     "scam_v07_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "correct_abstentions": 13,
+    "wrong": []
+   },
+   "cost": {
+    "median_latency_ms": 5661,
+    "mean_llm_calls": 1.33,
+    "median_tokens_in": 1237
+   }
+  },
+  "engram_rule_only": {
+   "n": 70,
+   "correct": 48,
+   "accuracy": 0.6857142857142857,
+   "ci": [
+    0.5714285714285714,
+    0.7857142857142857
+   ],
+   "by_category": {
+    "abstention": {
+     "n": 13,
+     "correct": 13,
+     "accuracy": 1.0
+    },
+    "knowledge-update": {
+     "n": 20,
+     "correct": 11,
+     "accuracy": 0.55
+    },
+    "multi-hop": {
+     "n": 10,
+     "correct": 8,
+     "accuracy": 0.8
+    },
+    "multi-session": {
+     "n": 12,
+     "correct": 8,
+     "accuracy": 0.6666666666666666
+    },
+    "single-session-assistant": {
+     "n": 2,
+     "correct": 2,
+     "accuracy": 1.0
+    },
+    "single-session-preference": {
+     "n": 1,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-user": {
+     "n": 1,
+     "correct": 1,
+     "accuracy": 1.0
+    },
+    "temporal-reasoning": {
+     "n": 11,
+     "correct": 5,
+     "accuracy": 0.45454545454545453
+    }
+   },
+   "answerable": {
+    "n": 57,
+    "correct": 35,
+    "abstained": 12,
+    "masked_only_correct": 9,
+    "exact_or_judged_correct": 26,
+    "masked_only_qids": [
+     "scam_main_03",
+     "scam_v01_04",
+     "scam_v02_01",
+     "scam_v03_02",
+     "scam_v04_01",
+     "scam_v05_01",
+     "scam_v06_02",
+     "scam_v07_01",
+     "scam_v08_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "correct_abstentions": 13,
+    "wrong": []
+   },
+   "cost": {
+    "median_latency_ms": 4747,
+    "mean_llm_calls": 1.1,
+    "median_tokens_in": 1073
+   }
+  },
+  "engram_fail_open": {
+   "n": 70,
+   "correct": 50,
+   "accuracy": 0.7142857142857143,
+   "ci": [
+    0.6,
+    0.8142857142857143
+   ],
+   "by_category": {
+    "abstention": {
+     "n": 13,
+     "correct": 13,
+     "accuracy": 1.0
+    },
+    "knowledge-update": {
+     "n": 20,
+     "correct": 13,
+     "accuracy": 0.65
+    },
+    "multi-hop": {
+     "n": 10,
+     "correct": 9,
+     "accuracy": 0.9
+    },
+    "multi-session": {
+     "n": 12,
+     "correct": 8,
+     "accuracy": 0.6666666666666666
+    },
+    "single-session-assistant": {
+     "n": 2,
+     "correct": 2,
+     "accuracy": 1.0
+    },
+    "single-session-preference": {
+     "n": 1,
+     "correct": 0,
+     "accuracy": 0.0
+    },
+    "single-session-user": {
+     "n": 1,
+     "correct": 1,
+     "accuracy": 1.0
+    },
+    "temporal-reasoning": {
+     "n": 11,
+     "correct": 4,
+     "accuracy": 0.36363636363636365
+    }
+   },
+   "answerable": {
+    "n": 57,
+    "correct": 37,
+    "abstained": 10,
+    "masked_only_correct": 9,
+    "exact_or_judged_correct": 28,
+    "masked_only_qids": [
+     "scam_main_03",
+     "scam_v01_04",
+     "scam_v02_01",
+     "scam_v03_02",
+     "scam_v04_01",
+     "scam_v05_01",
+     "scam_v06_02",
+     "scam_v07_01",
+     "scam_v08_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "correct_abstentions": 13,
+    "wrong": []
+   },
+   "cost": {
+    "median_latency_ms": 5594,
+    "mean_llm_calls": 1.44,
+    "median_tokens_in": 1237
+   }
+  }
+ },
+ "paired": {
+  "okf": {
+   "all": {
+    "n": 70,
+    "diff": -0.3428571428571429,
+    "ci": [
+     -0.4714285714285714,
+     -0.21428571428571425
+    ],
+    "gained": [
+     "scam_v02_01",
+     "scam_v05_01",
+     "scam_v08_01"
+    ],
+    "lost": [
+     "099778bb",
+     "2133c1b5",
+     "4adc0475",
+     "4d6b87c8",
+     "5831f84d",
+     "603deb26",
+     "6222b6eb",
+     "6a1eabeb",
+     "8cf4d046",
+     "db467c8c",
+     "dccbc061",
+     "ef66a6e5",
+     "ef9cf60a",
+     "fca762bc",
+     "gpt4_15e38248",
+     "gpt4_4929293a",
+     "gpt4_68e94288",
+     "gpt4_7de946e7",
+     "gpt4_b5700ca9",
+     "gpt4_c27434e8",
+     "scam_main_03",
+     "scam_v01_02",
+     "scam_v01_03",
+     "scam_v04_01",
+     "scam_v04_02",
+     "scam_v06_02",
+     "scam_v07_01"
+    ]
+   },
+   "answerable": {
+    "n": 57,
+    "diff": -0.42105263157894735,
+    "ci": [
+     -0.5789473684210527,
+     -0.2631578947368421
+    ],
+    "gained": [
+     "scam_v02_01",
+     "scam_v05_01",
+     "scam_v08_01"
+    ],
+    "lost": [
+     "099778bb",
+     "2133c1b5",
+     "4adc0475",
+     "4d6b87c8",
+     "5831f84d",
+     "603deb26",
+     "6222b6eb",
+     "6a1eabeb",
+     "8cf4d046",
+     "db467c8c",
+     "dccbc061",
+     "ef66a6e5",
+     "ef9cf60a",
+     "fca762bc",
+     "gpt4_15e38248",
+     "gpt4_4929293a",
+     "gpt4_68e94288",
+     "gpt4_7de946e7",
+     "gpt4_b5700ca9",
+     "gpt4_c27434e8",
+     "scam_main_03",
+     "scam_v01_02",
+     "scam_v01_03",
+     "scam_v04_01",
+     "scam_v04_02",
+     "scam_v06_02",
+     "scam_v07_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": [],
+    "lost": []
+   }
+  },
+  "rag": {
+   "all": {
+    "n": 70,
+    "diff": 0.11428571428571421,
+    "ci": [
+     -0.02857142857142847,
+     0.2571428571428571
+    ],
+    "gained": [
+     "0ea62687",
+     "50635ada",
+     "55241a1f",
+     "b46e15ee",
+     "gpt4_0b2f1d21",
+     "gpt4_b0863698",
+     "gpt4_b4a80587",
+     "scam_main_01",
+     "scam_main_04",
+     "scam_v01_01",
+     "scam_v02_01",
+     "scam_v03_01",
+     "scam_v04_04",
+     "scam_v05_01",
+     "scam_v06_01",
+     "scam_v08_01"
+    ],
+    "lost": [
+     "099778bb",
+     "8cf4d046",
+     "db467c8c",
+     "ef9cf60a",
+     "gpt4_15e38248",
+     "gpt4_b5700ca9",
+     "gpt4_c27434e8",
+     "scam_v07_01"
+    ]
+   },
+   "answerable": {
+    "n": 57,
+    "diff": 0.14035087719298245,
+    "ci": [
+     -0.01754385964912286,
+     0.29824561403508776
+    ],
+    "gained": [
+     "0ea62687",
+     "50635ada",
+     "55241a1f",
+     "b46e15ee",
+     "gpt4_0b2f1d21",
+     "gpt4_b0863698",
+     "gpt4_b4a80587",
+     "scam_main_01",
+     "scam_main_04",
+     "scam_v01_01",
+     "scam_v02_01",
+     "scam_v03_01",
+     "scam_v04_04",
+     "scam_v05_01",
+     "scam_v06_01",
+     "scam_v08_01"
+    ],
+    "lost": [
+     "099778bb",
+     "8cf4d046",
+     "db467c8c",
+     "ef9cf60a",
+     "gpt4_15e38248",
+     "gpt4_b5700ca9",
+     "gpt4_c27434e8",
+     "scam_v07_01"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": [],
+    "lost": []
+   }
+  },
+  "engram_rule_only": {
+   "all": {
+    "n": 70,
+    "diff": 0.0714285714285714,
+    "ci": [
+     0.014285714285714346,
+     0.1428571428571428
+    ],
+    "gained": [
+     "28dc39ac",
+     "5025383b",
+     "scam_v02_01",
+     "scam_v05_01",
+     "scam_v08_01"
+    ],
+    "lost": []
+   },
+   "answerable": {
+    "n": 57,
+    "diff": 0.08771929824561409,
+    "ci": [
+     0.01754385964912286,
+     0.17543859649122806
+    ],
+    "gained": [
+     "28dc39ac",
+     "5025383b",
+     "scam_v02_01",
+     "scam_v05_01",
+     "scam_v08_01"
+    ],
+    "lost": []
+   },
+   "unanswerable": {
+    "n": 13,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": [],
+    "lost": []
+   }
+  },
+  "engram_fail_open": {
+   "all": {
+    "n": 70,
+    "diff": 0.09999999999999998,
+    "ci": [
+     0.02857142857142847,
+     0.18571428571428572
+    ],
+    "gained": [
+     "28dc39ac",
+     "5025383b",
+     "50635ada",
+     "f685340e",
+     "scam_main_04",
+     "scam_v02_01",
+     "scam_v05_01",
+     "scam_v08_01"
+    ],
+    "lost": [
+     "gpt4_c27434e8"
+    ]
+   },
+   "answerable": {
+    "n": 57,
+    "diff": 0.1228070175438597,
+    "ci": [
+     0.03508771929824561,
+     0.22807017543859648
+    ],
+    "gained": [
+     "28dc39ac",
+     "5025383b",
+     "50635ada",
+     "f685340e",
+     "scam_main_04",
+     "scam_v02_01",
+     "scam_v05_01",
+     "scam_v08_01"
+    ],
+    "lost": [
+     "gpt4_c27434e8"
+    ]
+   },
+   "unanswerable": {
+    "n": 13,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": [],
+    "lost": []
+   }
+  }
+ }
+}

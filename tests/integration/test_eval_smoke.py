@@ -52,3 +52,32 @@ def test_fairness_rule() -> None:
         raise AssertionError("same-family judge must be rejected")
     except SystemExit:
         pass
+
+
+def test_answer_rows_store_the_evidence_sent_to_the_answerer(tmp_path, settings) -> None:
+    s = run_eval.eval_settings(settings, tmp_path)
+    e = run_eval.engine(s)
+    qs = run_eval.load_scam()[:2]
+    run_eval.ingest(e, qs)
+    rows = run_eval.answer(e, s, qs, ["engram", "rag"], [], out_path=tmp_path / "a.jsonl")
+    eng = next(r for r in rows if r["system"] == "engram" and not r["abstained"])
+    assert eng["evidence"] and {"ref_id", "node_id", "text", "tokens", "score"} <= set(
+        eng["evidence"][0]
+    )
+    assert eng["plan"] and any(t["stage"] == "sufficiency" for t in eng["trace"])
+    assert eng["candidates"] and {"node_id", "rerank", "score"} <= set(eng["candidates"][0])
+    # the cited ids are all in the evidence that was sent
+    refs = {ev["ref_id"] for ev in eng["evidence"]}
+    assert set(eng["citations"]) <= refs
+    assert all("evidence" in r and "ask_id" in r for r in rows)
+
+
+def test_answer_qids_filter_and_out_path(tmp_path, monkeypatch) -> None:
+    orig = run_eval.eval_settings  # default root is bound at import: point it at tmp instead
+    monkeypatch.setattr(run_eval, "eval_settings", lambda base=None: orig(base, tmp_path))
+    monkeypatch.setenv("FAKE_LLM", "1")
+    monkeypatch.setenv("EMBED_BACKEND", "hash")
+    monkeypatch.setenv("RERANK_BACKEND", "lexical")
+    out = tmp_path / "debug.jsonl"
+    rc = run_eval.main(["answer", "--systems", "engram", "--qids", "nope", "--out", str(out)])
+    assert rc == 1 and not out.exists()

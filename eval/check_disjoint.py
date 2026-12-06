@@ -77,7 +77,7 @@ def eval_turns() -> Iterable[str]:
     lme = Path("eval/data/longmemeval_s_cleaned.json")
     samples = sorted(Path("eval/datasets").glob("lme_s_*.json"))  # every committed EVAL_N sample
     if lme.exists() and samples:
-        from eval.datasets import lme_items
+        from eval.eval_data import lme_items
 
         wanted = {q["question_id"] for p in samples for q in json.loads(p.read_text())["questions"]}
         for qid, q in lme_items(lme).items():

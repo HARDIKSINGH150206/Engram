@@ -2,7 +2,7 @@
 
 One item at a time: input text + draft facts in readable form. Keys:
 
-    Enter  accept the draft (validated first)
+    a/Enter accept the draft (validated first)
     e      edit the draft JSON in $EDITOR (validated on save; invalid edits are rejected)
     d      delete the item from the gold set
     s      skip for now (shown again next run)
@@ -306,7 +306,7 @@ def review(
         pos = f"[{done}/{len(todo) if only is not None else len(items)}]"
         say(render(it, content, pos + (f" (was {prev})" if prev else "")))
         while True:
-            key = ask("[Enter]=accept  e=edit  d=delete  s=skip  q=save+quit > ").strip().lower()
+            key = ask("a/Enter=accept  e=edit  d=delete  s=skip  q=save+quit > ").strip().lower()
             if key == "q":
                 return finish(items, progress_path, out_path, say, merge=merge)
             if key == "s":
@@ -314,7 +314,7 @@ def review(
             if key == "d":
                 record({"id": it["id"], "action": "deleted"})
                 break
-            if key == "":
+            if key in ("", "a"):
                 result, errors, _ = validate(content, source)
                 if result is None:
                     say(

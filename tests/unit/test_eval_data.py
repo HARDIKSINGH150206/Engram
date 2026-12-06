@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from eval.check_disjoint import check
-from eval.datasets import load_scam, parse_lme_date, scam_files
+from eval.eval_data import load_scam, parse_lme_date, scam_files
 from eval.sample_questions import stratified
 
 
@@ -120,7 +120,7 @@ def test_generated_gold_has_no_training_text() -> None:
 
 
 def test_eval_n_picks_the_committed_stratified_sample() -> None:
-    from eval.datasets import lme_sample_path
+    from eval.eval_data import lme_sample_path
 
     for n in (40, 100):
         d = json.loads(lme_sample_path(n).read_text(encoding="utf-8"))
@@ -134,3 +134,32 @@ def test_questions_fails_loudly_without_a_sample_for_eval_n() -> None:
 
     with pytest.raises(SystemExit, match=r"lme_s_7\.json missing for EVAL_N=7"):
         questions("lme", None, 7)
+
+
+def test_no_eval_module_shadows_an_installed_package() -> None:
+    """``python eval/run_eval.py`` puts ``eval/`` first on sys.path: a module there named like an
+    installed package (the old ``eval/datasets.py`` vs Hugging Face ``datasets``) hides it and
+    sentence-transformers silently fails to import (STATUS 2026-12-01)."""
+    import importlib.machinery
+    import site
+    import sysconfig
+
+    roots = [*site.getsitepackages(), sysconfig.get_paths()["purelib"]]
+    names = {p.stem for p in Path("eval").glob("*.py")} | {
+        p.parent.name for p in Path("eval").glob("*/__init__.py")
+    }
+    clashes = sorted(n for n in names if importlib.machinery.PathFinder.find_spec(n, roots))
+    assert not clashes, f"eval/ modules shadow installed packages: {clashes}"
+
+
+def test_hf_datasets_resolves_with_eval_first_on_path() -> None:
+    import subprocess
+    import sys
+
+    pytest.importorskip("datasets")
+    code = (
+        "import sys; sys.path.insert(0, 'eval'); import datasets; "
+        "print(getattr(datasets, '__file__', None))"
+    )
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert "site-packages" in out.stdout, out.stdout

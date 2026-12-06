@@ -47,7 +47,8 @@ Question: {question}"""
 ANSWER = """You answer questions about a user's past conversations using ONLY the evidence below.
 Today's date is {as_of}. Evidence items are tagged with ids like [ep_xxxx] and dates.
 If the evidence does not contain the answer, reply exactly: I don't know.
-Cite every claim with the ids of the evidence you used, like [ep_1a2b3c4d5e6f7a8b].
+Cite every claim with the id tag of the evidence item you used, copied exactly from that
+item (format: [ep_<id from the item>]; never invent an id).
 Prefer the most recent information when facts changed over time.
 
 Evidence:

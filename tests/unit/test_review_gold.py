@@ -126,6 +126,12 @@ def test_accept_edit_delete_skip_and_counts(tmp_path: Path) -> None:
     assert all("needs_review" not in g for g in gold)
 
 
+def test_a_key_accepts_like_enter(tmp_path: Path) -> None:
+    c = _run(tmp_path, [_item(0), _item(1)], _keys("a", "A"))
+    assert c["accepted"] == 2
+    assert [g["review"] for g in read_jsonl(tmp_path / "gold_test.jsonl")] == ["accepted"] * 2
+
+
 def test_invalid_draft_cannot_be_accepted(tmp_path: Path) -> None:
     items = [_item(0, _result(subject="Divya"))]
     c = _run(tmp_path, items, _keys("", "q"))  # Enter refused, then quit
