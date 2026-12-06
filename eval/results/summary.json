@@ -1,7 +1,7 @@
 {
  "meta": {
-  "git_sha": "bdb503f",
-  "generated_at": "2026-12-05T16:42:13+00:00",
+  "git_sha": "db111fd",
+  "generated_at": "2026-12-06T11:38:09+00:00",
   "answer_model": "qwen2.5-7b-instruct",
   "judge_model": "meta-llama-3.1-8b-instruct",
   "extractor_model": "engram-extractor",
@@ -404,7 +404,7 @@
   "engram:no_trust": {
    "with_citations": 20,
    "resolve_rate": 1.0,
-   "recall": 0.0,
+   "recall": 0.7,
    "n_recall": 20
   }
  },

@@ -249,18 +249,57 @@ def answer_key(system: str, ablation: str, q: EvalQuestion, s: Settings) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()[:20]
 
 
-def citation_recall(e: Any, q: EvalQuestion, res: Any) -> bool | None:
+NOTRUST = "__notrust"
+
+
+def _turn(e: Any, ns: str, ep_id: str) -> tuple[str, int | None] | None:
+    if not e.store.has_episode(ns, ep_id):
+        return None
+    ep = e.store.get_episode(ns, ep_id)
+    return ep.source_id, ep.turn_index
+
+
+def citation_recall(
+    e: Any, q: EvalQuestion, cited_ids: list[str], ns: str | None = None
+) -> bool | None:
+    """Did the answer cite gold evidence? ``ns`` is the namespace the answer was made in.
+
+    Episode ids hash the namespace, so the ``<ns>__notrust`` ablation namespace never shares ids
+    with the gold evidence (written for ``<ns>``). There the comparison is on the stable
+    ``(source_id, turn_index)`` of each episode, looked up in its own namespace.
+    """
     if q.abstention or not q.evidence_ids:
         return None
-    cited = {c.episode_id for c in res.citations}
+    ns = ns or q.namespace
+    cited = set(cited_ids)
     if q.source == "scam":
-        return bool(cited & set(q.evidence_ids))
-    sessions = {
-        e.store.get_episode(q.namespace, c).source_id
-        for c in cited
-        if e.store.has_episode(q.namespace, c)
-    }
+        if cited & set(q.evidence_ids):
+            return True
+        base = ns.removesuffix(NOTRUST)
+        if base == ns:
+            return False
+        gold = {t for g in q.evidence_ids if (t := _turn(e, base, g)) is not None}
+        got = {t for c in cited if (t := _turn(e, ns, c)) is not None}
+        return bool(got & gold)
+    sessions = {e.store.get_episode(ns, c).source_id for c in cited if e.store.has_episode(ns, c)}
     return bool(sessions & set(q.evidence_ids))
+
+
+def recompute_citation_recall(
+    e: Any, qs: list[EvalQuestion], rows: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Rows with ``citation_recall`` recomputed from the stored citations (no LLM). The cached
+    answers keep the value they were written with; the report always uses the current rule."""
+    by_q = {(q.source, q.id): q for q in qs}
+    out = []
+    for r in rows:
+        q = by_q.get((r["source"], r["qid"]))
+        out.append(
+            r
+            if q is None
+            else {**r, "citation_recall": citation_recall(e, q, r["citations"], r["namespace"])}
+        )
+    return out
 
 
 def answer(
@@ -309,7 +348,7 @@ def answer(
                 "citations": [c.episode_id for c in res.citations],
                 "n_citations": len(res.citations),
                 "citations_resolve": resolve,
-                "citation_recall": citation_recall(e, q, res),
+                "citation_recall": citation_recall(e, q, [c.episode_id for c in res.citations], ns),
                 "tokens_in": res.meter.tokens_in,
                 "tokens_out": res.meter.tokens_out,
                 "llm_calls": res.meter.llm_calls,
@@ -678,7 +717,7 @@ def run(a: argparse.Namespace) -> int:
         print(f"{len(v) - n_err}/{len(v)} verdicts parsed, {n_err} judge errors")
         return 1 if n_err else 0
     verdicts = judge(e, s, rows)  # cached; fills gaps only
-    report(rows, verdicts, s)
+    report(recompute_citation_recall(e, qs, rows), verdicts, s)
     n_err = sum(x is None for x in verdicts.values())
     print(f"wrote {RESULTS / 'summary.md'} ({len(verdicts) - n_err}/{len(verdicts)} parsed)")
     return 1 if n_err else 0
