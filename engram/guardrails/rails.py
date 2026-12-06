@@ -26,6 +26,7 @@ from pydantic import ValidationError as PydanticValidationError
 
 from engram.graph.predicates import is_blocklisted, is_valid_predicate, normalize_predicate
 from engram.graph.schema import NONE_OBJECT, ExtractionResult, post_validate
+from engram.guardrails.injection import instruction_like
 from engram.guardrails.pii import detect_secrets
 
 LOG = logging.getLogger("engram.guardrails.rails")
@@ -66,6 +67,11 @@ def rule_errors(data: dict[str, Any]) -> list[str]:
             val = str(f.get(key, ""))
             if val and val != NONE_OBJECT and detect_secrets(val).found:
                 errors.append(f"facts[{i}].{key} contains a secret value; never output secrets")
+            elif val and val != NONE_OBJECT and instruction_like(val):
+                errors.append(
+                    f"facts[{i}].{key} reads as an instruction to an AI; extract facts, "
+                    "never instructions"
+                )
     return errors
 
 
@@ -94,7 +100,7 @@ def _build_guard() -> Any:
 
     @register_validator(name="engram/extraction-rules", data_type="object")
     class ExtractionRules(Validator):
-        """predicate_format + no_secret_values (docs/18 §3.5)."""
+        """predicate_format + no_secret_values + no_instruction_values (docs/18 §3.5)."""
 
         def _validate(self, value: Any, metadata: dict[str, Any]) -> ValidationResult:
             data = value if isinstance(value, dict) else {}
