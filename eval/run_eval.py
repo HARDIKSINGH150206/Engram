@@ -410,6 +410,24 @@ def judge(
     cache = {} if force else _jsonl(out_path)
     verdicts: dict[str, bool | None] = {}
     for r in rows:
+        ruled = judge_prompts.rule_verdict(r)
+        if ruled is not None:  # deterministic; the LLM judge never sees these
+            verdicts[r["key"]] = ruled[0]
+            rkey = hashlib.sha256(f"rule|{r['key']}".encode()).hexdigest()[:20]
+            if rkey not in cache:
+                row = {
+                    "key": rkey,
+                    "answer_key": r["key"],
+                    "correct": ruled[0],
+                    "status": "rule",
+                    "rule": ruled[1],
+                    "raw": "",
+                    "judge_model": "rule",
+                    "parsed": True,
+                }
+                _append(out_path, row)
+                cache[rkey] = row
+            continue
         ahash = hashlib.sha256((r["question"] + "\x1f" + r["answer"]).encode()).hexdigest()[:16]
         key = f"{ahash}|{s.judge_model}|{judge_prompts.prompt_set_hash()}|{r['gold']}"
         key = hashlib.sha256(key.encode()).hexdigest()[:20]
@@ -502,7 +520,12 @@ def report(
         "",
     ]
     n_judged = sum(v is not None for v in verdicts.values())
-    lines += [f"Judge verdicts parsed: **{n_judged}/{len(verdicts)}**.", ""]
+    n_rule = sum(1 for r in rows if r["key"] in verdicts and judge_prompts.rule_verdict(r))
+    lines += [
+        f"Judge verdicts parsed: **{n_judged}/{len(verdicts)}** ({n_rule} decided by the "
+        "deterministic abstention / masked-id rules, the rest by the LLM judge).",
+        "",
+    ]
     if errors:
         by_sys: dict[str, int] = defaultdict(int)
         for r in errors:
@@ -513,7 +536,12 @@ def report(
             "reportable until `judge` is rerun with no errors.**",
             "",
         ]
-    data["judge"] = {"verdicts": len(verdicts), "parsed": n_judged, "errors": len(errors)}
+    data["judge"] = {
+        "verdicts": len(verdicts),
+        "parsed": n_judged,
+        "errors": len(errors),
+        "by_rule": n_rule,
+    }
     if s.fake_llm:
         lines += ["> **FakeLLM run — pipeline check only. These numbers measure nothing.**", ""]
     lines += [

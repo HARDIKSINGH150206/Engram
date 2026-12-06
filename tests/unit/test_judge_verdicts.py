@@ -97,5 +97,50 @@ def test_report_flags_and_excludes_errors(tmp_path: Path) -> None:
     s = Settings(judge_model="meta-llama-3.1-8b-instruct")
     data = run_eval.report(rows, {"a1": True, "a2": None}, s, out_dir=tmp_path, name="t")
     text = (tmp_path / "t.md").read_text()
-    assert data["judge"] == {"verdicts": 2, "parsed": 1, "errors": 1}
+    assert data["judge"] == {"verdicts": 2, "parsed": 1, "errors": 1, "by_rule": 0}
     assert "JUDGE ERRORS: 1" in text and "verdicts parsed: **1/2**" in text
+
+
+def _ans(answer: str, gold: str = "jobs.reg@okfake", **kw: Any) -> dict[str, Any]:
+    return {**_row(answer=answer), "gold": gold, "abstained": False, **kw}
+
+
+@pytest.mark.parametrize(
+    ("row", "want"),
+    [
+        # abstaining on an answerable question is incorrect, by text or by flag
+        (_ans("I don't know. The evidence does not say."), False),
+        (_ans("I do not know."), False),
+        (_ans("I don\u2019t know."), False),
+        (_ans("Some answer", abstained=True), False),
+        # ...but on an unanswerable question abstaining is right, so the judge decides
+        (_ans("I don't know.", gold="I don't know", abstention_q=True), None),
+        (_ans("I don't know.", category="abstention"), None),
+        # masked ids: correct only if the mask can be unmasked to gold
+        (_ans("The UPI ID is job\u2022\u2022\u2022@okfake."), True),
+        (_ans("The UPI ID is bil\u2022\u2022\u2022@okfake."), False),
+        (_ans("The UPI ID is job\u2022\u2022\u2022@otherbank."), False),
+        # the full gold id (even next to a masked one) goes to the judge
+        (_ans("It is jobs.reg@okfake (job\u2022\u2022\u2022@okfake)."), None),
+        # ordinary answers are untouched
+        (_ans("It is 42."), None),
+    ],
+)
+def test_rule_verdict(row: dict[str, Any], want: bool | None) -> None:
+    got = judge_prompts.rule_verdict(row)
+    assert (None if got is None else got[0]) is want
+
+
+def test_mask_hides_at_least_one_character() -> None:
+    assert judge_prompts.mask_matches("job\u2022\u2022\u2022@okfake", "jobs.reg@okfake")
+    assert not judge_prompts.mask_matches("job\u2022\u2022\u2022@okfake", "job@okfake")
+
+
+def test_judge_applies_rules_without_calling_the_model(tmp_path: Path) -> None:
+    rows = [_ans("I don't know.", key="a1"), _ans("job\u2022\u2022\u2022@okfake", key="a2")]
+    out, llm = _run(tmp_path, ['{"verdict": "yes"}'], rows)  # a model that would say yes to all
+    assert out == {"a1": False, "a2": True} and llm.calls == []
+    saved = run_eval._jsonl(tmp_path / "j.jsonl").values()
+    assert {r["status"] for r in saved} == {"rule"} and all(r["parsed"] for r in saved)
+    out2, llm2 = _run(tmp_path, ['{"verdict": "yes"}'], rows)  # rerun: same, still no model call
+    assert out2 == out and llm2.calls == []

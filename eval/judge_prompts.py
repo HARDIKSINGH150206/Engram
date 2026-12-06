@@ -103,6 +103,44 @@ def parse_verdict(text: str) -> bool | None:
     return None if m is None else m.group(1) == "yes"
 
 
+_ABSTAIN = re.compile(r"^\W*i\s+(?:do\s+not|don['\u2019]?t)\s+know\b", re.I)
+_MASKED = re.compile(r"[\w.\-]*\u2022+[\w.\-@]*")  # a redacted id, e.g. job•••@okfake
+
+
+def is_abstention_text(text: str) -> bool:
+    return _ABSTAIN.match(text.strip()) is not None
+
+
+def mask_matches(masked: str, gold: str) -> bool:
+    """True if ``gold`` is a possible unmasking of ``masked`` (each ••• run hides >= 1 char)."""
+    parts = re.split(r"\u2022+", masked)
+    pattern = ".+".join(re.escape(p) for p in parts)
+    return re.fullmatch(pattern, gold.strip(), re.I) is not None
+
+
+def rule_verdict(row: dict) -> tuple[bool, str] | None:
+    """Deterministic verdicts that the LLM judge must not override; ``None`` = ask the judge.
+
+    1. An abstention ("I don't know", or the pipeline abstained) on a question that has an answer
+       is incorrect. (On unanswerable questions abstaining is the right answer: judge decides.)
+    2. An answer that gives only a *masked* id (``job•••@okfake``; stored text is redacted) is
+       correct only if the mask can be unmasked to the gold id, else incorrect. An answer that
+       contains the gold string verbatim goes to the judge as usual.
+    """
+    answer = re.sub(r"\s*\[(?:ep|fa)_[0-9a-f]{16}\]", "", row["answer"]).strip()
+    unanswerable = bool(row.get("abstention_q")) or row.get("category") == "abstention"
+    if not unanswerable and (row.get("abstained") or is_abstention_text(answer)):
+        return False, "abstained on an answerable question"
+    gold = str(row["gold"])
+    if "\u2022" not in gold and gold.lower() not in answer.lower():
+        tokens = [t.rstrip(".,;:") for t in _MASKED.findall(answer)]
+        if tokens:
+            if any(mask_matches(t, gold) for t in tokens):
+                return True, "masked id consistent with gold"
+            return False, "masked id does not match gold"
+    return None
+
+
 def prompt_set_hash() -> str:
     joined = "".join([_GENERAL, _TEMPORAL, _KNOWLEDGE_UPDATE, _PREFERENCE, _ABSTENTION])
     return hashlib.sha256(joined.encode()).hexdigest()[:12]
