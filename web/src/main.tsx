@@ -4,6 +4,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import "./styles/theme.css";
 import { Landing } from "./landing/Landing";
+import { NotFound } from "./landing/NotFound";
+import { OgCard } from "./landing/OgCard";
 import { Loading } from "./components/ui";
 
 // The app (graph, editor, markdown) is code-split so the landing page stays light.
@@ -18,12 +20,13 @@ createRoot(document.getElementById("root") as HTMLElement).render(
           <Route
             path="/app/*"
             element={
-              <Suspense fallback={<div className="h-full bg-base"><Loading label="Opening Engram" /></div>}>
+              <Suspense fallback={<div className="h-full bg-deep"><Loading label="Opening Engram" /></div>}>
                 <AppShell />
               </Suspense>
             }
           />
-          <Route path="*" element={<Landing />} />
+          <Route path="/og" element={<OgCard />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </MotionConfig>

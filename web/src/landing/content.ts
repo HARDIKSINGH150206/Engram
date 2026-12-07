@@ -42,3 +42,4 @@ export const GUARDRAILS = [
 ];
 
 export const TECH = ["LangGraph", "SQLite", "NetworkX", "LM Studio", "Qwen 2.5", "Guardrails AI", "OKF v0.2", "MCP"];
+

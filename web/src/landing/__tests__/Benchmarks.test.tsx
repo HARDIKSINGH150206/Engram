@@ -14,7 +14,8 @@ beforeAll(() => {
 
 it("shows the three real headline accuracies and states the limits", () => {
   render(<Benchmarks />);
-  for (const r of HEADLINE) expect(screen.getByText(r.acc.toFixed(1))).toBeInTheDocument();
+  // each value is written on its bar and in the table next to it
+  for (const r of HEADLINE) expect(screen.getAllByText(r.acc.toFixed(1))).toHaveLength(2);
   expect(screen.getByText(/The 90% target is not met/)).toBeInTheDocument();
   expect(screen.getByText("83%")).toBeInTheDocument();
   expect(screen.getByText("25%")).toBeInTheDocument();

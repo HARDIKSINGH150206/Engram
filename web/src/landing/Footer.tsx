@@ -1,57 +1,58 @@
 import { Link } from "react-router-dom";
-import { ArrowRight} from "lucide-react";
-import { Github } from "../components/icons";
+import { ArrowRight } from "lucide-react";
 import { Logo } from "../components/Logo";
-import { Reveal } from "./Reveal";
+import { Github } from "../components/icons";
+import { LinkButton } from "./Buttons";
+import { Reveal, Section } from "./Reveal";
 import { DOCS_URL, GITHUB_URL, RESULTS_URL } from "./content";
 
 export function FinalCta() {
   return (
-    <section className="relative isolate overflow-hidden px-4 py-28 text-center">
-      <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_50%_60%_at_50%_50%,black,transparent)]" />
-      <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 h-72 w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[100px]" />
-      <Reveal>
-        <h2 className="text-gradient mx-auto max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">Give your agent a memory you can audit.</h2>
-        <p className="mx-auto mt-4 max-w-lg text-muted">Open the demo in your browser, or clone the repo and run it on your own laptop.</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to="/app" className="inline-flex h-12 items-center gap-2 rounded-control bg-accent px-6 font-medium text-accent-ink shadow-glow transition-soft hover:brightness-110">
-            Open the demo <ArrowRight className="size-4" />
-          </Link>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-control border border-line-strong px-6 font-medium text-fg transition-soft hover:border-accent-soft/60">
-            <Github className="size-4" /> Star on GitHub
-          </a>
+    <Section>
+      <Reveal className="grid-12 gap-y-8">
+        <h2 className="col-span-12 font-display text-xl font-semibold text-fg-strong md:col-span-7">Give your agent a memory you can audit.</h2>
+        <div className="col-span-12 flex flex-col items-start gap-6 md:col-span-5">
+          <p className="text-base text-muted">Open the demo in the browser, or clone the repository and run it with LM Studio on your own laptop.</p>
+          <div className="flex flex-wrap gap-3">
+            <LinkButton to="/app">
+              Open the demo <ArrowRight className="size-4" />
+            </LinkButton>
+            <LinkButton href={GITHUB_URL} kind="outline">
+              <Github className="size-4" /> GitHub
+            </LinkButton>
+          </div>
         </div>
       </Reveal>
-    </section>
+    </Section>
   );
 }
 
 const COLS = [
-  { title: "Product", links: [["Knowledge graph", "#product"], ["How it works", "#how"], ["Try the demo", "#demo"], ["Open app", "/app"]] },
+  { title: "Product", links: [["Overview", "#product"], ["How it works", "#how"], ["Demo", "#demo"], ["Open app", "/app"]] },
   { title: "Evidence", links: [["Benchmarks", "#benchmarks"], ["Results", RESULTS_URL], ["Docs", DOCS_URL]] },
   { title: "Project", links: [["GitHub", GITHUB_URL], ["Licence (MIT)", `${GITHUB_URL}/blob/main/LICENSE`]] },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-deep px-4 py-12">
-      <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-[1.5fr_repeat(3,1fr)]">
-        <div>
+    <footer className="border-t border-line py-16">
+      <div className="page grid-12 gap-y-10">
+        <div className="col-span-12 md:col-span-6">
           <Logo />
-          <p className="mt-3 max-w-xs text-sm text-muted">Local, auditable memory for AI agents. Synthetic demo data only.</p>
+          <p className="mt-4 max-w-xs text-sm text-muted">Local, auditable memory for AI agents. The demo uses synthetic data only.</p>
         </div>
         {COLS.map((c) => (
-          <nav key={c.title} aria-label={c.title}>
-            <p className="text-xs font-medium tracking-wider text-faint uppercase">{c.title}</p>
-            <ul className="mt-3 space-y-2">
+          <nav key={c.title} aria-label={c.title} className="col-span-6 sm:col-span-4 md:col-span-2">
+            <p className="text-xs text-faint">{c.title}</p>
+            <ul className="mt-4 space-y-3">
               {c.links.map(([label, href]) => (
                 <li key={label}>
                   {href?.startsWith("/") ? (
-                    <Link to={href} className="text-sm text-muted transition-soft hover:text-fg">
+                    <Link to={href} className="text-sm text-muted transition-soft hover:text-fg-strong">
                       {label}
                     </Link>
                   ) : (
-                    <a href={href} {...(href?.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="text-sm text-muted transition-soft hover:text-fg">
+                    <a href={href} {...(href?.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="text-sm text-muted transition-soft hover:text-fg-strong">
                       {label}
                     </a>
                   )}
@@ -60,8 +61,8 @@ export function Footer() {
             </ul>
           </nav>
         ))}
+        <p className="col-span-12 border-t border-line pt-8 text-xs text-faint">© 2026 Engram. Not affiliated with Obsidian, Google or any bank.</p>
       </div>
-      <p className="mx-auto mt-10 max-w-6xl text-xs text-faint">© 2026 Engram. Not affiliated with Obsidian, Google or any bank.</p>
     </footer>
   );
 }
