@@ -111,14 +111,14 @@ export function CommandPalette() {
             run(shown[sel]);
           }
         }}
-        className="w-full max-w-xl overflow-hidden rounded-card border border-line-strong bg-panel shadow-panel"
+        className="w-full max-w-xl overflow-hidden rounded-card border border-line-strong bg-panel"
       >
         {mode === "help" ? (
           <div className="p-5" tabIndex={-1} ref={(el) => el?.focus()}>
             <h2 className="mb-4 text-sm font-semibold text-fg-strong">Keyboard shortcuts</h2>
             <ul className="space-y-2">
               {SHORTCUTS.map((s) => (
-                <li key={s.keys} className="flex items-center justify-between text-[13px]">
+                <li key={s.keys} className="flex items-center justify-between text-sm">
                   <span className="text-fg">{s.what}</span>
                   <Kbd>{s.keys}</Kbd>
                 </li>
@@ -154,11 +154,11 @@ export function CommandPalette() {
                   aria-selected={i === sel}
                   onMouseMove={() => setSel(i)}
                   onClick={() => run(it)}
-                  className={cx("flex cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-[13px]", i === sel ? "bg-accent/20 text-fg-strong" : "text-fg")}
+                  className={cx("flex cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-sm", i === sel ? "bg-accent/20 text-fg-strong" : "text-fg")}
                 >
                   {it.icon && <span className="text-faint">{it.icon}</span>}
                   <span className="truncate">{it.label}</span>
-                  {it.hint && <span className="ml-auto shrink-0 truncate font-mono text-[11px] text-faint">{it.hint}</span>}
+                  {it.hint && <span className="ml-auto shrink-0 truncate font-mono text-xs text-faint">{it.hint}</span>}
                 </li>
               ))}
             </ul>

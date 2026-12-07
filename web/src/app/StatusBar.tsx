@@ -8,7 +8,7 @@ export function StatusBar() {
   const note = tab?.kind === "note" ? d.notesByPath.get(tab.ref ?? "") : undefined;
   const words = note ? note.text.split(/\s+/).filter(Boolean).length : null;
   return (
-    <footer className="flex h-7 shrink-0 items-center gap-3 overflow-x-auto border-t border-line bg-deep px-3 text-[11px] whitespace-nowrap text-muted">
+    <footer className="flex h-7 shrink-0 items-center gap-3 overflow-x-auto border-t border-line bg-deep px-3 text-xs whitespace-nowrap text-muted">
       {ws.mode === "cached" ? (
         <Badge tone="accent" className="!py-0">
           <Database className="size-3" aria-hidden /> cached demo

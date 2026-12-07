@@ -41,12 +41,12 @@ export function EpisodeView({ id }: { id: string }) {
             </Badge>
           ))}
         </p>
-        <h1 className="mt-4 text-2xl font-semibold text-fg-strong">
+        <h1 className="mt-4 text-lg font-semibold text-fg-strong">
           {ep.source_id} #{ep.turn_index} {ep.speaker && <span className="text-muted">({ep.speaker})</span>}
         </h1>
-        <p className="mt-1 text-[12px] text-faint">{dateTime(ep.occurred_at)}</p>
-        <blockquote className="mt-6 rounded-card border border-line bg-panel p-5 text-[15px] leading-relaxed text-fg">{ep.text_redacted}</blockquote>
-        {ep.pii_found.length > 0 && <p className="mt-3 text-[12px] text-muted">Redacted before storage: {ep.pii_found.join(", ")}</p>}
+        <p className="mt-1 text-xs text-faint">{dateTime(ep.occurred_at)}</p>
+        <blockquote className="mt-6 rounded-card border border-line bg-panel p-5 text-base leading-relaxed text-fg">{ep.text_redacted}</blockquote>
+        {ep.pii_found.length > 0 && <p className="mt-3 text-xs text-muted">Redacted before storage: {ep.pii_found.join(", ")}</p>}
         <h2 className="mt-8 mb-3 text-sm font-semibold text-fg-strong">Facts from this turn</h2>
         {facts.length ? (
           <ul className="space-y-1.5">
@@ -55,7 +55,7 @@ export function EpisodeView({ id }: { id: string }) {
             ))}
           </ul>
         ) : (
-          <p className="text-[13px] text-faint">No facts were extracted from this turn.</p>
+          <p className="text-sm text-faint">No facts were extracted from this turn.</p>
         )}
       </article>
     </div>

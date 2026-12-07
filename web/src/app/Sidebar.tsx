@@ -67,7 +67,7 @@ export function Sidebar({ className }: { className?: string }) {
               role="tab"
               aria-selected={view === v}
               onClick={() => setView(v)}
-              className={cx("flex-1 rounded-[6px] px-2 py-1 text-xs capitalize transition-soft", view === v ? "bg-raised text-fg" : "text-muted hover:text-fg")}
+              className={cx("flex-1 rounded-control px-2 py-1 text-xs capitalize transition-soft", view === v ? "bg-raised text-fg" : "text-muted hover:text-fg")}
             >
               {v}
             </button>
@@ -81,12 +81,12 @@ export function Sidebar({ className }: { className?: string }) {
         </IconButton>
       </div>
       <div className="px-2 pt-2">
-        <label className="flex items-center gap-2 rounded-control border border-line bg-deep px-2 focus-within:border-accent-soft">
+        <label className="flex items-center gap-2 rounded-control border border-line bg-deep px-2 focus-within:border-fg-strong">
           <Search className="size-3.5 text-faint" aria-hidden />
           <span className="sr-only">Filter</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={view === "files" ? "Filter notes…" : "Filter facts…"} className="h-8 min-w-0 flex-1 bg-transparent text-[13px] placeholder:text-faint focus:outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={view === "files" ? "Filter notes…" : "Filter facts…"} className="h-8 min-w-0 flex-1 bg-transparent text-sm placeholder:text-faint focus:outline-none" />
         </label>
-        <div className="mt-2 flex items-center justify-between px-1 text-[11px] text-faint">
+        <div className="mt-2 flex items-center justify-between px-1 text-xs text-faint">
           <span className="font-mono">ns: {ws.namespace}</span>
           <span>{view === "files" ? `${d.notes.length} notes` : `${ws.facts.length} facts`}</span>
         </div>
@@ -100,13 +100,13 @@ export function Sidebar({ className }: { className?: string }) {
             return (
               <div key={s.key || "root"} className="mb-1">
                 <button
-                  className="flex w-full items-center gap-1 rounded-[6px] px-1.5 py-1 text-left text-[12px] font-medium text-muted hover:bg-hover hover:text-fg"
+                  className="flex w-full items-center gap-1 rounded-control px-1.5 py-1 text-left text-xs text-muted hover:bg-hover hover:text-fg"
                   aria-expanded={isOpen}
                   onClick={() => setOpen((o) => ({ ...o, [s.key]: !o[s.key] }))}
                 >
                   <ChevronRight className={cx("size-3.5 transition-transform", isOpen && "rotate-90")} aria-hidden />
                   {s.label}
-                  <span className="ml-auto font-mono text-[10px] text-faint">{items.length}</span>
+                  <span className="ml-auto font-mono text-xs text-faint">{items.length}</span>
                 </button>
                 {isOpen && (
                   <ul className="ml-3 border-l border-line pl-1">
@@ -116,12 +116,12 @@ export function Sidebar({ className }: { className?: string }) {
                           onClick={() => openNote(p)}
                           aria-current={activePath === p}
                           className={cx(
-                            "flex w-full items-center gap-1.5 truncate rounded-[6px] px-2 py-1 text-left text-[13px] transition-soft",
+                            "flex w-full items-center gap-1.5 truncate rounded-control px-2 py-1 text-left text-sm transition-soft",
                             activePath === p ? "bg-accent/15 text-fg-strong" : "text-fg/85 hover:bg-hover hover:text-fg",
                           )}
                         >
                           <FileText className="size-3.5 shrink-0 text-faint" aria-hidden />
-                          <span className={cx("truncate", s.key === "sources" && "font-mono text-[12px]")}>{s.key === "sources" ? p.slice(8, -3) : d.titles.get(p)}</span>
+                          <span className={cx("truncate", s.key === "sources" && "font-mono text-xs")}>{s.key === "sources" ? p.slice(8, -3) : d.titles.get(p)}</span>
                         </button>
                       </li>
                     ))}
@@ -133,11 +133,11 @@ export function Sidebar({ className }: { className?: string }) {
         ) : factGroups.length ? (
           factGroups.map(([subject, facts]) => (
             <div key={subject} className="mb-3">
-              <p className="px-1.5 py-1 text-[12px] font-medium text-muted">{subject}</p>
+              <p className="px-1.5 py-1 text-xs text-muted">{subject}</p>
               <ul>
                 {facts.map((f) => (
                   <li key={f.id}>
-                    <button onClick={() => openId(f.episode_id)} title={`Open source ${f.episode_id}`} className="flex w-full items-start gap-2 rounded-[6px] px-2 py-1 text-left text-[12px] hover:bg-hover">
+                    <button onClick={() => openId(f.episode_id)} title={`Open source ${f.episode_id}`} className="flex w-full items-start gap-2 rounded-control px-2 py-1 text-left text-xs hover:bg-hover">
                       <span className={cx("mt-1.5 size-1.5 shrink-0 rounded-full", f.status === "active" ? "bg-ok" : "bg-node-superseded")} aria-hidden />
                       <span className={cx("min-w-0", f.status !== "active" && "text-faint line-through")}>
                         <span className="text-muted">{f.predicate}</span> {f.object}

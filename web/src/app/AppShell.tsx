@@ -75,7 +75,7 @@ function Layout() {
         {ui.sidebar && (
           <>
             <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => dispatch({ type: "sidebar", open: false })} aria-hidden />
-            <Sidebar className="fixed inset-y-0 left-12 z-40 w-[min(280px,calc(100vw-3rem))] shadow-panel md:static md:z-auto md:w-64 md:shadow-none" />
+            <Sidebar className="fixed inset-y-0 left-12 z-40 w-[min(280px,calc(100vw-3rem))] md:static md:z-auto md:w-64" />
           </>
         )}
         <main className="flex min-w-0 flex-1 flex-col" id="main">
@@ -87,7 +87,7 @@ function Layout() {
         {ui.right && (
           <>
             <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => dispatch({ type: "right", open: false })} aria-hidden />
-            <RightPanel className={cx("fixed inset-y-0 right-0 z-40 w-[min(320px,100vw)] shadow-panel lg:static lg:z-auto lg:w-72 lg:shadow-none")} />
+            <RightPanel className={cx("fixed inset-y-0 right-0 z-40 w-[min(320px,100vw)] lg:static lg:z-auto lg:w-72")} />
           </>
         )}
       </div>

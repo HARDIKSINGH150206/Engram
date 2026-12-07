@@ -35,14 +35,14 @@ export function TabBar() {
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && dispatch({ type: "activate", id: t.id })}
             onAuxClick={(e) => e.button === 1 && dispatch({ type: "close", id: t.id })}
             className={cx(
-              "group relative flex h-9 max-w-52 min-w-0 shrink-0 cursor-pointer items-center gap-2 rounded-t-control px-3 text-[13px] transition-soft select-none",
+              "group relative flex h-9 max-w-52 min-w-0 shrink-0 cursor-pointer items-center gap-2 rounded-t-control px-3 text-sm transition-soft select-none",
               active ? "bg-base text-fg-strong" : "text-muted hover:bg-panel hover:text-fg",
             )}
             title={title}
           >
             {active && <span className="absolute inset-x-2 top-0 h-0.5 rounded-full bg-accent-soft" aria-hidden />}
             <Icon className="size-3.5 shrink-0" aria-hidden />
-            <span className={cx("truncate", t.kind === "episode" && "font-mono text-[12px]")}>{title}</span>
+            <span className={cx("truncate", t.kind === "episode" && "font-mono text-xs")}>{title}</span>
             <button
               aria-label={`Close ${title}`}
               onClick={(e) => {

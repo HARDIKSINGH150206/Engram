@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Info, ShieldAlert, X } from "lucide-react";
 import { cx } from "../lib/cx";
 
-type ToastTone = "info" | "ok" | "danger";
+type ToastTone = "neutral" | "ok" | "danger";
 interface Toast {
   id: number;
   title: string;
@@ -17,8 +17,8 @@ const Ctx = createContext<Push>(() => undefined);
 // eslint-disable-next-line react-refresh/only-export-components
 export const useToast = () => useContext(Ctx);
 
-const ICON = { info: Info, ok: CheckCircle2, danger: ShieldAlert };
-const TONE = { info: "text-info", ok: "text-ok", danger: "text-danger" };
+const ICON = { neutral: Info, ok: CheckCircle2, danger: ShieldAlert };
+const TONE = { neutral: "text-muted", ok: "text-ok", danger: "text-danger" };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -27,7 +27,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const push = useCallback<Push>(
     (t) => {
       const id = next.current++;
-      setToasts((ts) => [...ts.slice(-3), { id, tone: "info", ...t }]);
+      setToasts((ts) => [...ts.slice(-3), { id, tone: "neutral", ...t }]);
       setTimeout(() => dismiss(id), 4500);
     },
     [dismiss],
@@ -48,11 +48,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
-                className="pointer-events-auto flex items-start gap-3 rounded-card border border-line-strong bg-panel/95 p-3 shadow-panel backdrop-blur"
+                className="pointer-events-auto flex items-start gap-3 rounded-card border border-line-strong bg-panel/95 p-3"
               >
                 <Icon className={cx("mt-0.5 size-4 shrink-0", TONE[t.tone])} aria-hidden />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[13px] font-medium text-fg-strong">{t.title}</p>
+                  <p className="text-sm text-fg-strong">{t.title}</p>
                   {t.body && <p className="mt-0.5 text-xs text-muted">{t.body}</p>}
                 </div>
                 <button aria-label="Dismiss" className="text-faint hover:text-fg" onClick={() => dismiss(t.id)}>

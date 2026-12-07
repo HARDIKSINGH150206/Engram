@@ -4,7 +4,9 @@ import { forceX, forceY } from "d3-force";
 import { AnimatePresence, motion } from "framer-motion";
 import { Crosshair, FlaskConical, Maximize2, Minus, Pause, Play, Plus, Search, Settings2, Sparkles, X } from "lucide-react";
 import { adjacency, endId, neighbourhood, nodeLabel, noteForNode, syntheticGraph, timeRange, timeState } from "../../lib/graph";
-import { LEGEND, nodeColor, prefersReducedMotion, token } from "../../lib/tokens";
+import { drawShape, LEGEND, nodeColor, nodeShape, prefersReducedMotion, token } from "../../lib/tokens";
+import { useTheme } from "../../lib/theme";
+import { ShapeIcon } from "../../components/ShapeIcon";
 import { dateTime } from "../../lib/text";
 import { cx } from "../../lib/cx";
 import type { GraphLink, GraphNode, NodeKind } from "../../lib/types";
@@ -192,13 +194,18 @@ export default function GraphView() {
   }, [playing, range]);
 
   const fps = useFps(stress);
-  const colors = useMemo(() => ({ line: token("--color-line-strong"), accent: token("--color-accent-soft"), fg: token("--color-fg"), muted: token("--color-muted"), bg: token("--color-base") }), []);
+  const [theme] = useTheme();
+  const colors = useMemo(
+    () => ({ line: token("--color-line-strong"), accent: token("--color-fg-strong"), fg: token("--color-fg-strong"), muted: token("--color-muted"), bg: token("--color-base"), theme }),
+    [theme],
+  );
   const font = useMemo(() => getComputedStyle(document.body).fontFamily, []);
 
   const radius = useCallback((n: GraphNode) => {
     const deg = adj.degree.get(n.id) ?? 0;
-    const k = n.kind === "entity" ? 3.2 : n.kind === "topic" ? 3 : n.kind === "fact" ? 2.2 : 1.6;
-    return (k + Math.sqrt(deg) * (n.kind === "entity" ? 1.5 : 0.6)) * nodeScale;
+    const k = n.kind === "entity" ? 3 : n.kind === "topic" ? 3 : n.kind === "fact" ? 2.2 : 1.6;
+    // size grows with degree but is capped, so hubs don't swallow their labels
+    return (k + Math.min(Math.sqrt(deg) * (n.kind === "entity" ? 0.9 : 0.5), 5)) * nodeScale;
   }, [adj, nodeScale]);
 
   const paintNode = useCallback(
@@ -209,20 +216,19 @@ export default function GraphView() {
       const r = radius(n);
       const sup = timeState(n, time) === "superseded";
       const lit = !highlight || highlight.has(n.id);
-      const c = nodeColor(n.kind, n.type, sup);
+      const c = nodeColor(n.kind, sup);
+      const shape = nodeShape(n.kind, n.type);
       ctx.globalAlpha = lit ? 1 : 0.12;
       if (lit && highlight && (n.id === hover || matches?.has(n.id) || answerSet?.has(n.id))) {
-        ctx.beginPath();
-        ctx.arc(x, y, r + 3 / scale + 1.5, 0, 2 * Math.PI);
-        ctx.fillStyle = colors.accent;
-        ctx.globalAlpha = 0.25;
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        // selection ring: a hairline in the primary text colour, no glow
+        drawShape(ctx, shape === "ring" ? "circle" : shape, x, y, r + 2.5 + 1 / scale);
+        ctx.strokeStyle = colors.accent;
+        ctx.lineWidth = 1.2 / scale + 0.3;
+        ctx.stroke();
       }
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, 2 * Math.PI);
-      if (sup) {
-        ctx.setLineDash([2 / scale, 2 / scale]);
+      drawShape(ctx, shape, x, y, r);
+      if (sup || shape === "ring") {
+        if (sup) ctx.setLineDash([2 / scale, 2 / scale]);
         ctx.strokeStyle = c;
         ctx.lineWidth = 1.2 / scale + 0.4;
         ctx.stroke();
@@ -234,7 +240,7 @@ export default function GraphView() {
       const showLabel = labels && (n.id === hover || (lit && highlight && highlight.size < 40) || (n.kind === "entity" && scale > 0.7) || (n.kind === "topic" && scale > 0.7) || scale > 2.6);
       if (showLabel && (lit || n.kind === "entity")) {
         const fs = Math.max(10 / scale, 1.5);
-        ctx.font = `${n.kind === "entity" ? 500 : 400} ${fs}px ${font}`;
+        ctx.font = `${n.kind === "entity" ? 600 : 400} ${fs}px ${font}`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillStyle = n.kind === "entity" ? colors.fg : colors.muted;
@@ -333,52 +339,52 @@ export default function GraphView() {
 
       {/* top toolbar */}
       <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-start gap-2">
-        <label className="glass pointer-events-auto flex h-9 w-full max-w-72 items-center gap-2 rounded-control border border-line px-2.5 focus-within:border-accent-soft sm:w-72">
+        <label className="bg-panel pointer-events-auto flex h-9 w-full max-w-72 items-center gap-2 rounded-control border border-line px-2.5 focus-within:border-fg-strong sm:w-72">
           <Search className="size-3.5 text-faint" aria-hidden />
           <span className="sr-only">Search the graph</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && focusFirst()} placeholder="Search nodes… (Enter to focus)" className="min-w-0 flex-1 bg-transparent text-[13px] placeholder:text-faint focus:outline-none" />
-          {matches && <span className="font-mono text-[10px] text-faint">{matches.size}</span>}
+          <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && focusFirst()} placeholder="Search nodes… (Enter to focus)" className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-faint focus:outline-none" />
+          {matches && <span className="font-mono text-xs text-faint">{matches.size}</span>}
           {q && (
             <button aria-label="Clear search" onClick={() => setQ("")} className="text-faint hover:text-fg">
               <X className="size-3.5" />
             </button>
           )}
         </label>
-        <div className="glass pointer-events-auto flex h-9 items-center gap-0.5 rounded-control border border-line px-1">
+        <div className="bg-panel pointer-events-auto flex h-9 items-center gap-0.5 rounded-control border border-line px-1">
           {KINDS.map((k) => (
             <button
               key={k.kind}
               aria-pressed={kinds[k.kind]}
               onClick={() => setKinds((s) => ({ ...s, [k.kind]: !s[k.kind] }))}
-              className={cx("rounded-[6px] px-2 py-1 text-[12px] transition-soft", kinds[k.kind] ? "text-fg" : "text-faint line-through")}
+              className={cx("rounded-control px-2 py-1 text-xs transition-soft", kinds[k.kind] ? "text-fg" : "text-faint line-through")}
             >
               {k.label}
             </button>
           ))}
         </div>
-        <div className="glass pointer-events-auto flex h-9 items-center gap-2 rounded-control border border-line px-2.5 text-[12px]">
+        <div className="bg-panel pointer-events-auto flex h-9 items-center gap-2 rounded-control border border-line px-2.5 text-xs">
           <label className="flex cursor-pointer items-center gap-1.5">
-            <input type="checkbox" checked={local} onChange={(e) => setLocal(e.target.checked)} disabled={stress} className="accent-[var(--color-accent)]" />
+            <input type="checkbox" checked={local} onChange={(e) => setLocal(e.target.checked)} disabled={stress}  />
             Local graph
           </label>
           {local && !stress && (
             <label className="flex items-center gap-1.5 text-muted">
               depth
-              <input type="range" min={1} max={3} value={depth} onChange={(e) => setDepth(Number(e.target.value))} className="w-16 accent-[var(--color-accent)]" aria-label="Local graph depth" />
+              <input type="range" min={1} max={3} value={depth} onChange={(e) => setDepth(Number(e.target.value))} className="w-16" aria-label="Local graph depth" />
               <span className="w-3 font-mono text-fg">{depth}</span>
             </label>
           )}
         </div>
         <div className="pointer-events-auto ml-auto flex items-center gap-1">
           {ui.lastAnswer && !stress && (
-            <IconButton label="Highlight the last answer's subgraph" active={showAnswer} onClick={() => setShowAnswer((s) => !s)} className="glass border border-line">
+            <IconButton label="Highlight the last answer's subgraph" active={showAnswer} onClick={() => setShowAnswer((s) => !s)} className="bg-panel border border-line">
               <Sparkles className="size-4" />
             </IconButton>
           )}
-          <IconButton label={stress ? "Back to real data" : `Stress test: ${STRESS_NODES} synthetic nodes`} active={stress} onClick={() => { setStress((s) => !s); setLocal(false); setTime(null); }} className="glass border border-line">
+          <IconButton label={stress ? "Back to real data" : `Stress test: ${STRESS_NODES} synthetic nodes`} active={stress} onClick={() => { setStress((s) => !s); setLocal(false); setTime(null); }} className="bg-panel border border-line">
             <FlaskConical className="size-4" />
           </IconButton>
-          <IconButton label="Graph settings" active={settings} onClick={() => setSettings((s) => !s)} className="glass border border-line">
+          <IconButton label="Graph settings" active={settings} onClick={() => setSettings((s) => !s)} className="bg-panel border border-line">
             <Settings2 className="size-4" />
           </IconButton>
         </div>
@@ -387,12 +393,12 @@ export default function GraphView() {
       {/* status chips */}
       <div className="pointer-events-none absolute top-15 left-3 flex flex-wrap gap-2 sm:top-14">
         {stress && (
-          <Badge tone="warn" className="glass">
+          <Badge tone="warn" className="bg-panel">
             Synthetic stress test · {STRESS_NODES} generated nodes, not real data{fps !== null && ` · ${fps} fps`}
           </Badge>
         )}
-        {local && center && !stress && <Badge tone="accent" className="glass">Local graph around {nodeLabel(ws.graph.nodes.find((n) => n.id === center) ?? { id: center, kind: "entity" })}</Badge>}
-        {time !== null && <Badge tone="info" className="glass">As of {dateTime(new Date(time).toISOString())}</Badge>}
+        {local && center && !stress && <Badge tone="accent" className="bg-panel">Local graph around {nodeLabel(ws.graph.nodes.find((n) => n.id === center) ?? { id: center, kind: "entity" })}</Badge>}
+        {time !== null && <Badge tone="neutral" className="bg-panel">As of {dateTime(new Date(time).toISOString())}</Badge>}
       </div>
 
       {/* settings panel */}
@@ -403,18 +409,18 @@ export default function GraphView() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 12 }}
             transition={{ duration: 0.18 }}
-            className="glass absolute top-14 right-3 z-10 w-64 rounded-card border border-line-strong p-4 text-[12px] shadow-panel"
+            className="bg-panel absolute top-14 right-3 z-10 w-64 rounded-card border border-line-strong p-4 text-xs"
           >
-            <p className="mb-3 font-medium text-fg-strong">Display</p>
+            <p className="mb-3 text-fg-strong">Display</p>
             <Toggle label="Labels" checked={labels} onChange={setLabels} />
             <Toggle label="Show superseded facts" checked={showSuperseded} onChange={setShowSuperseded} />
             <Toggle label="Show orphans" checked={orphans} onChange={setOrphans} />
             <Slider label="Node size" value={nodeScale} min={0.5} max={2.5} step={0.1} onChange={setNodeScale} />
-            <p className="mt-4 mb-3 font-medium text-fg-strong">Forces</p>
+            <p className="mt-4 mb-3 text-fg-strong">Forces</p>
             <Slider label="Repel" value={-charge} min={5} max={300} step={5} onChange={(v) => setCharge(-v)} />
             <Slider label="Link distance" value={distance} min={8} max={160} step={2} onChange={setDistance} />
             <Slider label="Centre gravity" value={gravity} min={0} max={0.3} step={0.01} onChange={setGravity} />
-            <button onClick={() => { setCharge(-60); setDistance(36); setGravity(0.06); setNodeScale(1); }} className="mt-3 text-accent-soft hover:text-fg">
+            <button onClick={() => { setCharge(-60); setDistance(36); setGravity(0.06); setNodeScale(1); }} className="mt-3 text-muted underline-offset-4 hover:text-fg-strong hover:underline">
               Reset
             </button>
           </motion.div>
@@ -423,12 +429,12 @@ export default function GraphView() {
 
       {/* hover card */}
       {hoverNode && (
-        <div className="glass pointer-events-none absolute right-3 bottom-24 max-w-xs rounded-card border border-line-strong p-3 text-[12px] shadow-panel sm:bottom-28">
+        <div className="bg-panel pointer-events-none absolute right-3 bottom-24 max-w-xs rounded-card border border-line-strong p-3 text-xs sm:bottom-28">
           <p className="flex items-center gap-2">
-            <span className="size-2 rounded-full" style={{ background: nodeColor(hoverNode.kind, hoverNode.type, timeState(hoverNode, time) === "superseded") }} />
-            <span className="font-medium text-fg-strong">{hoverNode.kind === "fact" ? hoverNode.text : nodeLabel(hoverNode)}</span>
+            <ShapeIcon shape={nodeShape(hoverNode.kind, hoverNode.type)} color={nodeColor(hoverNode.kind, timeState(hoverNode, time) === "superseded")} outline={timeState(hoverNode, time) === "superseded"} />
+            <span className="text-fg-strong">{hoverNode.kind === "fact" ? hoverNode.text : nodeLabel(hoverNode)}</span>
           </p>
-          <p className="mt-1 font-mono text-[10px] text-faint">{hoverNode.id}</p>
+          <p className="mt-1 font-mono text-xs text-faint">{hoverNode.id}</p>
           {hoverNode.kind === "fact" && (
             <p className="mt-1 text-muted">
               {timeState(hoverNode, time) === "superseded" ? "superseded" : "current"} · {adj.degree.get(hoverNode.id) ?? 0} links
@@ -440,16 +446,16 @@ export default function GraphView() {
 
       {/* bottom: legend, timeline, zoom */}
       <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end gap-2">
-        <ul className="glass pointer-events-auto hidden flex-wrap gap-x-3 gap-y-1 rounded-control border border-line px-3 py-2 text-[11px] text-muted md:flex md:max-w-80" aria-label="Legend">
+        <ul className="bg-panel pointer-events-auto hidden flex-wrap gap-x-3 gap-y-1 rounded-control border border-line px-3 py-2 text-xs text-muted md:flex md:max-w-80" aria-label="Legend">
           {LEGEND.map((l) => (
             <li key={l.label} className="flex items-center gap-1.5">
-              <span className="size-2 rounded-full" style={{ background: `var(${l.varName})` }} aria-hidden />
+              <ShapeIcon shape={l.shape} color={`var(${l.varName})`} outline={l.outline} />
               {l.label}
             </li>
           ))}
         </ul>
         {range && !stress && (
-          <div className="glass pointer-events-auto order-first flex w-full min-w-0 items-center gap-2 rounded-control border border-line px-3 py-2 text-[12px] md:order-none md:w-auto md:max-w-xl md:flex-1">
+          <div className="bg-panel pointer-events-auto order-first flex w-full min-w-0 items-center gap-2 rounded-control border border-line px-3 py-2 text-xs md:order-none md:w-auto md:max-w-xl md:flex-1">
             <IconButton label={playing ? "Pause timeline" : "Play timeline"} className="size-7" onClick={() => { if (!playing && time === null) setTime(range[0]); setPlaying((p) => !p); }}>
               {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
             </IconButton>
@@ -465,12 +471,12 @@ export default function GraphView() {
                 const v = Number(e.target.value);
                 setTime(v >= range[1] ? null : v);
               }}
-              className="min-w-0 flex-1 accent-[var(--color-accent)]"
+              className="min-w-0 flex-1"
             />
-            <span className="w-28 shrink-0 text-right font-mono text-[11px] text-muted">{time === null ? "now" : dateTime(new Date(time).toISOString()).replace(" UTC", "")}</span>
+            <span className="w-28 shrink-0 text-right font-mono text-xs text-muted">{time === null ? "now" : dateTime(new Date(time).toISOString()).replace(" UTC", "")}</span>
           </div>
         )}
-        <div className="glass pointer-events-auto ml-auto flex items-center gap-0.5 rounded-control border border-line p-0.5">
+        <div className="bg-panel pointer-events-auto ml-auto flex items-center gap-0.5 rounded-control border border-line p-0.5">
           <IconButton label="Zoom in" className="size-8" onClick={() => fg.current?.zoom((fg.current?.zoom() ?? 1) * 1.4, 200)}>
             <Plus className="size-4" />
           </IconButton>
@@ -498,7 +504,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
   return (
     <label className="mb-2 flex cursor-pointer items-center justify-between text-muted">
       {label}
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="accent-[var(--color-accent)]" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}  />
     </label>
   );
 }
@@ -509,7 +515,7 @@ function Slider({ label, value, min, max, step, onChange }: { label: string; val
       <span className="flex justify-between">
         {label} <span className="font-mono text-fg">{Number.isInteger(step) ? value : value.toFixed(2)}</span>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full accent-[var(--color-accent)]" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full" />
     </label>
   );
 }

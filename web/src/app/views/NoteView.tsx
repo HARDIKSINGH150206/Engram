@@ -47,7 +47,7 @@ export function NoteView({ path }: { path: string }) {
           return (
             <button
               onClick={() => (p ? openNote(p) : toast({ title: `“${target}” has no note yet`, body: "Wikilinks resolve by note title." }))}
-              className={cx("rounded px-0.5 font-medium underline-offset-4 hover:underline", p ? "text-accent-soft" : "text-faint italic")}
+              className={cx("rounded px-0.5 underline-offset-4 hover:underline", p ? "text-accent-soft" : "text-faint italic")}
             >
               {children}
             </button>
@@ -57,7 +57,7 @@ export function NoteView({ path }: { path: string }) {
         if (m) {
           const p = m[1] as string;
           return (
-            <button onClick={() => openNote(p)} className="font-medium text-accent-soft underline-offset-4 hover:underline">
+            <button onClick={() => openNote(p)} className="text-accent-soft underline-offset-4 hover:underline">
               {children}
             </button>
           );
@@ -99,17 +99,17 @@ export function NoteView({ path }: { path: string }) {
         value={note.text}
         spellCheck={false}
         onChange={(e) => setDraft(path, e.target.value === original ? null : e.target.value)}
-        className="h-full min-h-0 w-full flex-1 resize-none bg-transparent p-6 font-mono text-[13px] leading-6 text-fg focus:outline-none"
+        className="h-full min-h-0 w-full flex-1 resize-none bg-transparent p-6 font-mono text-sm leading-6 text-fg focus:outline-none"
       />
     </div>
   );
 
   const preview = (
     <article className="mx-auto w-full max-w-3xl px-6 py-8 sm:px-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-fg-strong">{d.titles.get(path)}</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-fg-strong">{d.titles.get(path)}</h1>
       {/* properties */}
-      <div className="mt-5 rounded-card border border-line bg-panel/60 p-3 text-[13px]">
-        <p className="mb-2 text-[11px] font-medium tracking-wider text-faint uppercase">Properties</p>
+      <div className="mt-5 rounded-card border border-line bg-panel/60 p-3 text-sm">
+        <p className="mb-2 text-xs tracking-wider text-faint uppercase">Properties</p>
         <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1.5">
           {scalar.map(([k, v]) => (
             <Prop key={k} k={k}>
@@ -135,11 +135,11 @@ export function NoteView({ path }: { path: string }) {
           )}
         </dl>
         {parsed.frontmatter && (
-          <button onClick={() => setShowRaw((s) => !s)} aria-expanded={showRaw} className="mt-2 inline-flex items-center gap-1 text-[11px] text-faint hover:text-fg">
+          <button onClick={() => setShowRaw((s) => !s)} aria-expanded={showRaw} className="mt-2 inline-flex items-center gap-1 text-xs text-faint hover:text-fg">
             <ChevronRight className={cx("size-3 transition-transform", showRaw && "rotate-90")} /> raw frontmatter
           </button>
         )}
-        {showRaw && <pre className="mt-2 max-h-72 overflow-auto rounded-control bg-deep p-3 font-mono text-[11px] leading-5 text-muted">{parsed.frontmatter}</pre>}
+        {showRaw && <pre className="mt-2 max-h-72 overflow-auto rounded-control bg-deep p-3 font-mono text-xs leading-5 text-muted">{parsed.frontmatter}</pre>}
       </div>
       <div className="prose-engram mt-6">
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} urlTransform={(u) => (/^(ep|wiki):/.test(u) ? u : defaultUrlTransform(u))}>
@@ -151,7 +151,7 @@ export function NoteView({ path }: { path: string }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line px-3 text-[12px] text-muted">
+      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line px-3 text-xs text-muted">
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 truncate">
           {crumbs.map((c, i) => (
             <span key={i} className="flex items-center gap-1">
@@ -190,7 +190,7 @@ export function NoteView({ path }: { path: string }) {
         </div>
       </div>
       {mode !== "preview" && (
-        <p className="border-b border-line bg-warn/5 px-4 py-1.5 text-[11px] text-warn/90">
+        <p className="border-b border-line bg-warn/5 px-4 py-1.5 text-xs text-warn/90">
           Edits are saved as a draft in this browser only. OKF notes are generated from the graph, and SQLite stays the source of truth.
         </p>
       )}
@@ -205,7 +205,7 @@ export function NoteView({ path }: { path: string }) {
 function Prop({ k, children }: { k: string; children: ReactNode }) {
   return (
     <>
-      <dt className="truncate font-mono text-[12px] text-faint">{k}</dt>
+      <dt className="truncate font-mono text-xs text-faint">{k}</dt>
       <dd className="min-w-0 text-fg">{children}</dd>
     </>
   );

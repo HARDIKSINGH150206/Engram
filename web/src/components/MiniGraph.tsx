@@ -12,7 +12,8 @@ import {
 import type { GraphData, GraphNode } from "../lib/types";
 import { cx } from "../lib/cx";
 import { adjacency, endId, nodeLabel, timeState } from "../lib/graph";
-import { nodeColor, prefersReducedMotion, token } from "../lib/tokens";
+import { drawShape, nodeColor, nodeShape, prefersReducedMotion, token } from "../lib/tokens";
+import { useTheme } from "../lib/theme";
 
 type SimNode = GraphNode & SimulationNodeDatum & { r: number };
 type SimLink = SimulationLinkDatum<SimNode> & { type: string };
@@ -40,13 +41,14 @@ export function MiniGraph({
   const hoverRef = useRef<SimNode | null>(null);
   const hlRef = useRef<Set<string> | undefined>(highlight);
   const drawRef = useRef<() => void>(() => undefined);
+  const [theme] = useTheme();
 
   const { nodes, links, adj } = useMemo(() => {
     const adj = adjacency(data.links);
     // isolated nodes drift to the edge and shrink the fit: leave them out of the preview
     const nodes: SimNode[] = data.nodes.filter((n) => (adj.degree.get(n.id) ?? 0) > 0).map((n) => ({
       ...n,
-      r: n.kind === "entity" ? 4 + Math.min(8, Math.sqrt(adj.degree.get(n.id) ?? 1) * 1.6) : n.kind === "fact" ? 3 : 2.2,
+      r: n.kind === "entity" ? 3.5 + Math.min(4.5, Math.sqrt(adj.degree.get(n.id) ?? 1) * 1.1) : n.kind === "fact" ? 3 : 2.2,
     }));
     const ids = new Set(nodes.map((n) => n.id));
     const links: SimLink[] = data.links
@@ -79,8 +81,8 @@ export function MiniGraph({
       draw();
     };
     const line = token("--color-line-strong");
-    const accent = token("--color-accent-soft");
-    const fg = token("--color-fg");
+    const accent = token("--color-fg-strong");
+    const fg = token("--color-fg-strong");
     const muted = token("--color-muted");
 
     const sim = forceSimulation<SimNode>(nodes)
@@ -132,22 +134,25 @@ export function MiniGraph({
         const on = lit(n.id);
         const sup = timeState(n, null) === "superseded";
         ctx.globalAlpha = on ? 1 : 0.15;
-        const c = nodeColor(n.kind, n.type, sup);
+        const c = nodeColor(n.kind, sup);
+        const shape = nodeShape(n.kind, n.type);
         if (on && (hl?.has(n.id) || hv?.id === n.id)) {
-          ctx.shadowColor = accent;
-          ctx.shadowBlur = 14;
+          drawShape(ctx, shape === "ring" ? "circle" : shape, n.x ?? 0, n.y ?? 0, n.r + 3 / k);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.2 / k;
+          ctx.stroke();
         }
-        ctx.beginPath();
-        ctx.arc(n.x ?? 0, n.y ?? 0, n.r, 0, Math.PI * 2);
-        if (sup) {
+        drawShape(ctx, shape, n.x ?? 0, n.y ?? 0, n.r);
+        if (sup || shape === "ring") {
+          if (sup) ctx.setLineDash([2 / k, 2 / k]);
           ctx.strokeStyle = c;
           ctx.lineWidth = 1.2 / k;
           ctx.stroke();
+          ctx.setLineDash([]);
         } else {
           ctx.fillStyle = c;
           ctx.fill();
         }
-        ctx.shadowBlur = 0;
       }
       if (showLabels) {
         ctx.font = `${11 / k}px ${getComputedStyle(document.body).fontFamily}`;
@@ -209,14 +214,14 @@ export function MiniGraph({
       el.removeEventListener("pointermove", pick);
       el.removeEventListener("pointerleave", leave);
     };
-  }, [nodes, links, adj, showLabels]);
+  }, [nodes, links, adj, showLabels, theme]);
 
   return (
     <div ref={wrap} className={cx(className?.includes("absolute") ? "" : "relative", className)}>
       <canvas ref={canvas} role="img" aria-label={label} className="block" />
       {hover && (
-        <div className="pointer-events-none absolute top-2 left-2 max-w-[80%] rounded-control border border-line-strong bg-deep/90 px-2 py-1 text-[11px] text-fg backdrop-blur">
-          <span className="font-mono text-accent-soft">{hover.id}</span>
+        <div className="pointer-events-none absolute top-2 left-2 max-w-[80%] rounded-control border border-line-strong bg-deep/90 px-2 py-1 text-xs text-fg">
+          <span className="font-mono text-fg-strong">{hover.id}</span>
           <span className="ml-2 text-muted">{hover.kind === "fact" ? hover.text : nodeLabel(hover)}</span>
         </div>
       )}

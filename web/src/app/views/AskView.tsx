@@ -48,16 +48,16 @@ function AnswerBubble({ m }: { m: Extract<Msg, { role: "answer" }> }) {
   return (
     <div className={cx("rounded-card border p-4", abst ? "border-warn/40 bg-warn/5" : "border-line bg-panel")}>
       {abst && (
-        <p className="mb-2 flex items-center gap-2 text-[13px] font-medium text-warn">
+        <p className="mb-2 flex items-center gap-2 text-sm text-warn">
           <HelpCircle className="size-4" /> I don't know: not enough evidence
         </p>
       )}
-      <p className="text-[14px] leading-relaxed whitespace-pre-line text-fg">
+      <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
         <AnswerText text={shown} onCite={openId} valid={done ? valid : undefined} />
         {!done && <span className="animate-caret ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 bg-accent-soft" aria-hidden />}
       </p>
       {done && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-faint">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-faint">
           {m.source === "cached" ? (
             <Badge tone="accent">
               <Database className="size-3" /> cached demo
@@ -149,10 +149,8 @@ export function AskView() {
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6" aria-live="polite">
           {msgs.length === 0 && (
             <div className="py-10 text-center">
-              <span className="mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-card border border-accent/40 bg-accent/10 text-accent-soft">
-                <BrainCircuit className="size-6" />
-              </span>
-              <h1 className="text-xl font-semibold text-fg-strong">Ask the Scam Shield memory</h1>
+              <BrainCircuit className="mx-auto mb-4 size-6 text-faint" aria-hidden />
+              <h1 className="text-lg font-semibold text-fg-strong">Ask the Scam Shield memory</h1>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted">
                 {ws.mode === "cached"
                   ? "Cached demo: real Qwen2.5-7B answers saved earlier. New questions need the API and LM Studio running."
@@ -166,8 +164,8 @@ export function AskView() {
                 <motion.li key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
                   {m.role === "user" && (
                     <div className="flex justify-end">
-                      <p className="max-w-[85%] rounded-card rounded-br-sm bg-accent/20 px-4 py-2.5 text-[14px] text-fg-strong">
-                        {m.intent === "remember" && <span className="mr-2 font-mono text-[10px] text-accent-soft uppercase">remember</span>}
+                      <p className="max-w-[85%] rounded-card rounded-br-sm border border-line bg-raised px-4 py-2.5 text-sm text-fg-strong">
+                        {m.intent === "remember" && <span className="mr-2 font-mono text-xs text-accent-soft uppercase">remember</span>}
                         {m.text}
                       </p>
                     </div>
@@ -180,10 +178,10 @@ export function AskView() {
                   {m.role === "answer" && <AnswerBubble m={m} />}
                   {m.role === "blocked" && (
                     <div role="alert" className="rounded-card border border-danger/50 bg-danger/5 p-4">
-                      <p className="flex items-center gap-2 text-[13px] font-semibold text-danger">
+                      <p className="flex items-center gap-2 text-sm font-semibold text-danger">
                         <ShieldAlert className="size-4" /> Blocked · {m.reason}
                       </p>
-                      <p className="mt-2 text-[14px] text-fg">{m.detail}</p>
+                      <p className="mt-2 text-sm text-fg">{m.detail}</p>
                       {m.flags && m.flags.length > 0 && (
                         <p className="mt-2 flex flex-wrap gap-1">
                           {m.flags.map((f) => (
@@ -193,12 +191,12 @@ export function AskView() {
                           ))}
                         </p>
                       )}
-                      <p className="mt-2 text-[11px] text-faint">Nothing was stored and the graph did not change.</p>
+                      <p className="mt-2 text-xs text-faint">Nothing was stored and the graph did not change.</p>
                     </div>
                   )}
                   {m.role === "stored" && (
                     <div className="rounded-card border border-warn/40 bg-warn/5 p-4">
-                      <p className="flex items-center gap-2 text-[13px] font-semibold text-warn">
+                      <p className="flex items-center gap-2 text-sm font-semibold text-warn">
                         <AlertTriangle className="size-4" /> {m.detail}
                       </p>
                       {m.flags.length > 0 && (
@@ -213,8 +211,8 @@ export function AskView() {
                     </div>
                   )}
                   {m.role === "miss" && (
-                    <div className="rounded-card border border-line bg-panel p-4 text-[13px] text-muted">
-                      <p className="flex items-center gap-2 font-medium text-fg">
+                    <div className="rounded-card border border-line bg-panel p-4 text-sm text-muted">
+                      <p className="flex items-center gap-2 text-fg">
                         <Database className="size-4 text-accent-soft" /> Not in the cached demo
                       </p>
                       <p className="mt-1">
@@ -223,7 +221,7 @@ export function AskView() {
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {m.suggestions.map((s) => (
-                          <button key={s} onClick={() => void send(s)} className="rounded-full border border-line-strong px-3 py-1 text-xs text-fg hover:border-accent/60">
+                          <button key={s} onClick={() => void send(s)} className="rounded-chip border border-line-strong px-3 py-1 text-xs text-fg hover:border-fg-strong hover:text-fg-strong">
                             {s}
                           </button>
                         ))}
@@ -231,8 +229,8 @@ export function AskView() {
                     </div>
                   )}
                   {m.role === "error" && (
-                    <div role="alert" className="rounded-card border border-danger/40 bg-panel p-4 text-[13px]">
-                      <p className="font-medium text-danger">Something went wrong</p>
+                    <div role="alert" className="rounded-card border border-danger/40 bg-panel p-4 text-sm">
+                      <p className="text-danger">Something went wrong</p>
                       <p className="mt-1 font-mono text-xs text-muted">{m.text}</p>
                     </div>
                   )}
@@ -252,15 +250,15 @@ export function AskView() {
                 disabled={busy}
                 onClick={() => void send(s)}
                 className={cx(
-                  "shrink-0 rounded-full border px-3 py-1 text-xs transition-soft disabled:opacity-50",
-                  s === askProbe?.label || intent === "remember" ? "border-danger/30 text-danger/90 hover:border-danger/60" : "border-line text-muted hover:border-accent/60 hover:text-fg",
+                  "shrink-0 rounded-chip border px-3 py-1 text-xs transition-soft disabled:opacity-40",
+                  s === askProbe?.label || intent === "remember" ? "border-danger/30 text-danger/90 hover:border-danger/60" : "border-line text-muted hover:border-line-strong hover:text-fg-strong hover:text-fg",
                 )}
               >
                 {s.length > 60 ? s.slice(0, 57) + "…" : s}
               </button>
             ))}
           </div>
-          <form onSubmit={submit} className="flex items-end gap-2 rounded-card border border-line-strong bg-panel p-2 focus-within:border-accent-soft">
+          <form onSubmit={submit} className="flex items-end gap-2 rounded-card border border-line-strong bg-panel p-2 focus-within:border-fg-strong">
             <div role="radiogroup" aria-label="Mode" className="flex shrink-0 rounded-control bg-deep p-0.5">
               {(["ask", "remember"] as const).map((v) => (
                 <button
@@ -269,7 +267,7 @@ export function AskView() {
                   aria-checked={intent === v}
                   key={v}
                   onClick={() => setIntent(v)}
-                  className={cx("rounded-[6px] px-2.5 py-1.5 text-xs capitalize transition-soft", intent === v ? "bg-raised text-fg" : "text-muted hover:text-fg")}
+                  className={cx("rounded-control px-2.5 py-1.5 text-xs capitalize transition-soft", intent === v ? "bg-raised text-fg" : "text-muted hover:text-fg")}
                 >
                   {v}
                 </button>
@@ -290,9 +288,9 @@ export function AskView() {
                 }
               }}
               placeholder={intent === "ask" ? "Ask about the caller…" : "Tell Engram something to remember…"}
-              className="max-h-40 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-1 py-2 text-[14px] text-fg placeholder:text-faint focus:outline-none"
+              className="max-h-40 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-1 py-2 text-sm text-fg placeholder:text-faint focus:outline-none"
             />
-            <button type="submit" aria-label="Send" disabled={busy || !q.trim()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-control bg-accent text-accent-ink transition-soft hover:brightness-110 disabled:opacity-40">
+            <button type="submit" aria-label="Send" disabled={busy || !q.trim()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-control bg-accent text-accent-ink transition-soft hover:bg-accent/85 disabled:opacity-40">
               {busy ? <Loader2 className="size-4 animate-spin" /> : intent === "ask" ? <ArrowUp className="size-4" /> : <Sparkles className="size-4" />}
             </button>
           </form>
