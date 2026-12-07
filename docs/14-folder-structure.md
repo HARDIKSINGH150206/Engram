@@ -75,8 +75,16 @@ engram/                              # repo root
 │       └── rails.py                 # Guardrails AI Guard wiring          
 │
 ├── app/
-│   ├── streamlit_app.py             # UI entry (docs/06)                  
+│   ├── streamlit_app.py             # Streamlit fallback demo UI          
 │   └── components/                  #  one file per panel
+│
+├── web/                             # web UI: Vite + React + TS + Tailwind (ADR-0035)
+│   ├── src/styles/theme.css         # design tokens (the only place colours/radii/motion live)
+│   ├── src/landing/                 # marketing landing page (/)
+│   ├── src/app/                     # Obsidian-style app (/app): shell, views/, store
+│   ├── src/lib/                     # data layer (API → snapshot fallback), pure helpers + tests
+│   ├── public/demo/snapshot.json    # offline snapshot (make web-snapshot), committed
+│   └── scripts/screenshots.mjs      # README screenshots → docs/screenshots/
 │
 ├── training/
 │   ├── README.md                    # how to run labelling + QLoRA        
@@ -114,7 +122,7 @@ engram/                              # repo root
 ## Module dependency rule
 
 ```
-app/, engram/mcp_server.py, engram/http.py, eval/  ──►  engram/api.py  ──►  agent/  ──►  extract/ graph/ okf/ retrieve/ guardrails/
+app/, engram/mcp_server.py, engram/http.py, engram/webapi.py, eval/  ──►  engram/api.py  ──►  agent/  ──►  extract/ graph/ okf/ retrieve/ guardrails/
                                                                               graph/store.py is the only module that opens SQLite
 ```
 

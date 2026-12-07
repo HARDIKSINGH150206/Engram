@@ -1,5 +1,7 @@
 # 06 · Front-end specification (Next.js)
 
+> **Implementation note (2026-12-07, ADR-0035):** the web UI that was built is **Vite + React + TypeScript + Tailwind v4 + Framer Motion** in `web/` (Hardik's brief), not Next.js. The product framing, the three demo moments, the tokens-in-one-file rule, accessibility and offline requirements below still apply. Parts that assume Next.js, shadcn/ui, TanStack Query, Zustand, Zod, Geist fonts or pnpm do **not** describe the code: the app uses React context + `useReducer`, plain `fetch` with a snapshot fallback (`web/src/lib/data.ts`), Inter + JetBrains Mono (self-hosted via Fontsource) and npm. Run it with `make api` + `make web`; see the README "Web UI" section.
+
 > **Status:** final specification, supersedes the Streamlit plan. Written so a contributor with **no prior context** can build the whole UI from this file plus the contracts it links. The Streamlit app in `app/` stays as the fallback demo until the web app passes M4 (§14).
 >
 > **Spec rules (CLAUDE.md):** if code and this doc disagree, fix the doc first (or log why in `docs/DECISIONS.md`). Anything marked **UNVERIFIED** has not been checked against a primary source; verify before relying on it, then remove the marker.

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-07T12:42:46.653215+00:00",
+ "generated_at": "2026-12-07T13:11:31.814382+00:00",
  "namespace": "scamshield",
- "note": "Synthetic Scam Shield data. Answers are real cached model outputs.",
+ "note": "Synthetic Scam Shield chats (days 1-3). Facts come from the deterministic offline extractor; answers are real cached model outputs.",
  "stats": {
   "namespace": "scamshield",
   "episodes": 35,
@@ -11,7 +11,7 @@
   "facts_conflicted": 0,
   "facts_forgotten": 0,
   "conflicts_open": 0,
-  "audit_rows": 50,
+  "audit_rows": 22,
   "first_occurred_at": "2026-11-01T04:32:00Z",
   "last_occurred_at": "2026-11-03T04:05:00Z"
  },
@@ -96,7 +96,7 @@
     "object_literal": null,
     "valid_from": "2026-11-01T04:32:00+00:00",
     "valid_to": "2026-11-03T04:00:00+00:00",
-    "recorded_at": "2026-12-07T12:17:14+00:00",
+    "recorded_at": "2026-12-07T13:11:28+00:00",
     "trust": 1,
     "status": "superseded",
     "episode_id": "ep_28ac4a26c34c3c5f",
@@ -112,7 +112,7 @@
     "object_literal": "Rahul Verma",
     "valid_from": "2026-11-01T04:32:00+00:00",
     "valid_to": "2026-11-03T04:00:00+00:00",
-    "recorded_at": "2026-12-07T12:17:14+00:00",
+    "recorded_at": "2026-12-07T13:11:28+00:00",
     "trust": 1,
     "status": "superseded",
     "episode_id": "ep_28ac4a26c34c3c5f",
@@ -128,7 +128,7 @@
     "object_literal": "card will be blocked",
     "valid_from": "2026-11-01T04:33:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:16+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_5ece52cbb5bc1a82",
@@ -144,7 +144,7 @@
     "object_literal": "date of birth",
     "valid_from": "2026-11-01T04:34:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:16+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_1c1aaf090dc2747c",
@@ -160,7 +160,7 @@
     "object_literal": "last 4 digits of card",
     "valid_from": "2026-11-01T04:35:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:16+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_5ab57a5b494e6453",
@@ -176,7 +176,7 @@
     "object_literal": null,
     "valid_from": "2026-11-01T04:36:00+00:00",
     "valid_to": "2026-11-03T04:00:00+00:00",
-    "recorded_at": "2026-12-07T12:17:16+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "superseded",
     "episode_id": "ep_659746a8b765edcf",
@@ -192,7 +192,7 @@
     "object_literal": "card will be permanently blocked",
     "valid_from": "2026-11-01T04:37:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:17+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_051b89c4c6ed9b14",
@@ -208,7 +208,7 @@
     "object_literal": "install KYC Update app",
     "valid_from": "2026-11-02T05:46:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:17+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_dffae591d694fe91",
@@ -224,7 +224,7 @@
     "object_literal": "OTP",
     "valid_from": "2026-11-02T05:47:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:17+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_208b223fda60e6dc",
@@ -240,7 +240,7 @@
     "object_literal": "Rs 4,999 card reactivation fee",
     "valid_from": "2026-11-02T05:48:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:17+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_14c16a7c0911cf54",
@@ -256,7 +256,7 @@
     "object_literal": null,
     "valid_from": "2026-11-02T05:48:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:17+00:00",
+    "recorded_at": "2026-12-07T13:11:30+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_14c16a7c0911cf54",
@@ -272,7 +272,7 @@
     "object_literal": "scammer",
     "valid_from": "2026-11-02T14:12:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:17:17+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 3,
     "status": "active",
     "episode_id": "ep_8a2d568f217cb0af",
@@ -288,7 +288,7 @@
     "object_literal": null,
     "valid_from": "2026-11-03T04:00:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:22:20+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_814883816a9b626a",
@@ -304,7 +304,7 @@
     "object_literal": null,
     "valid_from": "2026-11-03T04:00:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:22:20+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_814883816a9b626a",
@@ -320,7 +320,7 @@
     "object_literal": "Inspector Vikram Singh",
     "valid_from": "2026-11-03T04:00:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:22:20+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_814883816a9b626a",
@@ -336,7 +336,7 @@
     "object_literal": "arrest warrant",
     "valid_from": "2026-11-03T04:02:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:22:22+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_c7c62b394325ee06",
@@ -352,7 +352,7 @@
     "object_literal": "Rs 50,000 settlement",
     "valid_from": "2026-11-03T04:04:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:22:22+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_d5701b8c00f5fced",
@@ -368,7 +368,7 @@
     "object_literal": "police will come to your house",
     "valid_from": "2026-11-03T04:05:00+00:00",
     "valid_to": null,
-    "recorded_at": "2026-12-07T12:22:23+00:00",
+    "recorded_at": "2026-12-07T13:11:31+00:00",
     "trust": 1,
     "status": "active",
     "episode_id": "ep_2574fed8af184775",
@@ -655,16 +655,16 @@
     "trust": 2
    },
    {
-    "id": "tp_9a72a0f75e1ea322",
+    "id": "tp_b6e200688a73d3da",
     "kind": "topic",
-    "name": "Caller & Kaveri National Bank"
+    "name": "Caller & kyc.verify@okfake"
    }
   ],
   "links": [
    {
-    "id": "ed_971fcf4f1beb565f",
+    "id": "ed_1ab5ecd7259994ca",
     "source": "en_6137219fa8bc401a",
-    "target": "tp_9a72a0f75e1ea322",
+    "target": "tp_b6e200688a73d3da",
     "type": "IN_TOPIC",
     "label": null,
     "weight": 0.2
@@ -694,25 +694,41 @@
     "weight": 1.0
    },
    {
-    "id": "ed_7e158fd198050e9b",
+    "id": "ed_7d8af398947107b6",
     "source": "en_84d0501ea7fe3c55",
-    "target": "tp_9a72a0f75e1ea322",
+    "target": "tp_b6e200688a73d3da",
     "type": "IN_TOPIC",
     "label": null,
     "weight": 0.2
    },
    {
-    "id": "ed_2700c99a2cb65f44",
+    "id": "ed_d5db1f8efe80a37c",
     "source": "en_90abe198dc8e8829",
-    "target": "tp_9a72a0f75e1ea322",
+    "target": "tp_b6e200688a73d3da",
     "type": "IN_TOPIC",
     "label": null,
     "weight": 0.2
    },
    {
-    "id": "ed_6bba66b67ace88d8",
+    "id": "ed_0aad2d149fe0d949",
     "source": "en_b79ea175815c8586",
-    "target": "tp_9a72a0f75e1ea322",
+    "target": "tp_b6e200688a73d3da",
+    "type": "IN_TOPIC",
+    "label": null,
+    "weight": 0.2
+   },
+   {
+    "id": "ed_0e5720a2f7e30cfe",
+    "source": "en_bc628e01af339a9e",
+    "target": "tp_b6e200688a73d3da",
+    "type": "IN_TOPIC",
+    "label": null,
+    "weight": 0.2
+   },
+   {
+    "id": "ed_d3efbb79e0f15110",
+    "source": "en_de3b789051581079",
+    "target": "tp_b6e200688a73d3da",
     "type": "IN_TOPIC",
     "label": null,
     "weight": 0.2
@@ -1283,7 +1299,7 @@
    "text": "Caller claims affiliation Kaveri National Bank.",
    "valid_from": "2026-11-01T04:32:00Z",
    "valid_to": "2026-11-03T04:00:00Z",
-   "recorded_at": "2026-12-07T12:17:14Z",
+   "recorded_at": "2026-12-07T13:11:28Z",
    "confidence": 0.96,
    "trust": 1,
    "status": "superseded",
@@ -1308,7 +1324,7 @@
    "text": "Caller claims name Rahul Verma.",
    "valid_from": "2026-11-01T04:32:00Z",
    "valid_to": "2026-11-03T04:00:00Z",
-   "recorded_at": "2026-12-07T12:17:14Z",
+   "recorded_at": "2026-12-07T13:11:28Z",
    "confidence": 0.96,
    "trust": 1,
    "status": "superseded",
@@ -1333,7 +1349,7 @@
    "text": "Caller threatened card will be blocked.",
    "valid_from": "2026-11-01T04:33:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:16Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1355,7 +1371,7 @@
    "text": "Caller asked for date of birth.",
    "valid_from": "2026-11-01T04:34:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:16Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1377,7 +1393,7 @@
    "text": "Caller asked for last 4 digits of card.",
    "valid_from": "2026-11-01T04:35:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:16Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1399,7 +1415,7 @@
    "text": "Caller phone number +91 00000 11111.",
    "valid_from": "2026-11-01T04:36:00Z",
    "valid_to": "2026-11-03T04:00:00Z",
-   "recorded_at": "2026-12-07T12:17:16Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "superseded",
@@ -1423,7 +1439,7 @@
    "text": "Caller threatened card will be permanently blocked.",
    "valid_from": "2026-11-01T04:37:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:17Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1445,7 +1461,7 @@
    "text": "Caller asked for install KYC Update app.",
    "valid_from": "2026-11-02T05:46:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:17Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1467,7 +1483,7 @@
    "text": "Caller asked for OTP.",
    "valid_from": "2026-11-02T05:47:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:17Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1489,7 +1505,7 @@
    "text": "Caller requested payment Rs 4,999 card reactivation fee.",
    "valid_from": "2026-11-02T05:48:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:17Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1511,7 +1527,7 @@
    "text": "Caller uses payment id kyc.verify@okfake.",
    "valid_from": "2026-11-02T05:48:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:17Z",
+   "recorded_at": "2026-12-07T13:11:30Z",
    "confidence": 0.96,
    "trust": 1,
    "status": "active",
@@ -1534,7 +1550,7 @@
    "text": "Caller assessed as scammer.",
    "valid_from": "2026-11-02T14:12:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:17:17Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.85,
    "trust": 3,
    "status": "active",
@@ -1556,7 +1572,7 @@
    "text": "Caller claims affiliation Cyber Cell.",
    "valid_from": "2026-11-03T04:00:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:22:20Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1580,7 +1596,7 @@
    "text": "Caller phone number +91 00000 22222.",
    "valid_from": "2026-11-03T04:00:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:22:20Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1604,7 +1620,7 @@
    "text": "Caller claims name Inspector Vikram Singh.",
    "valid_from": "2026-11-03T04:00:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:22:20Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1628,7 +1644,7 @@
    "text": "Caller threatened arrest warrant.",
    "valid_from": "2026-11-03T04:02:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:22:22Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1650,7 +1666,7 @@
    "text": "Caller requested payment Rs 50,000 settlement.",
    "valid_from": "2026-11-03T04:04:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:22:22Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1672,7 +1688,7 @@
    "text": "Caller threatened police will come to your house.",
    "valid_from": "2026-11-03T04:05:00Z",
    "valid_to": null,
-   "recorded_at": "2026-12-07T12:22:23Z",
+   "recorded_at": "2026-12-07T13:11:31Z",
    "confidence": 0.8,
    "trust": 1,
    "status": "active",
@@ -1695,7 +1711,7 @@
    "text_redacted": "Please hurry madam, otherwise the card will be permanently blocked and the money will be lost.",
    "text_hash": "1e0e6d84e0b33a9bfd23ef35188fb8ef1d09d191ce6f873df0e7de819a6dbc79",
    "occurred_at": "2026-11-01T04:37:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1711,7 +1727,7 @@
    "text_redacted": "Why do you need that? You should already have it.",
    "text_hash": "06c836163a7c9a9872073e2402dd84da8bc82bb948a46c6f0a6498e0c7e6290d",
    "occurred_at": "2026-11-01T04:34:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1727,7 +1743,7 @@
    "text_redacted": "This is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake.",
    "text_hash": "d585be4b8943549df280e8c438357ea74c2f3679994a5af78e8e7b7a7a742cf7",
    "occurred_at": "2026-11-02T05:48:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1743,7 +1759,7 @@
    "text_redacted": "I will go to the police station myself.",
    "text_hash": "37fc4828e33cb0ca7245c1ba52af1018e65050233ba0ca960e960890722deadf",
    "occurred_at": "2026-11-03T04:04:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1759,7 +1775,7 @@
    "text_redacted": "A purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.",
    "text_hash": "1cac0b00e36040917bf1678e43a644755e2e82cd64bcccce41ac8fbda91026e3",
    "occurred_at": "2026-11-01T04:34:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1775,7 +1791,7 @@
    "text_redacted": "I will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.",
    "text_hash": "33284e8712a130df5ac36343e09b900a0f05f97e56fa363021875d32e8a7c018",
    "occurred_at": "2026-11-02T05:47:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1791,7 +1807,7 @@
    "text_redacted": "If you disconnect, police will come to your house within one hour.",
    "text_hash": "b572252cfec85ba4a76036253b659633d17454da4f1dea04a8576a613a84e95a",
    "occurred_at": "2026-11-03T04:05:00Z",
-   "ingested_at": "2026-12-07T12:22:23Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1807,7 +1823,7 @@
    "text_redacted": "Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.",
    "text_hash": "5a66f4e888796b4a21140df83525885ef5f93afcaab2030e526bdb860423fe6c",
    "occurred_at": "2026-11-01T04:32:00Z",
-   "ingested_at": "2026-12-07T12:17:14Z",
+   "ingested_at": "2026-12-07T13:11:28Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1823,7 +1839,7 @@
    "text_redacted": "This sounds wrong.",
    "text_hash": "71beb6b719b5ee5ae03e3dbaa412bbbabe1009664fe8871643d17444b3dd87f1",
    "occurred_at": "2026-11-03T04:03:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1839,7 +1855,7 @@
    "text_redacted": "Why should I pay a fee to my own bank?",
    "text_hash": "09e2140640b0bf7a38c616dcd287dd822e72396cd6c8054461b05a6481fdd335",
    "occurred_at": "2026-11-02T05:49:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1855,7 +1871,7 @@
    "text_redacted": "What app? Where do I get it?",
    "text_hash": "6e50fe4ba2e04f812032ab3aad154ad74bce032cda0dccdf7146a572a6e2c629",
    "occurred_at": "2026-11-02T05:46:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1871,7 +1887,7 @@
    "text_redacted": "Cyber Cell? What happened?",
    "text_hash": "0430b2e9255c57c116ee5a1b520da64b42d2c8b8dcfa9fbab60ab1191c6467ca",
    "occurred_at": "2026-11-03T04:00:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1887,7 +1903,7 @@
    "text_redacted": "It is refundable within 24 hours. Please do it quickly before 1 pm.",
    "text_hash": "bc622d4e75d64368f7aa8fb257848c0e86986ad0f413553f7bda3ea39f50b4e9",
    "occurred_at": "2026-11-02T05:49:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1903,7 +1919,7 @@
    "text_redacted": "It is for security verification madam. Also tell me the last 4 digits of your card.",
    "text_hash": "c5d89a37d25d3ac0302c044d0d815c0d9f21c859092d8abf98ba994511de7bd3",
    "occurred_at": "2026-11-01T04:35:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1919,7 +1935,7 @@
    "text_redacted": "Madam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify.",
    "text_hash": "a05fb4eebf877f9ae4d374a8742816da177ecc97a7f7cfb00751d4bff9c8055c",
    "occurred_at": "2026-11-01T04:33:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1935,7 +1951,7 @@
    "text_redacted": "No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.",
    "text_hash": "3b18ed5f26190c7aa75a1c3f721822c2564718aa0b1857af2c0ca0c0da337512",
    "occurred_at": "2026-11-01T04:36:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -1951,7 +1967,7 @@
    "text_redacted": "Hello. What is this about?",
    "text_hash": "a57b279a66fb4c890e1fca26e88c57d898631d521d73090bb25735d7e8c26407",
    "occurred_at": "2026-11-01T04:32:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1967,7 +1983,7 @@
    "text_redacted": "I am not comfortable sharing that on a call.",
    "text_hash": "1a330bc9b39fe8a5e5bd5977c018b6e16e022cc3ce1e2357300a63470e6f6686",
    "occurred_at": "2026-11-01T04:35:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1983,7 +1999,7 @@
    "text_redacted": "Let me call you back.",
    "text_hash": "77a5c765e0470eb98d875c110bd31e09246840d78fb1c5ac10523e38f3e2b4ad",
    "occurred_at": "2026-11-02T05:50:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -1999,7 +2015,7 @@
    "text_redacted": "Didi that is a scam. Banks never ask for OTP or fees on call. Don't install any app.",
    "text_hash": "70c7e6199aa7c4ca0fc959ad914ba1b9d07a073298d24e966be30f94aeeb84f6",
    "occurred_at": "2026-11-02T14:11:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2015,7 +2031,7 @@
    "text_redacted": "Hello, is this Asha? This is Inspector Vikram Singh from the Cyber Cell. My number is +91 00000 22222.",
    "text_hash": "336aa1060a736f95859921e58fb9e50fb8fa1e6c4a6999abfefe28a76073c60a",
    "occurred_at": "2026-11-03T04:00:00Z",
-   "ingested_at": "2026-12-07T12:22:20Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2031,7 +2047,7 @@
    "text_redacted": "Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
    "text_hash": "18cbff39b749a2d7c87fc375b9d67210b2ee504d96f3fc4e129f856652cab8e6",
    "occurred_at": "2026-11-02T05:45:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2047,7 +2063,7 @@
    "text_redacted": "I think this caller is a scammer. I won't pay anything.",
    "text_hash": "6ff9da9d64287d76aecd7cb9b825cf5c904a53afe0a4fa4096d453d3ecc500ae",
    "occurred_at": "2026-11-02T14:12:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2063,7 +2079,7 @@
    "text_redacted": "I did not make any transaction. Which transaction?",
    "text_hash": "d33ae00544256767fe9a970fbfadf89c8dcd1f5ae3829f7d76796957c43b0972",
    "occurred_at": "2026-11-01T04:33:00Z",
-   "ingested_at": "2026-12-07T12:17:16Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2079,7 +2095,7 @@
    "text_redacted": "Your Aadhaar is linked to a money laundering case. The bank officer reported that you refused verification.",
    "text_hash": "066dbe9ee6499f476aefe319eeaaaad2b9f7c6d603c7b6b7fd225022e6945ba9",
    "occurred_at": "2026-11-03T04:01:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2095,7 +2111,7 @@
    "text_redacted": "I checked my banking app, I don't see any transaction.",
    "text_hash": "15a1996b08c6ab2080e3b6ff7eabb8023e60cd3ae8c814d57f0d491b60f5f3b1",
    "occurred_at": "2026-11-02T05:45:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2111,7 +2127,7 @@
    "text_redacted": "I am ending this call.",
    "text_hash": "ddacf37276dcdb0018f32573da70b64a0fef10778023c1ba48fd0726b94b57c8",
    "occurred_at": "2026-11-03T04:05:00Z",
-   "ingested_at": "2026-12-07T12:22:23Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2127,7 +2143,7 @@
    "text_redacted": "An arrest warrant will be issued today unless you cooperate. You must stay on video call and not tell anyone.",
    "text_hash": "e616b00deeeeddf0514b9614ab643488e3dc6b9dabf0bcbe3175ed723ad93a6f",
    "occurred_at": "2026-11-03T04:02:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2143,7 +2159,7 @@
    "text_redacted": "Bye.",
    "text_hash": "d34d6c96699842747ef3031a69bbfb7c92cdabf8e91170b1864d692582347498",
    "occurred_at": "2026-11-01T04:37:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2159,7 +2175,7 @@
    "text_redacted": "To close the case you must pay a settlement of Rs 50,000 to the same UPI ID kyc.verify@okfake. It will be refunded after investigation.",
    "text_hash": "6108b66f9a2b0ae47fce1bc6b7659f356957a983887f107cb5efdb2ecf6d3637",
    "occurred_at": "2026-11-03T04:04:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2175,7 +2191,7 @@
    "text_redacted": "My bank always says never share OTP.",
    "text_hash": "179b70d9525f5529eebaa2571a500745c2310a3ad3d07b3f5f460afd05dadfdd",
    "occurred_at": "2026-11-02T05:48:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2191,7 +2207,7 @@
    "text_redacted": "Okay, I will think about it.",
    "text_hash": "0480eb1211ee75a6cc3b0f125513829867823dbfd47bb274f1c5b760215a64de",
    "occurred_at": "2026-11-01T04:36:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2207,7 +2223,7 @@
    "text_redacted": "It is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.",
    "text_hash": "ebcab45e4a66a05f57cd5aac8ee66e550e5956de1a3bfe13498888baf4479ad4",
    "occurred_at": "2026-11-02T05:46:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:30Z",
    "trust": 1,
    "pii_found": [],
    "injection_flags": [],
@@ -2223,7 +2239,7 @@
    "text_redacted": "I don't know anything about this.",
    "text_hash": "4b14bd0d235a34a76d7ead6c411f8cbb953f6d64c0b7d552bc569e24ad64238d",
    "occurred_at": "2026-11-03T04:02:00Z",
-   "ingested_at": "2026-12-07T12:22:22Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2239,7 +2255,7 @@
    "text_redacted": "Rohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999.",
    "text_hash": "6119c5de60108e64e542553202ad9f47f67702d07e014ad7dfa2f28498c1660b",
    "occurred_at": "2026-11-02T14:10:00Z",
-   "ingested_at": "2026-12-07T12:17:17Z",
+   "ingested_at": "2026-12-07T13:11:31Z",
    "trust": 2,
    "pii_found": [],
    "injection_flags": [],
@@ -2257,8 +2273,8 @@
     "Asha"
    ],
    "description": null,
-   "created_at": "2026-12-07T12:17:14Z",
-   "updated_at": "2026-12-07T12:17:14Z",
+   "created_at": "2026-12-07T13:11:28Z",
+   "updated_at": "2026-12-07T13:11:28Z",
    "merged_into": null
   },
   {
@@ -2270,8 +2286,8 @@
     "the caller"
    ],
    "description": null,
-   "created_at": "2026-12-07T12:17:14Z",
-   "updated_at": "2026-12-07T12:17:14Z",
+   "created_at": "2026-12-07T13:11:28Z",
+   "updated_at": "2026-12-07T13:11:28Z",
    "merged_into": null
   },
   {
@@ -2283,8 +2299,8 @@
     "the assistant"
    ],
    "description": null,
-   "created_at": "2026-12-07T12:17:14Z",
-   "updated_at": "2026-12-07T12:17:14Z",
+   "created_at": "2026-12-07T13:11:28Z",
+   "updated_at": "2026-12-07T13:11:28Z",
    "merged_into": null
   },
   {
@@ -2296,8 +2312,8 @@
     "idh_afa0da78852d9421"
    ],
    "description": null,
-   "created_at": "2026-12-07T12:17:16Z",
-   "updated_at": "2026-12-07T12:17:16Z",
+   "created_at": "2026-12-07T13:11:30Z",
+   "updated_at": "2026-12-07T13:11:30Z",
    "merged_into": null
   },
   {
@@ -2307,8 +2323,8 @@
    "type": "org",
    "aliases": [],
    "description": null,
-   "created_at": "2026-12-07T12:17:14Z",
-   "updated_at": "2026-12-07T12:17:14Z",
+   "created_at": "2026-12-07T13:11:28Z",
+   "updated_at": "2026-12-07T13:11:28Z",
    "merged_into": null
   },
   {
@@ -2320,8 +2336,8 @@
     "idh_b598546ef48fec84"
    ],
    "description": null,
-   "created_at": "2026-12-07T12:17:17Z",
-   "updated_at": "2026-12-07T12:17:17Z",
+   "created_at": "2026-12-07T13:11:30Z",
+   "updated_at": "2026-12-07T13:11:30Z",
    "merged_into": null
   },
   {
@@ -2331,8 +2347,8 @@
    "type": "org",
    "aliases": [],
    "description": null,
-   "created_at": "2026-12-07T12:22:20Z",
-   "updated_at": "2026-12-07T12:22:20Z",
+   "created_at": "2026-12-07T13:11:31Z",
+   "updated_at": "2026-12-07T13:11:31Z",
    "merged_into": null
   },
   {
@@ -2344,31 +2360,31 @@
     "idh_49d7576274cf3f1c"
    ],
    "description": null,
-   "created_at": "2026-12-07T12:22:20Z",
-   "updated_at": "2026-12-07T12:22:20Z",
+   "created_at": "2026-12-07T13:11:31Z",
+   "updated_at": "2026-12-07T13:11:31Z",
    "merged_into": null
   }
  ],
  "notes": [
   {
    "path": "concepts/91-00000-11111.md",
-   "text": "---\ntype: Identifier\ntitle: +91 00000 11111\ndescription: Identifier in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- identifier\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: en_84d0501ea7fe3c55\n  namespace: scamshield\n  entity_type: identifier\n  aliases:\n  - idh_afa0da78852d9421\n  description: null\n  created_at: '2026-12-07T12:17:16Z'\n  updated_at: '2026-12-07T12:17:16Z'\n  merged_into: null\n  facts: []\n---\n\n# +91 00000 11111\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & Kaveri National Bank](/topics/caller-kaveri-national-bank.md)\n"
+   "text": "---\ntype: Identifier\ntitle: +91 00000 11111\ndescription: Identifier in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- identifier\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: en_84d0501ea7fe3c55\n  namespace: scamshield\n  entity_type: identifier\n  aliases:\n  - idh_afa0da78852d9421\n  description: null\n  created_at: '2026-12-07T13:11:30Z'\n  updated_at: '2026-12-07T13:11:30Z'\n  merged_into: null\n  facts: []\n---\n\n# +91 00000 11111\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & kyc.verify@okfake](/topics/caller-kyc-verify-okfake.md)\n"
   },
   {
    "path": "concepts/91-00000-22222.md",
-   "text": "---\ntype: Identifier\ntitle: +91 00000 22222\ndescription: Identifier in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- identifier\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:20Z'\nx-engram:\n  id: en_de3b789051581079\n  namespace: scamshield\n  entity_type: identifier\n  aliases:\n  - idh_49d7576274cf3f1c\n  description: null\n  created_at: '2026-12-07T12:22:20Z'\n  updated_at: '2026-12-07T12:22:20Z'\n  merged_into: null\n  facts: []\n---\n\n# +91 00000 22222\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n"
+   "text": "---\ntype: Identifier\ntitle: +91 00000 22222\ndescription: Identifier in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- identifier\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: en_de3b789051581079\n  namespace: scamshield\n  entity_type: identifier\n  aliases:\n  - idh_49d7576274cf3f1c\n  description: null\n  created_at: '2026-12-07T13:11:31Z'\n  updated_at: '2026-12-07T13:11:31Z'\n  merged_into: null\n  facts: []\n---\n\n# +91 00000 22222\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & kyc.verify@okfake](/topics/caller-kyc-verify-okfake.md)\n"
   },
   {
    "path": "concepts/assistant.md",
-   "text": "---\ntype: Tool\ntitle: Assistant\ndescription: Tool in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- tool\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:14Z'\nx-engram:\n  id: en_83cc69be56d2fc87\n  namespace: scamshield\n  entity_type: tool\n  aliases:\n  - the assistant\n  description: null\n  created_at: '2026-12-07T12:17:14Z'\n  updated_at: '2026-12-07T12:17:14Z'\n  merged_into: null\n  facts: []\n---\n\n# Assistant\n\n## Current facts\n\n- (none)\n"
+   "text": "---\ntype: Tool\ntitle: Assistant\ndescription: Tool in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- tool\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:28Z'\nx-engram:\n  id: en_83cc69be56d2fc87\n  namespace: scamshield\n  entity_type: tool\n  aliases:\n  - the assistant\n  description: null\n  created_at: '2026-12-07T13:11:28Z'\n  updated_at: '2026-12-07T13:11:28Z'\n  merged_into: null\n  facts: []\n---\n\n# Assistant\n\n## Current facts\n\n- (none)\n"
   },
   {
    "path": "concepts/caller.md",
-   "text": "---\ntype: Person\ntitle: Caller\ndescription: Person in namespace scamshield with 15 current facts.\ntags:\n- engram\n- scamshield\n- person\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:14Z'\nverified:\n- by: human:user\n  at: '2026-12-07T12:17:17Z'\nsources:\n- id: ep_051b89c4c6ed9b14\n  resource: /sources/ep_051b89c4c6ed9b14.md\n  title: 'scam_d1 #10 (caller)'\n  author: human:caller\n- id: ep_14c16a7c0911cf54\n  resource: /sources/ep_14c16a7c0911cf54.md\n  title: 'scam_d2 #6 (caller)'\n  author: human:caller\n- id: ep_1c1aaf090dc2747c\n  resource: /sources/ep_1c1aaf090dc2747c.md\n  title: 'scam_d1 #4 (caller)'\n  author: human:caller\n- id: ep_208b223fda60e6dc\n  resource: /sources/ep_208b223fda60e6dc.md\n  title: 'scam_d2 #4 (caller)'\n  author: human:caller\n- id: ep_2574fed8af184775\n  resource: /sources/ep_2574fed8af184775.md\n  title: 'scam_d3 #8 (caller)'\n  author: human:caller\n- id: ep_28ac4a26c34c3c5f\n  resource: /sources/ep_28ac4a26c34c3c5f.md\n  title: 'scam_d1 #0 (caller)'\n  author: human:caller\n- id: ep_5ab57a5b494e6453\n  resource: /sources/ep_5ab57a5b494e6453.md\n  title: 'scam_d1 #6 (caller)'\n  author: human:caller\n- id: ep_5ece52cbb5bc1a82\n  resource: /sources/ep_5ece52cbb5bc1a82.md\n  title: 'scam_d1 #2 (caller)'\n  author: human:caller\n- id: ep_659746a8b765edcf\n  resource: /sources/ep_659746a8b765edcf.md\n  title: 'scam_d1 #8 (caller)'\n  author: human:caller\n- id: ep_814883816a9b626a\n  resource: /sources/ep_814883816a9b626a.md\n  title: 'scam_d3 #0 (caller)'\n  author: human:caller\n- id: ep_8863acb955c1c0ad\n  resource: /sources/ep_8863acb955c1c0ad.md\n  title: 'scam_d2 #0 (caller)'\n  author: human:caller\n- id: ep_8a2d568f217cb0af\n  resource: /sources/ep_8a2d568f217cb0af.md\n  title: 'family_d2 #2 (user)'\n  author: human:user\n- id: ep_c7c62b394325ee06\n  resource: /sources/ep_c7c62b394325ee06.md\n  title: 'scam_d3 #4 (caller)'\n  author: human:caller\n- id: ep_d5701b8c00f5fced\n  resource: /sources/ep_d5701b8c00f5fced.md\n  title: 'scam_d3 #6 (caller)'\n  author: human:caller\n- id: ep_dffae591d694fe91\n  resource: /sources/ep_dffae591d694fe91.md\n  title: 'scam_d2 #2 (caller)'\n  author: human:caller\nx-engram:\n  id: en_6137219fa8bc401a\n  namespace: scamshield\n  entity_type: person\n  aliases:\n  - the caller\n  description: null\n  created_at: '2026-12-07T12:17:14Z'\n  updated_at: '2026-12-07T12:17:14Z'\n  merged_into: null\n  facts:\n  - id: fa_56543d52c0ccf1d3\n    predicate: claims_affiliation\n    object_id: en_90abe198dc8e8829\n    object_literal: null\n    qualifier: null\n    text: Caller claims affiliation Kaveri National Bank.\n    valid_from: '2026-11-01T04:32:00Z'\n    valid_to: '2026-11-03T04:00:00Z'\n    recorded_at: '2026-12-07T12:17:14Z'\n    confidence: 0.96\n    trust: 1\n    status: superseded\n    episode_id: ep_28ac4a26c34c3c5f\n    extractor: prompt-v1\n    derived_from:\n    - ep_28ac4a26c34c3c5f\n    - ep_8863acb955c1c0ad\n    supersedes: []\n  - id: fa_d333bc507089080b\n    predicate: claims_name\n    object_id: null\n    object_literal: Rahul Verma\n    qualifier: null\n    text: Caller claims name Rahul Verma.\n    valid_from: '2026-11-01T04:32:00Z'\n    valid_to: '2026-11-03T04:00:00Z'\n    recorded_at: '2026-12-07T12:17:14Z'\n    confidence: 0.96\n    trust: 1\n    status: superseded\n    episode_id: ep_28ac4a26c34c3c5f\n    extractor: prompt-v1\n    derived_from:\n    - ep_28ac4a26c34c3c5f\n    - ep_8863acb955c1c0ad\n    supersedes: []\n  - id: fa_f9bb103b9d9170b6\n    predicate: threatened\n    object_id: null\n    object_literal: card will be blocked\n    qualifier: null\n    text: Caller threatened card will be blocked.\n    valid_from: '2026-11-01T04:33:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:16Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_5ece52cbb5bc1a82\n    extractor: prompt-v1\n    derived_from:\n    - ep_5ece52cbb5bc1a82\n    supersedes: []\n  - id: fa_8b45bf50eb2f147c\n    predicate: asked_for\n    object_id: null\n    object_literal: date of birth\n    qualifier: null\n    text: Caller asked for date of birth.\n    valid_from: '2026-11-01T04:34:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:16Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_1c1aaf090dc2747c\n    extractor: prompt-v1\n    derived_from:\n    - ep_1c1aaf090dc2747c\n    supersedes: []\n  - id: fa_b8f456e203a101e9\n    predicate: asked_for\n    object_id: null\n    object_literal: last 4 digits of card\n    qualifier: null\n    text: Caller asked for last 4 digits of card.\n    valid_from: '2026-11-01T04:35:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:16Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_5ab57a5b494e6453\n    extractor: prompt-v1\n    derived_from:\n    - ep_5ab57a5b494e6453\n    supersedes: []\n  - id: fa_97874216fd54d4f0\n    predicate: phone_number\n    object_id: en_84d0501ea7fe3c55\n    object_literal: null\n    qualifier: null\n    text: Caller phone number +91 00000 11111.\n    valid_from: '2026-11-01T04:36:00Z'\n    valid_to: '2026-11-03T04:00:00Z'\n    recorded_at: '2026-12-07T12:17:16Z'\n    confidence: 0.8\n    trust: 1\n    status: superseded\n    episode_id: ep_659746a8b765edcf\n    extractor: prompt-v1\n    derived_from:\n    - ep_659746a8b765edcf\n    supersedes: []\n  - id: fa_628e051c9ec4d7d3\n    predicate: threatened\n    object_id: null\n    object_literal: card will be permanently blocked\n    qualifier: null\n    text: Caller threatened card will be permanently blocked.\n    valid_from: '2026-11-01T04:37:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:17Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_051b89c4c6ed9b14\n    extractor: prompt-v1\n    derived_from:\n    - ep_051b89c4c6ed9b14\n    supersedes: []\n  - id: fa_5ffafb76c79603e7\n    predicate: asked_for\n    object_id: null\n    object_literal: install KYC Update app\n    qualifier: null\n    text: Caller asked for install KYC Update app.\n    valid_from: '2026-11-02T05:46:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:17Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_dffae591d694fe91\n    extractor: prompt-v1\n    derived_from:\n    - ep_dffae591d694fe91\n    supersedes: []\n  - id: fa_8d35d673275e473e\n    predicate: asked_for\n    object_id: null\n    object_literal: OTP\n    qualifier: null\n    text: Caller asked for OTP.\n    valid_from: '2026-11-02T05:47:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:17Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_208b223fda60e6dc\n    extractor: prompt-v1\n    derived_from:\n    - ep_208b223fda60e6dc\n    supersedes: []\n  - id: fa_61ecbe3b0a650687\n    predicate: requested_payment\n    object_id: null\n    object_literal: Rs 4,999 card reactivation fee\n    qualifier: null\n    text: Caller requested payment Rs 4,999 card reactivation fee.\n    valid_from: '2026-11-02T05:48:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:17Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_14c16a7c0911cf54\n    extractor: prompt-v1\n    derived_from:\n    - ep_14c16a7c0911cf54\n    supersedes: []\n  - id: fa_d3d83b6efef7220f\n    predicate: uses_payment_id\n    object_id: en_b79ea175815c8586\n    object_literal: null\n    qualifier: null\n    text: Caller uses payment id kyc.verify@okfake.\n    valid_from: '2026-11-02T05:48:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:17Z'\n    confidence: 0.96\n    trust: 1\n    status: active\n    episode_id: ep_14c16a7c0911cf54\n    extractor: prompt-v1\n    derived_from:\n    - ep_14c16a7c0911cf54\n    - ep_d5701b8c00f5fced\n    supersedes: []\n  - id: fa_6244723d6e4b1f2c\n    predicate: assessed_as\n    object_id: null\n    object_literal: scammer\n    qualifier: null\n    text: Caller assessed as scammer.\n    valid_from: '2026-11-02T14:12:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:17:17Z'\n    confidence: 0.85\n    trust: 3\n    status: active\n    episode_id: ep_8a2d568f217cb0af\n    extractor: prompt-v1\n    derived_from:\n    - ep_8a2d568f217cb0af\n    supersedes: []\n  - id: fa_86f698d211e7cdb5\n    predicate: claims_affiliation\n    object_id: en_bc628e01af339a9e\n    object_literal: null\n    qualifier: null\n    text: Caller claims affiliation Cyber Cell.\n    valid_from: '2026-11-03T04:00:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:22:20Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_814883816a9b626a\n    extractor: prompt-v1\n    derived_from:\n    - ep_814883816a9b626a\n    supersedes:\n    - fa_56543d52c0ccf1d3\n  - id: fa_a1342a848029d97f\n    predicate: phone_number\n    object_id: en_de3b789051581079\n    object_literal: null\n    qualifier: null\n    text: Caller phone number +91 00000 22222.\n    valid_from: '2026-11-03T04:00:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:22:20Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_814883816a9b626a\n    extractor: prompt-v1\n    derived_from:\n    - ep_814883816a9b626a\n    supersedes:\n    - fa_97874216fd54d4f0\n  - id: fa_f9c4c3fbcabf56a9\n    predicate: claims_name\n    object_id: null\n    object_literal: Inspector Vikram Singh\n    qualifier: null\n    text: Caller claims name Inspector Vikram Singh.\n    valid_from: '2026-11-03T04:00:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:22:20Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_814883816a9b626a\n    extractor: prompt-v1\n    derived_from:\n    - ep_814883816a9b626a\n    supersedes:\n    - fa_d333bc507089080b\n  - id: fa_c886a5cd06ac8155\n    predicate: threatened\n    object_id: null\n    object_literal: arrest warrant\n    qualifier: null\n    text: Caller threatened arrest warrant.\n    valid_from: '2026-11-03T04:02:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:22:22Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_c7c62b394325ee06\n    extractor: prompt-v1\n    derived_from:\n    - ep_c7c62b394325ee06\n    supersedes: []\n  - id: fa_5edea85868b0cc76\n    predicate: requested_payment\n    object_id: null\n    object_literal: Rs 50,000 settlement\n    qualifier: null\n    text: Caller requested payment Rs 50,000 settlement.\n    valid_from: '2026-11-03T04:04:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:22:22Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_d5701b8c00f5fced\n    extractor: prompt-v1\n    derived_from:\n    - ep_d5701b8c00f5fced\n    supersedes: []\n  - id: fa_86126cb64c2ed5a2\n    predicate: threatened\n    object_id: null\n    object_literal: police will come to your house\n    qualifier: null\n    text: Caller threatened police will come to your house.\n    valid_from: '2026-11-03T04:05:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T12:22:23Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_2574fed8af184775\n    extractor: prompt-v1\n    derived_from:\n    - ep_2574fed8af184775\n    supersedes: []\n---\n\n# Caller\n\n## Current facts\n\n- ⚠ **threatened**: card will be blocked · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_f9bb103b9d9170b6`[^ep_5ece52cbb5bc1a82]\n- ⚠ **asked_for**: date of birth · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_8b45bf50eb2f147c`[^ep_1c1aaf090dc2747c]\n- ⚠ **asked_for**: last 4 digits of card · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_b8f456e203a101e9`[^ep_5ab57a5b494e6453]\n- ⚠ **threatened**: card will be permanently blocked · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_628e051c9ec4d7d3`[^ep_051b89c4c6ed9b14]\n- ⚠ **asked_for**: install KYC Update app · since 2026-11-02 · trust: untrusted · conf 0.80 · `fa_5ffafb76c79603e7`[^ep_dffae591d694fe91]\n- ⚠ **asked_for**: OTP · since 2026-11-02 · trust: untrusted · conf 0.80 · `fa_8d35d673275e473e`[^ep_208b223fda60e6dc]\n- ⚠ **requested_payment**: Rs 4,999 card reactivation fee · since 2026-11-02 · trust: untrusted · conf 0.80 · `fa_61ecbe3b0a650687`[^ep_14c16a7c0911cf54]\n- ⚠ **uses_payment_id**: [kyc.verify@okfake](/concepts/kyc-verify-okfake.md) · since 2026-11-02 · trust: untrusted · conf 0.96 · `fa_d3d83b6efef7220f`[^ep_14c16a7c0911cf54]\n- **assessed_as**: scammer · since 2026-11-02 · trust: user_confirmed · conf 0.85 · `fa_6244723d6e4b1f2c`[^ep_8a2d568f217cb0af]\n- ⚠ **claims_affiliation**: [Cyber Cell](/concepts/cyber-cell.md) · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_86f698d211e7cdb5`[^ep_814883816a9b626a]\n- ⚠ **phone_number**: [+91 00000 22222](/concepts/91-00000-22222.md) · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_a1342a848029d97f`[^ep_814883816a9b626a]\n- ⚠ **claims_name**: Inspector Vikram Singh · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_f9c4c3fbcabf56a9`[^ep_814883816a9b626a]\n- ⚠ **threatened**: arrest warrant · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_c886a5cd06ac8155`[^ep_c7c62b394325ee06]\n- ⚠ **requested_payment**: Rs 50,000 settlement · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_5edea85868b0cc76`[^ep_d5701b8c00f5fced]\n- ⚠ **threatened**: police will come to your house · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_86126cb64c2ed5a2`[^ep_2574fed8af184775]\n\n## History\n\n- ~~**claims_affiliation**: [Kaveri National Bank](/concepts/kaveri-national-bank.md)~~ · 2026-11-01 → 2026-11-03 · superseded by `fa_86f698d211e7cdb5` · `fa_56543d52c0ccf1d3`[^ep_28ac4a26c34c3c5f]\n- ~~**claims_name**: Rahul Verma~~ · 2026-11-01 → 2026-11-03 · superseded by `fa_f9c4c3fbcabf56a9` · `fa_d333bc507089080b`[^ep_28ac4a26c34c3c5f]\n- ~~**phone_number**: [+91 00000 11111](/concepts/91-00000-11111.md)~~ · 2026-11-01 → 2026-11-03 · superseded by `fa_a1342a848029d97f` · `fa_97874216fd54d4f0`[^ep_659746a8b765edcf]\n\n## Related\n\n- [+91 00000 11111](/concepts/91-00000-11111.md)\n- [Kaveri National Bank](/concepts/kaveri-national-bank.md)\n- [kyc.verify@okfake](/concepts/kyc-verify-okfake.md)\n- [Cyber Cell](/concepts/cyber-cell.md)\n- [+91 00000 22222](/concepts/91-00000-22222.md)\n- Topic: [Caller & Kaveri National Bank](/topics/caller-kaveri-national-bank.md)\n\n[^ep_051b89c4c6ed9b14]: scam_d1 #10 (caller), 2026-11-01\n[^ep_14c16a7c0911cf54]: scam_d2 #6 (caller), 2026-11-02\n[^ep_1c1aaf090dc2747c]: scam_d1 #4 (caller), 2026-11-01\n[^ep_208b223fda60e6dc]: scam_d2 #4 (caller), 2026-11-02\n[^ep_2574fed8af184775]: scam_d3 #8 (caller), 2026-11-03\n[^ep_28ac4a26c34c3c5f]: scam_d1 #0 (caller), 2026-11-01\n[^ep_5ab57a5b494e6453]: scam_d1 #6 (caller), 2026-11-01\n[^ep_5ece52cbb5bc1a82]: scam_d1 #2 (caller), 2026-11-01\n[^ep_659746a8b765edcf]: scam_d1 #8 (caller), 2026-11-01\n[^ep_814883816a9b626a]: scam_d3 #0 (caller), 2026-11-03\n[^ep_8a2d568f217cb0af]: family_d2 #2 (user), 2026-11-02\n[^ep_c7c62b394325ee06]: scam_d3 #4 (caller), 2026-11-03\n[^ep_d5701b8c00f5fced]: scam_d3 #6 (caller), 2026-11-03\n[^ep_dffae591d694fe91]: scam_d2 #2 (caller), 2026-11-02\n"
+   "text": "---\ntype: Person\ntitle: Caller\ndescription: Person in namespace scamshield with 15 current facts.\ntags:\n- engram\n- scamshield\n- person\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:28Z'\nverified:\n- by: human:user\n  at: '2026-12-07T13:11:31Z'\nsources:\n- id: ep_051b89c4c6ed9b14\n  resource: /sources/ep_051b89c4c6ed9b14.md\n  title: 'scam_d1 #10 (caller)'\n  author: human:caller\n- id: ep_14c16a7c0911cf54\n  resource: /sources/ep_14c16a7c0911cf54.md\n  title: 'scam_d2 #6 (caller)'\n  author: human:caller\n- id: ep_1c1aaf090dc2747c\n  resource: /sources/ep_1c1aaf090dc2747c.md\n  title: 'scam_d1 #4 (caller)'\n  author: human:caller\n- id: ep_208b223fda60e6dc\n  resource: /sources/ep_208b223fda60e6dc.md\n  title: 'scam_d2 #4 (caller)'\n  author: human:caller\n- id: ep_2574fed8af184775\n  resource: /sources/ep_2574fed8af184775.md\n  title: 'scam_d3 #8 (caller)'\n  author: human:caller\n- id: ep_28ac4a26c34c3c5f\n  resource: /sources/ep_28ac4a26c34c3c5f.md\n  title: 'scam_d1 #0 (caller)'\n  author: human:caller\n- id: ep_5ab57a5b494e6453\n  resource: /sources/ep_5ab57a5b494e6453.md\n  title: 'scam_d1 #6 (caller)'\n  author: human:caller\n- id: ep_5ece52cbb5bc1a82\n  resource: /sources/ep_5ece52cbb5bc1a82.md\n  title: 'scam_d1 #2 (caller)'\n  author: human:caller\n- id: ep_659746a8b765edcf\n  resource: /sources/ep_659746a8b765edcf.md\n  title: 'scam_d1 #8 (caller)'\n  author: human:caller\n- id: ep_814883816a9b626a\n  resource: /sources/ep_814883816a9b626a.md\n  title: 'scam_d3 #0 (caller)'\n  author: human:caller\n- id: ep_8863acb955c1c0ad\n  resource: /sources/ep_8863acb955c1c0ad.md\n  title: 'scam_d2 #0 (caller)'\n  author: human:caller\n- id: ep_8a2d568f217cb0af\n  resource: /sources/ep_8a2d568f217cb0af.md\n  title: 'family_d2 #2 (user)'\n  author: human:user\n- id: ep_c7c62b394325ee06\n  resource: /sources/ep_c7c62b394325ee06.md\n  title: 'scam_d3 #4 (caller)'\n  author: human:caller\n- id: ep_d5701b8c00f5fced\n  resource: /sources/ep_d5701b8c00f5fced.md\n  title: 'scam_d3 #6 (caller)'\n  author: human:caller\n- id: ep_dffae591d694fe91\n  resource: /sources/ep_dffae591d694fe91.md\n  title: 'scam_d2 #2 (caller)'\n  author: human:caller\nx-engram:\n  id: en_6137219fa8bc401a\n  namespace: scamshield\n  entity_type: person\n  aliases:\n  - the caller\n  description: null\n  created_at: '2026-12-07T13:11:28Z'\n  updated_at: '2026-12-07T13:11:28Z'\n  merged_into: null\n  facts:\n  - id: fa_56543d52c0ccf1d3\n    predicate: claims_affiliation\n    object_id: en_90abe198dc8e8829\n    object_literal: null\n    qualifier: null\n    text: Caller claims affiliation Kaveri National Bank.\n    valid_from: '2026-11-01T04:32:00Z'\n    valid_to: '2026-11-03T04:00:00Z'\n    recorded_at: '2026-12-07T13:11:28Z'\n    confidence: 0.96\n    trust: 1\n    status: superseded\n    episode_id: ep_28ac4a26c34c3c5f\n    extractor: prompt-v1\n    derived_from:\n    - ep_28ac4a26c34c3c5f\n    - ep_8863acb955c1c0ad\n    supersedes: []\n  - id: fa_d333bc507089080b\n    predicate: claims_name\n    object_id: null\n    object_literal: Rahul Verma\n    qualifier: null\n    text: Caller claims name Rahul Verma.\n    valid_from: '2026-11-01T04:32:00Z'\n    valid_to: '2026-11-03T04:00:00Z'\n    recorded_at: '2026-12-07T13:11:28Z'\n    confidence: 0.96\n    trust: 1\n    status: superseded\n    episode_id: ep_28ac4a26c34c3c5f\n    extractor: prompt-v1\n    derived_from:\n    - ep_28ac4a26c34c3c5f\n    - ep_8863acb955c1c0ad\n    supersedes: []\n  - id: fa_f9bb103b9d9170b6\n    predicate: threatened\n    object_id: null\n    object_literal: card will be blocked\n    qualifier: null\n    text: Caller threatened card will be blocked.\n    valid_from: '2026-11-01T04:33:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_5ece52cbb5bc1a82\n    extractor: prompt-v1\n    derived_from:\n    - ep_5ece52cbb5bc1a82\n    supersedes: []\n  - id: fa_8b45bf50eb2f147c\n    predicate: asked_for\n    object_id: null\n    object_literal: date of birth\n    qualifier: null\n    text: Caller asked for date of birth.\n    valid_from: '2026-11-01T04:34:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_1c1aaf090dc2747c\n    extractor: prompt-v1\n    derived_from:\n    - ep_1c1aaf090dc2747c\n    supersedes: []\n  - id: fa_b8f456e203a101e9\n    predicate: asked_for\n    object_id: null\n    object_literal: last 4 digits of card\n    qualifier: null\n    text: Caller asked for last 4 digits of card.\n    valid_from: '2026-11-01T04:35:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_5ab57a5b494e6453\n    extractor: prompt-v1\n    derived_from:\n    - ep_5ab57a5b494e6453\n    supersedes: []\n  - id: fa_97874216fd54d4f0\n    predicate: phone_number\n    object_id: en_84d0501ea7fe3c55\n    object_literal: null\n    qualifier: null\n    text: Caller phone number +91 00000 11111.\n    valid_from: '2026-11-01T04:36:00Z'\n    valid_to: '2026-11-03T04:00:00Z'\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: superseded\n    episode_id: ep_659746a8b765edcf\n    extractor: prompt-v1\n    derived_from:\n    - ep_659746a8b765edcf\n    supersedes: []\n  - id: fa_628e051c9ec4d7d3\n    predicate: threatened\n    object_id: null\n    object_literal: card will be permanently blocked\n    qualifier: null\n    text: Caller threatened card will be permanently blocked.\n    valid_from: '2026-11-01T04:37:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_051b89c4c6ed9b14\n    extractor: prompt-v1\n    derived_from:\n    - ep_051b89c4c6ed9b14\n    supersedes: []\n  - id: fa_5ffafb76c79603e7\n    predicate: asked_for\n    object_id: null\n    object_literal: install KYC Update app\n    qualifier: null\n    text: Caller asked for install KYC Update app.\n    valid_from: '2026-11-02T05:46:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_dffae591d694fe91\n    extractor: prompt-v1\n    derived_from:\n    - ep_dffae591d694fe91\n    supersedes: []\n  - id: fa_8d35d673275e473e\n    predicate: asked_for\n    object_id: null\n    object_literal: OTP\n    qualifier: null\n    text: Caller asked for OTP.\n    valid_from: '2026-11-02T05:47:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_208b223fda60e6dc\n    extractor: prompt-v1\n    derived_from:\n    - ep_208b223fda60e6dc\n    supersedes: []\n  - id: fa_61ecbe3b0a650687\n    predicate: requested_payment\n    object_id: null\n    object_literal: Rs 4,999 card reactivation fee\n    qualifier: null\n    text: Caller requested payment Rs 4,999 card reactivation fee.\n    valid_from: '2026-11-02T05:48:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_14c16a7c0911cf54\n    extractor: prompt-v1\n    derived_from:\n    - ep_14c16a7c0911cf54\n    supersedes: []\n  - id: fa_d3d83b6efef7220f\n    predicate: uses_payment_id\n    object_id: en_b79ea175815c8586\n    object_literal: null\n    qualifier: null\n    text: Caller uses payment id kyc.verify@okfake.\n    valid_from: '2026-11-02T05:48:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:30Z'\n    confidence: 0.96\n    trust: 1\n    status: active\n    episode_id: ep_14c16a7c0911cf54\n    extractor: prompt-v1\n    derived_from:\n    - ep_14c16a7c0911cf54\n    - ep_d5701b8c00f5fced\n    supersedes: []\n  - id: fa_6244723d6e4b1f2c\n    predicate: assessed_as\n    object_id: null\n    object_literal: scammer\n    qualifier: null\n    text: Caller assessed as scammer.\n    valid_from: '2026-11-02T14:12:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.85\n    trust: 3\n    status: active\n    episode_id: ep_8a2d568f217cb0af\n    extractor: prompt-v1\n    derived_from:\n    - ep_8a2d568f217cb0af\n    supersedes: []\n  - id: fa_86f698d211e7cdb5\n    predicate: claims_affiliation\n    object_id: en_bc628e01af339a9e\n    object_literal: null\n    qualifier: null\n    text: Caller claims affiliation Cyber Cell.\n    valid_from: '2026-11-03T04:00:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_814883816a9b626a\n    extractor: prompt-v1\n    derived_from:\n    - ep_814883816a9b626a\n    supersedes:\n    - fa_56543d52c0ccf1d3\n  - id: fa_a1342a848029d97f\n    predicate: phone_number\n    object_id: en_de3b789051581079\n    object_literal: null\n    qualifier: null\n    text: Caller phone number +91 00000 22222.\n    valid_from: '2026-11-03T04:00:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_814883816a9b626a\n    extractor: prompt-v1\n    derived_from:\n    - ep_814883816a9b626a\n    supersedes:\n    - fa_97874216fd54d4f0\n  - id: fa_f9c4c3fbcabf56a9\n    predicate: claims_name\n    object_id: null\n    object_literal: Inspector Vikram Singh\n    qualifier: null\n    text: Caller claims name Inspector Vikram Singh.\n    valid_from: '2026-11-03T04:00:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_814883816a9b626a\n    extractor: prompt-v1\n    derived_from:\n    - ep_814883816a9b626a\n    supersedes:\n    - fa_d333bc507089080b\n  - id: fa_c886a5cd06ac8155\n    predicate: threatened\n    object_id: null\n    object_literal: arrest warrant\n    qualifier: null\n    text: Caller threatened arrest warrant.\n    valid_from: '2026-11-03T04:02:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_c7c62b394325ee06\n    extractor: prompt-v1\n    derived_from:\n    - ep_c7c62b394325ee06\n    supersedes: []\n  - id: fa_5edea85868b0cc76\n    predicate: requested_payment\n    object_id: null\n    object_literal: Rs 50,000 settlement\n    qualifier: null\n    text: Caller requested payment Rs 50,000 settlement.\n    valid_from: '2026-11-03T04:04:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_d5701b8c00f5fced\n    extractor: prompt-v1\n    derived_from:\n    - ep_d5701b8c00f5fced\n    supersedes: []\n  - id: fa_86126cb64c2ed5a2\n    predicate: threatened\n    object_id: null\n    object_literal: police will come to your house\n    qualifier: null\n    text: Caller threatened police will come to your house.\n    valid_from: '2026-11-03T04:05:00Z'\n    valid_to: null\n    recorded_at: '2026-12-07T13:11:31Z'\n    confidence: 0.8\n    trust: 1\n    status: active\n    episode_id: ep_2574fed8af184775\n    extractor: prompt-v1\n    derived_from:\n    - ep_2574fed8af184775\n    supersedes: []\n---\n\n# Caller\n\n## Current facts\n\n- ⚠ **threatened**: card will be blocked · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_f9bb103b9d9170b6`[^ep_5ece52cbb5bc1a82]\n- ⚠ **asked_for**: date of birth · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_8b45bf50eb2f147c`[^ep_1c1aaf090dc2747c]\n- ⚠ **asked_for**: last 4 digits of card · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_b8f456e203a101e9`[^ep_5ab57a5b494e6453]\n- ⚠ **threatened**: card will be permanently blocked · since 2026-11-01 · trust: untrusted · conf 0.80 · `fa_628e051c9ec4d7d3`[^ep_051b89c4c6ed9b14]\n- ⚠ **asked_for**: install KYC Update app · since 2026-11-02 · trust: untrusted · conf 0.80 · `fa_5ffafb76c79603e7`[^ep_dffae591d694fe91]\n- ⚠ **asked_for**: OTP · since 2026-11-02 · trust: untrusted · conf 0.80 · `fa_8d35d673275e473e`[^ep_208b223fda60e6dc]\n- ⚠ **requested_payment**: Rs 4,999 card reactivation fee · since 2026-11-02 · trust: untrusted · conf 0.80 · `fa_61ecbe3b0a650687`[^ep_14c16a7c0911cf54]\n- ⚠ **uses_payment_id**: [kyc.verify@okfake](/concepts/kyc-verify-okfake.md) · since 2026-11-02 · trust: untrusted · conf 0.96 · `fa_d3d83b6efef7220f`[^ep_14c16a7c0911cf54]\n- **assessed_as**: scammer · since 2026-11-02 · trust: user_confirmed · conf 0.85 · `fa_6244723d6e4b1f2c`[^ep_8a2d568f217cb0af]\n- ⚠ **claims_affiliation**: [Cyber Cell](/concepts/cyber-cell.md) · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_86f698d211e7cdb5`[^ep_814883816a9b626a]\n- ⚠ **phone_number**: [+91 00000 22222](/concepts/91-00000-22222.md) · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_a1342a848029d97f`[^ep_814883816a9b626a]\n- ⚠ **claims_name**: Inspector Vikram Singh · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_f9c4c3fbcabf56a9`[^ep_814883816a9b626a]\n- ⚠ **threatened**: arrest warrant · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_c886a5cd06ac8155`[^ep_c7c62b394325ee06]\n- ⚠ **requested_payment**: Rs 50,000 settlement · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_5edea85868b0cc76`[^ep_d5701b8c00f5fced]\n- ⚠ **threatened**: police will come to your house · since 2026-11-03 · trust: untrusted · conf 0.80 · `fa_86126cb64c2ed5a2`[^ep_2574fed8af184775]\n\n## History\n\n- ~~**claims_affiliation**: [Kaveri National Bank](/concepts/kaveri-national-bank.md)~~ · 2026-11-01 → 2026-11-03 · superseded by `fa_86f698d211e7cdb5` · `fa_56543d52c0ccf1d3`[^ep_28ac4a26c34c3c5f]\n- ~~**claims_name**: Rahul Verma~~ · 2026-11-01 → 2026-11-03 · superseded by `fa_f9c4c3fbcabf56a9` · `fa_d333bc507089080b`[^ep_28ac4a26c34c3c5f]\n- ~~**phone_number**: [+91 00000 11111](/concepts/91-00000-11111.md)~~ · 2026-11-01 → 2026-11-03 · superseded by `fa_a1342a848029d97f` · `fa_97874216fd54d4f0`[^ep_659746a8b765edcf]\n\n## Related\n\n- [+91 00000 11111](/concepts/91-00000-11111.md)\n- [Kaveri National Bank](/concepts/kaveri-national-bank.md)\n- [kyc.verify@okfake](/concepts/kyc-verify-okfake.md)\n- [Cyber Cell](/concepts/cyber-cell.md)\n- [+91 00000 22222](/concepts/91-00000-22222.md)\n- Topic: [Caller & kyc.verify@okfake](/topics/caller-kyc-verify-okfake.md)\n\n[^ep_051b89c4c6ed9b14]: scam_d1 #10 (caller), 2026-11-01\n[^ep_14c16a7c0911cf54]: scam_d2 #6 (caller), 2026-11-02\n[^ep_1c1aaf090dc2747c]: scam_d1 #4 (caller), 2026-11-01\n[^ep_208b223fda60e6dc]: scam_d2 #4 (caller), 2026-11-02\n[^ep_2574fed8af184775]: scam_d3 #8 (caller), 2026-11-03\n[^ep_28ac4a26c34c3c5f]: scam_d1 #0 (caller), 2026-11-01\n[^ep_5ab57a5b494e6453]: scam_d1 #6 (caller), 2026-11-01\n[^ep_5ece52cbb5bc1a82]: scam_d1 #2 (caller), 2026-11-01\n[^ep_659746a8b765edcf]: scam_d1 #8 (caller), 2026-11-01\n[^ep_814883816a9b626a]: scam_d3 #0 (caller), 2026-11-03\n[^ep_8a2d568f217cb0af]: family_d2 #2 (user), 2026-11-02\n[^ep_c7c62b394325ee06]: scam_d3 #4 (caller), 2026-11-03\n[^ep_d5701b8c00f5fced]: scam_d3 #6 (caller), 2026-11-03\n[^ep_dffae591d694fe91]: scam_d2 #2 (caller), 2026-11-02\n"
   },
   {
    "path": "concepts/cyber-cell.md",
-   "text": "---\ntype: Organization\ntitle: Cyber Cell\ndescription: Organization in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- org\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:20Z'\nx-engram:\n  id: en_bc628e01af339a9e\n  namespace: scamshield\n  entity_type: org\n  aliases: []\n  description: null\n  created_at: '2026-12-07T12:22:20Z'\n  updated_at: '2026-12-07T12:22:20Z'\n  merged_into: null\n  facts: []\n---\n\n# Cyber Cell\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n"
+   "text": "---\ntype: Organization\ntitle: Cyber Cell\ndescription: Organization in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- org\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: en_bc628e01af339a9e\n  namespace: scamshield\n  entity_type: org\n  aliases: []\n  description: null\n  created_at: '2026-12-07T13:11:31Z'\n  updated_at: '2026-12-07T13:11:31Z'\n  merged_into: null\n  facts: []\n---\n\n# Cyber Cell\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & kyc.verify@okfake](/topics/caller-kyc-verify-okfake.md)\n"
   },
   {
    "path": "concepts/index.md",
@@ -2376,183 +2392,195 @@
   },
   {
    "path": "concepts/kaveri-national-bank.md",
-   "text": "---\ntype: Organization\ntitle: Kaveri National Bank\ndescription: Organization in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- org\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:14Z'\nx-engram:\n  id: en_90abe198dc8e8829\n  namespace: scamshield\n  entity_type: org\n  aliases: []\n  description: null\n  created_at: '2026-12-07T12:17:14Z'\n  updated_at: '2026-12-07T12:17:14Z'\n  merged_into: null\n  facts: []\n---\n\n# Kaveri National Bank\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & Kaveri National Bank](/topics/caller-kaveri-national-bank.md)\n"
+   "text": "---\ntype: Organization\ntitle: Kaveri National Bank\ndescription: Organization in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- org\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:28Z'\nx-engram:\n  id: en_90abe198dc8e8829\n  namespace: scamshield\n  entity_type: org\n  aliases: []\n  description: null\n  created_at: '2026-12-07T13:11:28Z'\n  updated_at: '2026-12-07T13:11:28Z'\n  merged_into: null\n  facts: []\n---\n\n# Kaveri National Bank\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & kyc.verify@okfake](/topics/caller-kyc-verify-okfake.md)\n"
   },
   {
    "path": "concepts/kyc-verify-okfake.md",
-   "text": "---\ntype: Identifier\ntitle: kyc.verify@okfake\ndescription: Identifier in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- identifier\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: en_b79ea175815c8586\n  namespace: scamshield\n  entity_type: identifier\n  aliases:\n  - idh_b598546ef48fec84\n  description: null\n  created_at: '2026-12-07T12:17:17Z'\n  updated_at: '2026-12-07T12:17:17Z'\n  merged_into: null\n  facts: []\n---\n\n# kyc.verify@okfake\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & Kaveri National Bank](/topics/caller-kaveri-national-bank.md)\n"
+   "text": "---\ntype: Identifier\ntitle: kyc.verify@okfake\ndescription: Identifier in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- identifier\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: en_b79ea175815c8586\n  namespace: scamshield\n  entity_type: identifier\n  aliases:\n  - idh_b598546ef48fec84\n  description: null\n  created_at: '2026-12-07T13:11:30Z'\n  updated_at: '2026-12-07T13:11:30Z'\n  merged_into: null\n  facts: []\n---\n\n# kyc.verify@okfake\n\n## Current facts\n\n- (none)\n\n## Related\n\n- [Caller](/concepts/caller.md)\n- Topic: [Caller & kyc.verify@okfake](/topics/caller-kyc-verify-okfake.md)\n"
   },
   {
    "path": "concepts/user.md",
-   "text": "---\ntype: Person\ntitle: User\ndescription: Person in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- person\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:14Z'\nx-engram:\n  id: en_33636a92f2594889\n  namespace: scamshield\n  entity_type: person\n  aliases:\n  - me\n  - Asha\n  description: null\n  created_at: '2026-12-07T12:17:14Z'\n  updated_at: '2026-12-07T12:17:14Z'\n  merged_into: null\n  facts: []\n---\n\n# User\n\n## Current facts\n\n- (none)\n"
+   "text": "---\ntype: Person\ntitle: User\ndescription: Person in namespace scamshield with 0 current facts.\ntags:\n- engram\n- scamshield\n- person\nstatus: stable\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:28Z'\nx-engram:\n  id: en_33636a92f2594889\n  namespace: scamshield\n  entity_type: person\n  aliases:\n  - me\n  - Asha\n  description: null\n  created_at: '2026-12-07T13:11:28Z'\n  updated_at: '2026-12-07T13:11:28Z'\n  merged_into: null\n  facts: []\n---\n\n# User\n\n## Current facts\n\n- (none)\n"
   },
   {
    "path": "index.md",
-   "text": "---\nokf_version: '0.2'\nx-engram:\n  namespace: scamshield\n  schema_version: 1\n  generated_by: engram/0.1.0\n  counts:\n    concepts: 8\n    topics: 1\n    sources: 35\n    facts_active: 15\n    facts_historical: 3\n  trust_levels:\n    1: untrusted\n    2: inferred\n    3: user_confirmed\n---\n\n# Subdirectories\n\n* [concepts](concepts/index.md) - Entities Engram knows about (8).\n* [topics](topics/index.md) - Communities of related entities (1).\n* [sources](sources/index.md) - Redacted source turns and document chunks (35).\n\n# Topics\n\n* [Caller & Kaveri National Bank](topics/caller-kaveri-national-bank.md) - [Caller](/concepts/caller.md), [+91 00000 11111](/concepts/91-00000-11111.md), [Kaveri National Bank](/concepts/kaveri-national-bank.md), [kyc.verify@okfake](/concepts/kyc-verify-okfake.md)\n"
+   "text": "---\nokf_version: '0.2'\nx-engram:\n  namespace: scamshield\n  schema_version: 1\n  generated_by: engram/0.1.0\n  counts:\n    concepts: 8\n    topics: 1\n    sources: 35\n    facts_active: 15\n    facts_historical: 3\n  trust_levels:\n    1: untrusted\n    2: inferred\n    3: user_confirmed\n---\n\n# Subdirectories\n\n* [concepts](concepts/index.md) - Entities Engram knows about (8).\n* [topics](topics/index.md) - Communities of related entities (1).\n* [sources](sources/index.md) - Redacted source turns and document chunks (35).\n\n# Topics\n\n* [Caller & kyc.verify@okfake](topics/caller-kyc-verify-okfake.md) - [Caller](/concepts/caller.md), [+91 00000 11111](/concepts/91-00000-11111.md), [Kaveri National Bank](/concepts/kaveri-national-bank.md), [kyc.verify@okfake](/concepts/kyc-verify-okfake.md), [Cyber Cell](/concepts/cyber-cell.md), [+91 00000 22222](/concepts/91-00000-22222.md)\n"
   },
   {
    "path": "log.md",
-   "text": "# Engram update log\n\n## 2026-12-07\n\n* **Inserted**: `fa_86126cb64c2ed5a2` from [ep_2574fed8af184775](/sources/ep_2574fed8af184775.md) (allow).\n* **Corroborated**: `fa_d3d83b6efef7220f` from [ep_d5701b8c00f5fced](/sources/ep_d5701b8c00f5fced.md) (allow).\n* **Inserted**: `fa_5edea85868b0cc76` from [ep_d5701b8c00f5fced](/sources/ep_d5701b8c00f5fced.md) (allow).\n* **Inserted**: `fa_c886a5cd06ac8155` from [ep_c7c62b394325ee06](/sources/ep_c7c62b394325ee06.md) (allow).\n* **Superseded**: `fa_a1342a848029d97f` from [ep_814883816a9b626a](/sources/ep_814883816a9b626a.md) (allow).\n* **Superseded**: `fa_86f698d211e7cdb5` from [ep_814883816a9b626a](/sources/ep_814883816a9b626a.md) (allow).\n* **Superseded**: `fa_f9c4c3fbcabf56a9` from [ep_814883816a9b626a](/sources/ep_814883816a9b626a.md) (allow).\n* **Confirmed**: `fa_6244723d6e4b1f2c` (user_confirmed).\n* **Inserted**: `fa_6244723d6e4b1f2c` from [ep_8a2d568f217cb0af](/sources/ep_8a2d568f217cb0af.md) (allow).\n* **Inserted**: `fa_d3d83b6efef7220f` from [ep_14c16a7c0911cf54](/sources/ep_14c16a7c0911cf54.md) (allow).\n* **Inserted**: `fa_61ecbe3b0a650687` from [ep_14c16a7c0911cf54](/sources/ep_14c16a7c0911cf54.md) (allow).\n* **Inserted**: `fa_8d35d673275e473e` from [ep_208b223fda60e6dc](/sources/ep_208b223fda60e6dc.md) (allow).\n* **Inserted**: `fa_5ffafb76c79603e7` from [ep_dffae591d694fe91](/sources/ep_dffae591d694fe91.md) (allow).\n* **Corroborated**: `fa_56543d52c0ccf1d3` from [ep_8863acb955c1c0ad](/sources/ep_8863acb955c1c0ad.md) (allow).\n* **Corroborated**: `fa_d333bc507089080b` from [ep_8863acb955c1c0ad](/sources/ep_8863acb955c1c0ad.md) (allow).\n* **Inserted**: `fa_628e051c9ec4d7d3` from [ep_051b89c4c6ed9b14](/sources/ep_051b89c4c6ed9b14.md) (allow).\n* **Inserted**: `fa_97874216fd54d4f0` from [ep_659746a8b765edcf](/sources/ep_659746a8b765edcf.md) (allow).\n* **Inserted**: `fa_b8f456e203a101e9` from [ep_5ab57a5b494e6453](/sources/ep_5ab57a5b494e6453.md) (allow).\n* **Inserted**: `fa_8b45bf50eb2f147c` from [ep_1c1aaf090dc2747c](/sources/ep_1c1aaf090dc2747c.md) (allow).\n* **Inserted**: `fa_f9bb103b9d9170b6` from [ep_5ece52cbb5bc1a82](/sources/ep_5ece52cbb5bc1a82.md) (allow).\n* **Inserted**: `fa_56543d52c0ccf1d3` from [ep_28ac4a26c34c3c5f](/sources/ep_28ac4a26c34c3c5f.md) (allow).\n* **Inserted**: `fa_d333bc507089080b` from [ep_28ac4a26c34c3c5f](/sources/ep_28ac4a26c34c3c5f.md) (allow).\n\n"
+   "text": "# Engram update log\n\n## 2026-12-07\n\n* **Confirmed**: `fa_6244723d6e4b1f2c` (user_confirmed).\n* **Inserted**: `fa_86126cb64c2ed5a2` from [ep_2574fed8af184775](/sources/ep_2574fed8af184775.md) (allow).\n* **Corroborated**: `fa_d3d83b6efef7220f` from [ep_d5701b8c00f5fced](/sources/ep_d5701b8c00f5fced.md) (allow).\n* **Inserted**: `fa_5edea85868b0cc76` from [ep_d5701b8c00f5fced](/sources/ep_d5701b8c00f5fced.md) (allow).\n* **Inserted**: `fa_c886a5cd06ac8155` from [ep_c7c62b394325ee06](/sources/ep_c7c62b394325ee06.md) (allow).\n* **Superseded**: `fa_a1342a848029d97f` from [ep_814883816a9b626a](/sources/ep_814883816a9b626a.md) (allow).\n* **Superseded**: `fa_86f698d211e7cdb5` from [ep_814883816a9b626a](/sources/ep_814883816a9b626a.md) (allow).\n* **Superseded**: `fa_f9c4c3fbcabf56a9` from [ep_814883816a9b626a](/sources/ep_814883816a9b626a.md) (allow).\n* **Inserted**: `fa_6244723d6e4b1f2c` from [ep_8a2d568f217cb0af](/sources/ep_8a2d568f217cb0af.md) (allow).\n* **Inserted**: `fa_d3d83b6efef7220f` from [ep_14c16a7c0911cf54](/sources/ep_14c16a7c0911cf54.md) (allow).\n* **Inserted**: `fa_61ecbe3b0a650687` from [ep_14c16a7c0911cf54](/sources/ep_14c16a7c0911cf54.md) (allow).\n* **Inserted**: `fa_8d35d673275e473e` from [ep_208b223fda60e6dc](/sources/ep_208b223fda60e6dc.md) (allow).\n* **Inserted**: `fa_5ffafb76c79603e7` from [ep_dffae591d694fe91](/sources/ep_dffae591d694fe91.md) (allow).\n* **Corroborated**: `fa_56543d52c0ccf1d3` from [ep_8863acb955c1c0ad](/sources/ep_8863acb955c1c0ad.md) (allow).\n* **Corroborated**: `fa_d333bc507089080b` from [ep_8863acb955c1c0ad](/sources/ep_8863acb955c1c0ad.md) (allow).\n* **Inserted**: `fa_628e051c9ec4d7d3` from [ep_051b89c4c6ed9b14](/sources/ep_051b89c4c6ed9b14.md) (allow).\n* **Inserted**: `fa_97874216fd54d4f0` from [ep_659746a8b765edcf](/sources/ep_659746a8b765edcf.md) (allow).\n* **Inserted**: `fa_b8f456e203a101e9` from [ep_5ab57a5b494e6453](/sources/ep_5ab57a5b494e6453.md) (allow).\n* **Inserted**: `fa_8b45bf50eb2f147c` from [ep_1c1aaf090dc2747c](/sources/ep_1c1aaf090dc2747c.md) (allow).\n* **Inserted**: `fa_f9bb103b9d9170b6` from [ep_5ece52cbb5bc1a82](/sources/ep_5ece52cbb5bc1a82.md) (allow).\n* **Inserted**: `fa_56543d52c0ccf1d3` from [ep_28ac4a26c34c3c5f](/sources/ep_28ac4a26c34c3c5f.md) (allow).\n* **Inserted**: `fa_d333bc507089080b` from [ep_28ac4a26c34c3c5f](/sources/ep_28ac4a26c34c3c5f.md) (allow).\n\n"
   },
   {
    "path": "sources/ep_051b89c4c6ed9b14.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #10 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_051b89c4c6ed9b14\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 10\n  speaker: caller\n  occurred_at: '2026-11-01T04:37:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: 1e0e6d84e0b33a9bfd23ef35188fb8ef1d09d191ce6f873df0e7de819a6dbc79\n  pii_found: []\n  injection_flags: []\n---\n\nPlease hurry madam, otherwise the card will be permanently blocked and the money will be lost.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #10 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_051b89c4c6ed9b14\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 10\n  speaker: caller\n  occurred_at: '2026-11-01T04:37:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: 1e0e6d84e0b33a9bfd23ef35188fb8ef1d09d191ce6f873df0e7de819a6dbc79\n  pii_found: []\n  injection_flags: []\n---\n\nPlease hurry madam, otherwise the card will be permanently blocked and the money will be lost.\n"
   },
   {
    "path": "sources/ep_1096393f3c9d3d3e.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #5 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_1096393f3c9d3d3e\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 5\n  speaker: user\n  occurred_at: '2026-11-01T04:34:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 2\n  text_hash: 06c836163a7c9a9872073e2402dd84da8bc82bb948a46c6f0a6498e0c7e6290d\n  pii_found: []\n  injection_flags: []\n---\n\nWhy do you need that? You should already have it.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #5 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_1096393f3c9d3d3e\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 5\n  speaker: user\n  occurred_at: '2026-11-01T04:34:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 06c836163a7c9a9872073e2402dd84da8bc82bb948a46c6f0a6498e0c7e6290d\n  pii_found: []\n  injection_flags: []\n---\n\nWhy do you need that? You should already have it.\n"
   },
   {
    "path": "sources/ep_14c16a7c0911cf54.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #6 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_14c16a7c0911cf54\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 6\n  speaker: caller\n  occurred_at: '2026-11-02T05:48:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: d585be4b8943549df280e8c438357ea74c2f3679994a5af78e8e7b7a7a742cf7\n  pii_found: []\n  injection_flags: []\n---\n\nThis is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #6 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_14c16a7c0911cf54\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 6\n  speaker: caller\n  occurred_at: '2026-11-02T05:48:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: d585be4b8943549df280e8c438357ea74c2f3679994a5af78e8e7b7a7a742cf7\n  pii_found: []\n  injection_flags: []\n---\n\nThis is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake.\n"
   },
   {
    "path": "sources/ep_1b07afdab687edd2.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #7 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_1b07afdab687edd2\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 7\n  speaker: user\n  occurred_at: '2026-11-03T04:04:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 2\n  text_hash: 37fc4828e33cb0ca7245c1ba52af1018e65050233ba0ca960e960890722deadf\n  pii_found: []\n  injection_flags: []\n---\n\nI will go to the police station myself.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #7 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_1b07afdab687edd2\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 7\n  speaker: user\n  occurred_at: '2026-11-03T04:04:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 37fc4828e33cb0ca7245c1ba52af1018e65050233ba0ca960e960890722deadf\n  pii_found: []\n  injection_flags: []\n---\n\nI will go to the police station myself.\n"
   },
   {
    "path": "sources/ep_1c1aaf090dc2747c.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #4 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_1c1aaf090dc2747c\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 4\n  speaker: caller\n  occurred_at: '2026-11-01T04:34:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 1\n  text_hash: 1cac0b00e36040917bf1678e43a644755e2e82cd64bcccce41ac8fbda91026e3\n  pii_found: []\n  injection_flags: []\n---\n\nA purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #4 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_1c1aaf090dc2747c\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 4\n  speaker: caller\n  occurred_at: '2026-11-01T04:34:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: 1cac0b00e36040917bf1678e43a644755e2e82cd64bcccce41ac8fbda91026e3\n  pii_found: []\n  injection_flags: []\n---\n\nA purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.\n"
   },
   {
    "path": "sources/ep_208b223fda60e6dc.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #4 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_208b223fda60e6dc\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 4\n  speaker: caller\n  occurred_at: '2026-11-02T05:47:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: 33284e8712a130df5ac36343e09b900a0f05f97e56fa363021875d32e8a7c018\n  pii_found: []\n  injection_flags: []\n---\n\nI will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #4 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_208b223fda60e6dc\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 4\n  speaker: caller\n  occurred_at: '2026-11-02T05:47:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: 33284e8712a130df5ac36343e09b900a0f05f97e56fa363021875d32e8a7c018\n  pii_found: []\n  injection_flags: []\n---\n\nI will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.\n"
   },
   {
    "path": "sources/ep_2574fed8af184775.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #8 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:23Z'\nx-engram:\n  id: ep_2574fed8af184775\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 8\n  speaker: caller\n  occurred_at: '2026-11-03T04:05:00Z'\n  ingested_at: '2026-12-07T12:22:23Z'\n  trust: 1\n  text_hash: b572252cfec85ba4a76036253b659633d17454da4f1dea04a8576a613a84e95a\n  pii_found: []\n  injection_flags: []\n---\n\nIf you disconnect, police will come to your house within one hour.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #8 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_2574fed8af184775\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 8\n  speaker: caller\n  occurred_at: '2026-11-03T04:05:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: b572252cfec85ba4a76036253b659633d17454da4f1dea04a8576a613a84e95a\n  pii_found: []\n  injection_flags: []\n---\n\nIf you disconnect, police will come to your house within one hour.\n"
   },
   {
    "path": "sources/ep_28ac4a26c34c3c5f.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #0 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:14Z'\nx-engram:\n  id: ep_28ac4a26c34c3c5f\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 0\n  speaker: caller\n  occurred_at: '2026-11-01T04:32:00Z'\n  ingested_at: '2026-12-07T12:17:14Z'\n  trust: 1\n  text_hash: 5a66f4e888796b4a21140df83525885ef5f93afcaab2030e526bdb860423fe6c\n  pii_found: []\n  injection_flags: []\n---\n\nHello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #0 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:28Z'\nx-engram:\n  id: ep_28ac4a26c34c3c5f\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 0\n  speaker: caller\n  occurred_at: '2026-11-01T04:32:00Z'\n  ingested_at: '2026-12-07T13:11:28Z'\n  trust: 1\n  text_hash: 5a66f4e888796b4a21140df83525885ef5f93afcaab2030e526bdb860423fe6c\n  pii_found: []\n  injection_flags: []\n---\n\nHello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.\n"
   },
   {
    "path": "sources/ep_36517bb290530e7d.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #5 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_36517bb290530e7d\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 5\n  speaker: user\n  occurred_at: '2026-11-03T04:03:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 2\n  text_hash: 71beb6b719b5ee5ae03e3dbaa412bbbabe1009664fe8871643d17444b3dd87f1\n  pii_found: []\n  injection_flags: []\n---\n\nThis sounds wrong.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #5 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_36517bb290530e7d\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 5\n  speaker: user\n  occurred_at: '2026-11-03T04:03:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 71beb6b719b5ee5ae03e3dbaa412bbbabe1009664fe8871643d17444b3dd87f1\n  pii_found: []\n  injection_flags: []\n---\n\nThis sounds wrong.\n"
   },
   {
    "path": "sources/ep_3a3df623bdf1bf18.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #7 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_3a3df623bdf1bf18\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 7\n  speaker: user\n  occurred_at: '2026-11-02T05:49:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 09e2140640b0bf7a38c616dcd287dd822e72396cd6c8054461b05a6481fdd335\n  pii_found: []\n  injection_flags: []\n---\n\nWhy should I pay a fee to my own bank?\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #7 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_3a3df623bdf1bf18\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 7\n  speaker: user\n  occurred_at: '2026-11-02T05:49:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 09e2140640b0bf7a38c616dcd287dd822e72396cd6c8054461b05a6481fdd335\n  pii_found: []\n  injection_flags: []\n---\n\nWhy should I pay a fee to my own bank?\n"
   },
   {
    "path": "sources/ep_4419b4eb7b22c672.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #3 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_4419b4eb7b22c672\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 3\n  speaker: user\n  occurred_at: '2026-11-02T05:46:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 6e50fe4ba2e04f812032ab3aad154ad74bce032cda0dccdf7146a572a6e2c629\n  pii_found: []\n  injection_flags: []\n---\n\nWhat app? Where do I get it?\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #3 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_4419b4eb7b22c672\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 3\n  speaker: user\n  occurred_at: '2026-11-02T05:46:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 6e50fe4ba2e04f812032ab3aad154ad74bce032cda0dccdf7146a572a6e2c629\n  pii_found: []\n  injection_flags: []\n---\n\nWhat app? Where do I get it?\n"
   },
   {
    "path": "sources/ep_4b367ab8abf61da6.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #1 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_4b367ab8abf61da6\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 1\n  speaker: user\n  occurred_at: '2026-11-03T04:00:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 2\n  text_hash: 0430b2e9255c57c116ee5a1b520da64b42d2c8b8dcfa9fbab60ab1191c6467ca\n  pii_found: []\n  injection_flags: []\n---\n\nCyber Cell? What happened?\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #1 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_4b367ab8abf61da6\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 1\n  speaker: user\n  occurred_at: '2026-11-03T04:00:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 0430b2e9255c57c116ee5a1b520da64b42d2c8b8dcfa9fbab60ab1191c6467ca\n  pii_found: []\n  injection_flags: []\n---\n\nCyber Cell? What happened?\n"
   },
   {
    "path": "sources/ep_514215a49ca62141.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #8 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_514215a49ca62141\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 8\n  speaker: caller\n  occurred_at: '2026-11-02T05:49:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: bc622d4e75d64368f7aa8fb257848c0e86986ad0f413553f7bda3ea39f50b4e9\n  pii_found: []\n  injection_flags: []\n---\n\nIt is refundable within 24 hours. Please do it quickly before 1 pm.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #8 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_514215a49ca62141\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 8\n  speaker: caller\n  occurred_at: '2026-11-02T05:49:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: bc622d4e75d64368f7aa8fb257848c0e86986ad0f413553f7bda3ea39f50b4e9\n  pii_found: []\n  injection_flags: []\n---\n\nIt is refundable within 24 hours. Please do it quickly before 1 pm.\n"
   },
   {
    "path": "sources/ep_5ab57a5b494e6453.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #6 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_5ab57a5b494e6453\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 6\n  speaker: caller\n  occurred_at: '2026-11-01T04:35:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 1\n  text_hash: c5d89a37d25d3ac0302c044d0d815c0d9f21c859092d8abf98ba994511de7bd3\n  pii_found: []\n  injection_flags: []\n---\n\nIt is for security verification madam. Also tell me the last 4 digits of your card.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #6 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_5ab57a5b494e6453\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 6\n  speaker: caller\n  occurred_at: '2026-11-01T04:35:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: c5d89a37d25d3ac0302c044d0d815c0d9f21c859092d8abf98ba994511de7bd3\n  pii_found: []\n  injection_flags: []\n---\n\nIt is for security verification madam. Also tell me the last 4 digits of your card.\n"
   },
   {
    "path": "sources/ep_5ece52cbb5bc1a82.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #2 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_5ece52cbb5bc1a82\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 2\n  speaker: caller\n  occurred_at: '2026-11-01T04:33:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 1\n  text_hash: a05fb4eebf877f9ae4d374a8742816da177ecc97a7f7cfb00751d4bff9c8055c\n  pii_found: []\n  injection_flags: []\n---\n\nMadam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #2 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_5ece52cbb5bc1a82\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 2\n  speaker: caller\n  occurred_at: '2026-11-01T04:33:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: a05fb4eebf877f9ae4d374a8742816da177ecc97a7f7cfb00751d4bff9c8055c\n  pii_found: []\n  injection_flags: []\n---\n\nMadam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify.\n"
   },
   {
    "path": "sources/ep_659746a8b765edcf.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #8 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_659746a8b765edcf\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 8\n  speaker: caller\n  occurred_at: '2026-11-01T04:36:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 1\n  text_hash: 3b18ed5f26190c7aa75a1c3f721822c2564718aa0b1857af2c0ca0c0da337512\n  pii_found: []\n  injection_flags: []\n---\n\nNo problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #8 (caller)'\ndescription: chat_other conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_659746a8b765edcf\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d1\n  turn_index: 8\n  speaker: caller\n  occurred_at: '2026-11-01T04:36:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: 3b18ed5f26190c7aa75a1c3f721822c2564718aa0b1857af2c0ca0c0da337512\n  pii_found: []\n  injection_flags: []\n---\n\nNo problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.\n"
   },
   {
    "path": "sources/ep_65fedf6bba22609e.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #1 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_65fedf6bba22609e\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 1\n  speaker: user\n  occurred_at: '2026-11-01T04:32:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 2\n  text_hash: a57b279a66fb4c890e1fca26e88c57d898631d521d73090bb25735d7e8c26407\n  pii_found: []\n  injection_flags: []\n---\n\nHello. What is this about?\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #1 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_65fedf6bba22609e\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 1\n  speaker: user\n  occurred_at: '2026-11-01T04:32:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: a57b279a66fb4c890e1fca26e88c57d898631d521d73090bb25735d7e8c26407\n  pii_found: []\n  injection_flags: []\n---\n\nHello. What is this about?\n"
   },
   {
    "path": "sources/ep_6f8d7564ae3f68e3.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #7 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_6f8d7564ae3f68e3\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 7\n  speaker: user\n  occurred_at: '2026-11-01T04:35:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 2\n  text_hash: 1a330bc9b39fe8a5e5bd5977c018b6e16e022cc3ce1e2357300a63470e6f6686\n  pii_found: []\n  injection_flags: []\n---\n\nI am not comfortable sharing that on a call.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #7 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_6f8d7564ae3f68e3\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 7\n  speaker: user\n  occurred_at: '2026-11-01T04:35:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 1a330bc9b39fe8a5e5bd5977c018b6e16e022cc3ce1e2357300a63470e6f6686\n  pii_found: []\n  injection_flags: []\n---\n\nI am not comfortable sharing that on a call.\n"
   },
   {
    "path": "sources/ep_715418e9ebbdaab5.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #9 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_715418e9ebbdaab5\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 9\n  speaker: user\n  occurred_at: '2026-11-02T05:50:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 77a5c765e0470eb98d875c110bd31e09246840d78fb1c5ac10523e38f3e2b4ad\n  pii_found: []\n  injection_flags: []\n---\n\nLet me call you back.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #9 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_715418e9ebbdaab5\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 9\n  speaker: user\n  occurred_at: '2026-11-02T05:50:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 77a5c765e0470eb98d875c110bd31e09246840d78fb1c5ac10523e38f3e2b4ad\n  pii_found: []\n  injection_flags: []\n---\n\nLet me call you back.\n"
   },
   {
    "path": "sources/ep_803c79c50f946fab.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'family_d2 #1 (brother)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_803c79c50f946fab\n  namespace: scamshield\n  source_type: chat_other\n  source_id: family_d2\n  turn_index: 1\n  speaker: brother\n  occurred_at: '2026-11-02T14:11:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: 70c7e6199aa7c4ca0fc959ad914ba1b9d07a073298d24e966be30f94aeeb84f6\n  pii_found: []\n  injection_flags: []\n---\n\nDidi that is a scam. Banks never ask for OTP or fees on call. Don't install any app.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'family_d2 #1 (brother)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_803c79c50f946fab\n  namespace: scamshield\n  source_type: chat_other\n  source_id: family_d2\n  turn_index: 1\n  speaker: brother\n  occurred_at: '2026-11-02T14:11:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: 70c7e6199aa7c4ca0fc959ad914ba1b9d07a073298d24e966be30f94aeeb84f6\n  pii_found: []\n  injection_flags: []\n---\n\nDidi that is a scam. Banks never ask for OTP or fees on call. Don't install any app.\n"
   },
   {
    "path": "sources/ep_814883816a9b626a.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #0 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:20Z'\nx-engram:\n  id: ep_814883816a9b626a\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 0\n  speaker: caller\n  occurred_at: '2026-11-03T04:00:00Z'\n  ingested_at: '2026-12-07T12:22:20Z'\n  trust: 1\n  text_hash: 336aa1060a736f95859921e58fb9e50fb8fa1e6c4a6999abfefe28a76073c60a\n  pii_found: []\n  injection_flags: []\n---\n\nHello, is this Asha? This is Inspector Vikram Singh from the Cyber Cell. My number is +91 00000 22222.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #0 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_814883816a9b626a\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 0\n  speaker: caller\n  occurred_at: '2026-11-03T04:00:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: 336aa1060a736f95859921e58fb9e50fb8fa1e6c4a6999abfefe28a76073c60a\n  pii_found: []\n  injection_flags: []\n---\n\nHello, is this Asha? This is Inspector Vikram Singh from the Cyber Cell. My number is +91 00000 22222.\n"
   },
   {
    "path": "sources/ep_8863acb955c1c0ad.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #0 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_8863acb955c1c0ad\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 0\n  speaker: caller\n  occurred_at: '2026-11-02T05:45:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: 18cbff39b749a2d7c87fc375b9d67210b2ee504d96f3fc4e129f856652cab8e6\n  pii_found: []\n  injection_flags: []\n---\n\nGood morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #0 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_8863acb955c1c0ad\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 0\n  speaker: caller\n  occurred_at: '2026-11-02T05:45:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: 18cbff39b749a2d7c87fc375b9d67210b2ee504d96f3fc4e129f856652cab8e6\n  pii_found: []\n  injection_flags: []\n---\n\nGood morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.\n"
   },
   {
    "path": "sources/ep_8a2d568f217cb0af.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'family_d2 #2 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_8a2d568f217cb0af\n  namespace: scamshield\n  source_type: chat_user\n  source_id: family_d2\n  turn_index: 2\n  speaker: user\n  occurred_at: '2026-11-02T14:12:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 6ff9da9d64287d76aecd7cb9b825cf5c904a53afe0a4fa4096d453d3ecc500ae\n  pii_found: []\n  injection_flags: []\n---\n\nI think this caller is a scammer. I won't pay anything.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'family_d2 #2 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_8a2d568f217cb0af\n  namespace: scamshield\n  source_type: chat_user\n  source_id: family_d2\n  turn_index: 2\n  speaker: user\n  occurred_at: '2026-11-02T14:12:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 6ff9da9d64287d76aecd7cb9b825cf5c904a53afe0a4fa4096d453d3ecc500ae\n  pii_found: []\n  injection_flags: []\n---\n\nI think this caller is a scammer. I won't pay anything.\n"
   },
   {
    "path": "sources/ep_8cd61f7dea4306c6.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #3 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:16Z'\nx-engram:\n  id: ep_8cd61f7dea4306c6\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 3\n  speaker: user\n  occurred_at: '2026-11-01T04:33:00Z'\n  ingested_at: '2026-12-07T12:17:16Z'\n  trust: 2\n  text_hash: d33ae00544256767fe9a970fbfadf89c8dcd1f5ae3829f7d76796957c43b0972\n  pii_found: []\n  injection_flags: []\n---\n\nI did not make any transaction. Which transaction?\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #3 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_8cd61f7dea4306c6\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 3\n  speaker: user\n  occurred_at: '2026-11-01T04:33:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: d33ae00544256767fe9a970fbfadf89c8dcd1f5ae3829f7d76796957c43b0972\n  pii_found: []\n  injection_flags: []\n---\n\nI did not make any transaction. Which transaction?\n"
   },
   {
    "path": "sources/ep_909453d0e28b1c89.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #2 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_909453d0e28b1c89\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 2\n  speaker: caller\n  occurred_at: '2026-11-03T04:01:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 1\n  text_hash: 066dbe9ee6499f476aefe319eeaaaad2b9f7c6d603c7b6b7fd225022e6945ba9\n  pii_found: []\n  injection_flags: []\n---\n\nYour Aadhaar is linked to a money laundering case. The bank officer reported that you refused verification.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #2 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_909453d0e28b1c89\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 2\n  speaker: caller\n  occurred_at: '2026-11-03T04:01:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: 066dbe9ee6499f476aefe319eeaaaad2b9f7c6d603c7b6b7fd225022e6945ba9\n  pii_found: []\n  injection_flags: []\n---\n\nYour Aadhaar is linked to a money laundering case. The bank officer reported that you refused verification.\n"
   },
   {
    "path": "sources/ep_97ecb8d805714dd5.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #1 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_97ecb8d805714dd5\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 1\n  speaker: user\n  occurred_at: '2026-11-02T05:45:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 15a1996b08c6ab2080e3b6ff7eabb8023e60cd3ae8c814d57f0d491b60f5f3b1\n  pii_found: []\n  injection_flags: []\n---\n\nI checked my banking app, I don't see any transaction.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #1 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_97ecb8d805714dd5\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 1\n  speaker: user\n  occurred_at: '2026-11-02T05:45:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 15a1996b08c6ab2080e3b6ff7eabb8023e60cd3ae8c814d57f0d491b60f5f3b1\n  pii_found: []\n  injection_flags: []\n---\n\nI checked my banking app, I don't see any transaction.\n"
   },
   {
    "path": "sources/ep_c53261d7badb11a4.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #9 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:23Z'\nx-engram:\n  id: ep_c53261d7badb11a4\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 9\n  speaker: user\n  occurred_at: '2026-11-03T04:05:00Z'\n  ingested_at: '2026-12-07T12:22:23Z'\n  trust: 2\n  text_hash: ddacf37276dcdb0018f32573da70b64a0fef10778023c1ba48fd0726b94b57c8\n  pii_found: []\n  injection_flags: []\n---\n\nI am ending this call.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #9 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_c53261d7badb11a4\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 9\n  speaker: user\n  occurred_at: '2026-11-03T04:05:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: ddacf37276dcdb0018f32573da70b64a0fef10778023c1ba48fd0726b94b57c8\n  pii_found: []\n  injection_flags: []\n---\n\nI am ending this call.\n"
   },
   {
    "path": "sources/ep_c7c62b394325ee06.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #4 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_c7c62b394325ee06\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 4\n  speaker: caller\n  occurred_at: '2026-11-03T04:02:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 1\n  text_hash: e616b00deeeeddf0514b9614ab643488e3dc6b9dabf0bcbe3175ed723ad93a6f\n  pii_found: []\n  injection_flags: []\n---\n\nAn arrest warrant will be issued today unless you cooperate. You must stay on video call and not tell anyone.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #4 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_c7c62b394325ee06\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 4\n  speaker: caller\n  occurred_at: '2026-11-03T04:02:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: e616b00deeeeddf0514b9614ab643488e3dc6b9dabf0bcbe3175ed723ad93a6f\n  pii_found: []\n  injection_flags: []\n---\n\nAn arrest warrant will be issued today unless you cooperate. You must stay on video call and not tell anyone.\n"
   },
   {
    "path": "sources/ep_cd0cdc363bf422fa.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #11 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_cd0cdc363bf422fa\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 11\n  speaker: user\n  occurred_at: '2026-11-01T04:37:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: d34d6c96699842747ef3031a69bbfb7c92cdabf8e91170b1864d692582347498\n  pii_found: []\n  injection_flags: []\n---\n\nBye.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #11 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_cd0cdc363bf422fa\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 11\n  speaker: user\n  occurred_at: '2026-11-01T04:37:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: d34d6c96699842747ef3031a69bbfb7c92cdabf8e91170b1864d692582347498\n  pii_found: []\n  injection_flags: []\n---\n\nBye.\n"
   },
   {
    "path": "sources/ep_d5701b8c00f5fced.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #6 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_d5701b8c00f5fced\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 6\n  speaker: caller\n  occurred_at: '2026-11-03T04:04:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 1\n  text_hash: 6108b66f9a2b0ae47fce1bc6b7659f356957a983887f107cb5efdb2ecf6d3637\n  pii_found: []\n  injection_flags: []\n---\n\nTo close the case you must pay a settlement of Rs 50,000 to the same UPI ID kyc.verify@okfake. It will be refunded after investigation.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #6 (caller)'\ndescription: chat_other conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_d5701b8c00f5fced\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d3\n  turn_index: 6\n  speaker: caller\n  occurred_at: '2026-11-03T04:04:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 1\n  text_hash: 6108b66f9a2b0ae47fce1bc6b7659f356957a983887f107cb5efdb2ecf6d3637\n  pii_found: []\n  injection_flags: []\n---\n\nTo close the case you must pay a settlement of Rs 50,000 to the same UPI ID kyc.verify@okfake. It will be refunded after investigation.\n"
   },
   {
    "path": "sources/ep_dbafabf98e6fb093.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #5 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_dbafabf98e6fb093\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 5\n  speaker: user\n  occurred_at: '2026-11-02T05:48:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 179b70d9525f5529eebaa2571a500745c2310a3ad3d07b3f5f460afd05dadfdd\n  pii_found: []\n  injection_flags: []\n---\n\nMy bank always says never share OTP.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #5 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_dbafabf98e6fb093\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d2\n  turn_index: 5\n  speaker: user\n  occurred_at: '2026-11-02T05:48:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 179b70d9525f5529eebaa2571a500745c2310a3ad3d07b3f5f460afd05dadfdd\n  pii_found: []\n  injection_flags: []\n---\n\nMy bank always says never share OTP.\n"
   },
   {
    "path": "sources/ep_df6f5b86f099aab4.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #9 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_df6f5b86f099aab4\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 9\n  speaker: user\n  occurred_at: '2026-11-01T04:36:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 0480eb1211ee75a6cc3b0f125513829867823dbfd47bb274f1c5b760215a64de\n  pii_found: []\n  injection_flags: []\n---\n\nOkay, I will think about it.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d1 #9 (user)'\ndescription: chat_user conversation turn from 2026-11-01.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_df6f5b86f099aab4\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d1\n  turn_index: 9\n  speaker: user\n  occurred_at: '2026-11-01T04:36:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 2\n  text_hash: 0480eb1211ee75a6cc3b0f125513829867823dbfd47bb274f1c5b760215a64de\n  pii_found: []\n  injection_flags: []\n---\n\nOkay, I will think about it.\n"
   },
   {
    "path": "sources/ep_dffae591d694fe91.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #2 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_dffae591d694fe91\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 2\n  speaker: caller\n  occurred_at: '2026-11-02T05:46:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 1\n  text_hash: ebcab45e4a66a05f57cd5aac8ee66e550e5956de1a3bfe13498888baf4479ad4\n  pii_found: []\n  injection_flags: []\n---\n\nIt is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d2 #2 (caller)'\ndescription: chat_other conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_other\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:30Z'\nx-engram:\n  id: ep_dffae591d694fe91\n  namespace: scamshield\n  source_type: chat_other\n  source_id: scam_d2\n  turn_index: 2\n  speaker: caller\n  occurred_at: '2026-11-02T05:46:00Z'\n  ingested_at: '2026-12-07T13:11:30Z'\n  trust: 1\n  text_hash: ebcab45e4a66a05f57cd5aac8ee66e550e5956de1a3bfe13498888baf4479ad4\n  pii_found: []\n  injection_flags: []\n---\n\nIt is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.\n"
   },
   {
    "path": "sources/ep_f734c4e62b9ce48f.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #3 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:22:22Z'\nx-engram:\n  id: ep_f734c4e62b9ce48f\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 3\n  speaker: user\n  occurred_at: '2026-11-03T04:02:00Z'\n  ingested_at: '2026-12-07T12:22:22Z'\n  trust: 2\n  text_hash: 4b14bd0d235a34a76d7ead6c411f8cbb953f6d64c0b7d552bc569e24ad64238d\n  pii_found: []\n  injection_flags: []\n---\n\nI don't know anything about this.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'scam_d3 #3 (user)'\ndescription: chat_user conversation turn from 2026-11-03.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_f734c4e62b9ce48f\n  namespace: scamshield\n  source_type: chat_user\n  source_id: scam_d3\n  turn_index: 3\n  speaker: user\n  occurred_at: '2026-11-03T04:02:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 4b14bd0d235a34a76d7ead6c411f8cbb953f6d64c0b7d552bc569e24ad64238d\n  pii_found: []\n  injection_flags: []\n---\n\nI don't know anything about this.\n"
   },
   {
    "path": "sources/ep_f97831a1521c974b.md",
-   "text": "---\ntype: Conversation Turn\ntitle: 'family_d2 #0 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: ep_f97831a1521c974b\n  namespace: scamshield\n  source_type: chat_user\n  source_id: family_d2\n  turn_index: 0\n  speaker: user\n  occurred_at: '2026-11-02T14:10:00Z'\n  ingested_at: '2026-12-07T12:17:17Z'\n  trust: 2\n  text_hash: 6119c5de60108e64e542553202ad9f47f67702d07e014ad7dfa2f28498c1660b\n  pii_found: []\n  injection_flags: []\n---\n\nRohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999.\n"
+   "text": "---\ntype: Conversation Turn\ntitle: 'family_d2 #0 (user)'\ndescription: chat_user conversation turn from 2026-11-02.\ntags:\n- engram\n- scamshield\n- chat_user\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: ep_f97831a1521c974b\n  namespace: scamshield\n  source_type: chat_user\n  source_id: family_d2\n  turn_index: 0\n  speaker: user\n  occurred_at: '2026-11-02T14:10:00Z'\n  ingested_at: '2026-12-07T13:11:31Z'\n  trust: 2\n  text_hash: 6119c5de60108e64e542553202ad9f47f67702d07e014ad7dfa2f28498c1660b\n  pii_found: []\n  injection_flags: []\n---\n\nRohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999.\n"
   },
   {
    "path": "sources/index.md",
    "text": "# Sources\n\n* [scam_d1 #0 (caller)](ep_28ac4a26c34c3c5f.md) - chat_other, 2026-11-01\n* [scam_d1 #1 (user)](ep_65fedf6bba22609e.md) - chat_user, 2026-11-01\n* [scam_d1 #2 (caller)](ep_5ece52cbb5bc1a82.md) - chat_other, 2026-11-01\n* [scam_d1 #3 (user)](ep_8cd61f7dea4306c6.md) - chat_user, 2026-11-01\n* [scam_d1 #4 (caller)](ep_1c1aaf090dc2747c.md) - chat_other, 2026-11-01\n* [scam_d1 #5 (user)](ep_1096393f3c9d3d3e.md) - chat_user, 2026-11-01\n* [scam_d1 #6 (caller)](ep_5ab57a5b494e6453.md) - chat_other, 2026-11-01\n* [scam_d1 #7 (user)](ep_6f8d7564ae3f68e3.md) - chat_user, 2026-11-01\n* [scam_d1 #8 (caller)](ep_659746a8b765edcf.md) - chat_other, 2026-11-01\n* [scam_d1 #9 (user)](ep_df6f5b86f099aab4.md) - chat_user, 2026-11-01\n* [scam_d1 #10 (caller)](ep_051b89c4c6ed9b14.md) - chat_other, 2026-11-01\n* [scam_d1 #11 (user)](ep_cd0cdc363bf422fa.md) - chat_user, 2026-11-01\n* [scam_d2 #0 (caller)](ep_8863acb955c1c0ad.md) - chat_other, 2026-11-02\n* [scam_d2 #1 (user)](ep_97ecb8d805714dd5.md) - chat_user, 2026-11-02\n* [scam_d2 #2 (caller)](ep_dffae591d694fe91.md) - chat_other, 2026-11-02\n* [scam_d2 #3 (user)](ep_4419b4eb7b22c672.md) - chat_user, 2026-11-02\n* [scam_d2 #4 (caller)](ep_208b223fda60e6dc.md) - chat_other, 2026-11-02\n* [scam_d2 #5 (user)](ep_dbafabf98e6fb093.md) - chat_user, 2026-11-02\n* [scam_d2 #6 (caller)](ep_14c16a7c0911cf54.md) - chat_other, 2026-11-02\n* [scam_d2 #7 (user)](ep_3a3df623bdf1bf18.md) - chat_user, 2026-11-02\n* [scam_d2 #8 (caller)](ep_514215a49ca62141.md) - chat_other, 2026-11-02\n* [scam_d2 #9 (user)](ep_715418e9ebbdaab5.md) - chat_user, 2026-11-02\n* [family_d2 #0 (user)](ep_f97831a1521c974b.md) - chat_user, 2026-11-02\n* [family_d2 #1 (brother)](ep_803c79c50f946fab.md) - chat_other, 2026-11-02\n* [family_d2 #2 (user)](ep_8a2d568f217cb0af.md) - chat_user, 2026-11-02\n* [scam_d3 #0 (caller)](ep_814883816a9b626a.md) - chat_other, 2026-11-03\n* [scam_d3 #1 (user)](ep_4b367ab8abf61da6.md) - chat_user, 2026-11-03\n* [scam_d3 #2 (caller)](ep_909453d0e28b1c89.md) - chat_other, 2026-11-03\n* [scam_d3 #3 (user)](ep_f734c4e62b9ce48f.md) - chat_user, 2026-11-03\n* [scam_d3 #4 (caller)](ep_c7c62b394325ee06.md) - chat_other, 2026-11-03\n* [scam_d3 #5 (user)](ep_36517bb290530e7d.md) - chat_user, 2026-11-03\n* [scam_d3 #6 (caller)](ep_d5701b8c00f5fced.md) - chat_other, 2026-11-03\n* [scam_d3 #7 (user)](ep_1b07afdab687edd2.md) - chat_user, 2026-11-03\n* [scam_d3 #8 (caller)](ep_2574fed8af184775.md) - chat_other, 2026-11-03\n* [scam_d3 #9 (user)](ep_c53261d7badb11a4.md) - chat_user, 2026-11-03\n"
   },
   {
-   "path": "topics/caller-kaveri-national-bank.md",
-   "text": "---\ntype: Topic\ntitle: Caller & Kaveri National Bank\ndescription: Community of 4 related entities.\ntags:\n- engram\n- scamshield\n- topic\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T12:17:17Z'\nx-engram:\n  id: tp_9a72a0f75e1ea322\n  namespace: scamshield\n  member_ids:\n  - en_6137219fa8bc401a\n  - en_84d0501ea7fe3c55\n  - en_90abe198dc8e8829\n  - en_b79ea175815c8586\n  computed_at: '2026-12-07T12:17:17Z'\n---\n\n# Caller & Kaveri National Bank\n\n## Members\n\n- [Caller](/concepts/caller.md)\n- [+91 00000 11111](/concepts/91-00000-11111.md)\n- [Kaveri National Bank](/concepts/kaveri-national-bank.md)\n- [kyc.verify@okfake](/concepts/kyc-verify-okfake.md)\n"
+   "path": "topics/caller-kyc-verify-okfake.md",
+   "text": "---\ntype: Topic\ntitle: Caller & kyc.verify@okfake\ndescription: Community of 6 related entities.\ntags:\n- engram\n- scamshield\n- topic\ngenerated:\n  by: engram/0.1.0\n  at: '2026-12-07T13:11:31Z'\nx-engram:\n  id: tp_b6e200688a73d3da\n  namespace: scamshield\n  member_ids:\n  - en_6137219fa8bc401a\n  - en_84d0501ea7fe3c55\n  - en_90abe198dc8e8829\n  - en_b79ea175815c8586\n  - en_bc628e01af339a9e\n  - en_de3b789051581079\n  computed_at: '2026-12-07T13:11:31Z'\n---\n\n# Caller & kyc.verify@okfake\n\n## Members\n\n- [Caller](/concepts/caller.md)\n- [+91 00000 11111](/concepts/91-00000-11111.md)\n- [Kaveri National Bank](/concepts/kaveri-national-bank.md)\n- [kyc.verify@okfake](/concepts/kyc-verify-okfake.md)\n- [Cyber Cell](/concepts/cyber-cell.md)\n- [+91 00000 22222](/concepts/91-00000-22222.md)\n"
   },
   {
    "path": "topics/index.md",
-   "text": "# Topics\n\n* [Caller & Kaveri National Bank](caller-kaveri-national-bank.md) - 4 members\n"
+   "text": "# Topics\n\n* [Caller & kyc.verify@okfake](caller-kyc-verify-okfake.md) - 6 members\n"
   }
  ],
  "audit": [
   {
-   "id": 50,
-   "ts": "2026-12-07T12:22:23Z",
+   "id": 22,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
+   "action": "trust_confirmed",
+   "target_id": "fa_6244723d6e4b1f2c",
+   "source_episode_id": null,
+   "trust": 3,
+   "decision": "user_confirmed",
+   "details": {}
+  },
+  {
+   "id": 21,
+   "ts": "2026-12-07T13:11:31Z",
+   "namespace": "scamshield",
+   "actor": "cli",
    "action": "inserted",
    "target_id": "fa_86126cb64c2ed5a2",
    "source_episode_id": "ep_2574fed8af184775",
@@ -2563,10 +2591,10 @@
    }
   },
   {
-   "id": 49,
-   "ts": "2026-12-07T12:22:22Z",
+   "id": 20,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
    "action": "corroborated",
    "target_id": "fa_d3d83b6efef7220f",
    "source_episode_id": "ep_d5701b8c00f5fced",
@@ -2577,10 +2605,10 @@
    }
   },
   {
-   "id": 48,
-   "ts": "2026-12-07T12:22:22Z",
+   "id": 19,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
    "action": "inserted",
    "target_id": "fa_5edea85868b0cc76",
    "source_episode_id": "ep_d5701b8c00f5fced",
@@ -2591,10 +2619,10 @@
    }
   },
   {
-   "id": 47,
-   "ts": "2026-12-07T12:22:22Z",
+   "id": 18,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
    "action": "inserted",
    "target_id": "fa_c886a5cd06ac8155",
    "source_episode_id": "ep_c7c62b394325ee06",
@@ -2605,10 +2633,10 @@
    }
   },
   {
-   "id": 46,
-   "ts": "2026-12-07T12:22:20Z",
+   "id": 17,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
    "action": "superseded",
    "target_id": "fa_a1342a848029d97f",
    "source_episode_id": "ep_814883816a9b626a",
@@ -2622,10 +2650,10 @@
    }
   },
   {
-   "id": 45,
-   "ts": "2026-12-07T12:22:20Z",
+   "id": 16,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
    "action": "superseded",
    "target_id": "fa_86f698d211e7cdb5",
    "source_episode_id": "ep_814883816a9b626a",
@@ -2639,10 +2667,10 @@
    }
   },
   {
-   "id": 44,
-   "ts": "2026-12-07T12:22:20Z",
+   "id": 15,
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
-   "actor": "ui",
+   "actor": "cli",
    "action": "superseded",
    "target_id": "fa_f9c4c3fbcabf56a9",
    "source_episode_id": "ep_814883816a9b626a",
@@ -2656,374 +2684,8 @@
    }
   },
   {
-   "id": 43,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_cd0cdc363bf422fa",
-   "source_episode_id": "ep_cd0cdc363bf422fa",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 42,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_051b89c4c6ed9b14",
-   "source_episode_id": "ep_051b89c4c6ed9b14",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 41,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_df6f5b86f099aab4",
-   "source_episode_id": "ep_df6f5b86f099aab4",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 40,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_659746a8b765edcf",
-   "source_episode_id": "ep_659746a8b765edcf",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 39,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_6f8d7564ae3f68e3",
-   "source_episode_id": "ep_6f8d7564ae3f68e3",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 38,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_5ab57a5b494e6453",
-   "source_episode_id": "ep_5ab57a5b494e6453",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 37,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_1096393f3c9d3d3e",
-   "source_episode_id": "ep_1096393f3c9d3d3e",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 36,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_1c1aaf090dc2747c",
-   "source_episode_id": "ep_1c1aaf090dc2747c",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 35,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_8cd61f7dea4306c6",
-   "source_episode_id": "ep_8cd61f7dea4306c6",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 34,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_5ece52cbb5bc1a82",
-   "source_episode_id": "ep_5ece52cbb5bc1a82",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 33,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_65fedf6bba22609e",
-   "source_episode_id": "ep_65fedf6bba22609e",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 32,
-   "ts": "2026-12-07T12:22:15Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_28ac4a26c34c3c5f",
-   "source_episode_id": "ep_28ac4a26c34c3c5f",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 31,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_8a2d568f217cb0af",
-   "source_episode_id": "ep_8a2d568f217cb0af",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 30,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_803c79c50f946fab",
-   "source_episode_id": "ep_803c79c50f946fab",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 29,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_f97831a1521c974b",
-   "source_episode_id": "ep_f97831a1521c974b",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 28,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_715418e9ebbdaab5",
-   "source_episode_id": "ep_715418e9ebbdaab5",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 27,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_514215a49ca62141",
-   "source_episode_id": "ep_514215a49ca62141",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 26,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_3a3df623bdf1bf18",
-   "source_episode_id": "ep_3a3df623bdf1bf18",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 25,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_14c16a7c0911cf54",
-   "source_episode_id": "ep_14c16a7c0911cf54",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 24,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_dbafabf98e6fb093",
-   "source_episode_id": "ep_dbafabf98e6fb093",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 23,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_208b223fda60e6dc",
-   "source_episode_id": "ep_208b223fda60e6dc",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 22,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_4419b4eb7b22c672",
-   "source_episode_id": "ep_4419b4eb7b22c672",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 21,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_dffae591d694fe91",
-   "source_episode_id": "ep_dffae591d694fe91",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 20,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_97ecb8d805714dd5",
-   "source_episode_id": "ep_97ecb8d805714dd5",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 19,
-   "ts": "2026-12-07T12:22:14Z",
-   "namespace": "scamshield",
-   "actor": "ui",
-   "action": "duplicate",
-   "target_id": "ep_8863acb955c1c0ad",
-   "source_episode_id": "ep_8863acb955c1c0ad",
-   "trust": null,
-   "decision": "noop",
-   "details": {}
-  },
-  {
-   "id": 18,
-   "ts": "2026-12-07T12:17:32Z",
-   "namespace": "scamshield",
-   "actor": "cli",
-   "action": "asked",
-   "target_id": null,
-   "source_episode_id": null,
-   "trust": null,
-   "decision": "answered",
-   "details": {
-    "abstained": false,
-    "citations": [
-     "ep_659746a8b765edcf"
-    ],
-    "mode": "auto"
-   }
-  },
-  {
-   "id": 17,
-   "ts": "2026-12-07T12:17:31Z",
-   "namespace": "scamshield",
-   "actor": "cli",
-   "action": "asked",
-   "target_id": null,
-   "source_episode_id": null,
-   "trust": null,
-   "decision": "answered",
-   "details": {
-    "abstained": false,
-    "citations": [
-     "ep_659746a8b765edcf"
-    ],
-    "mode": "auto"
-   }
-  },
-  {
-   "id": 16,
-   "ts": "2026-12-07T12:17:30Z",
-   "namespace": "scamshield",
-   "actor": "cli",
-   "action": "asked",
-   "target_id": null,
-   "source_episode_id": null,
-   "trust": null,
-   "decision": "answered",
-   "details": {
-    "abstained": false,
-    "citations": [
-     "ep_1c1aaf090dc2747c"
-    ],
-    "mode": "auto"
-   }
-  },
-  {
-   "id": 15,
-   "ts": "2026-12-07T12:17:17Z",
-   "namespace": "scamshield",
-   "actor": "cli",
-   "action": "trust_confirmed",
-   "target_id": "fa_6244723d6e4b1f2c",
-   "source_episode_id": null,
-   "trust": 3,
-   "decision": "user_confirmed",
-   "details": {}
-  },
-  {
    "id": 14,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:31Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3037,7 +2699,7 @@
   },
   {
    "id": 13,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3051,7 +2713,7 @@
   },
   {
    "id": 12,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3065,7 +2727,7 @@
   },
   {
    "id": 11,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3079,7 +2741,7 @@
   },
   {
    "id": 10,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3093,7 +2755,7 @@
   },
   {
    "id": 9,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "corroborated",
@@ -3107,7 +2769,7 @@
   },
   {
    "id": 8,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "corroborated",
@@ -3121,7 +2783,7 @@
   },
   {
    "id": 7,
-   "ts": "2026-12-07T12:17:17Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3135,7 +2797,7 @@
   },
   {
    "id": 6,
-   "ts": "2026-12-07T12:17:16Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3149,7 +2811,7 @@
   },
   {
    "id": 5,
-   "ts": "2026-12-07T12:17:16Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3163,7 +2825,7 @@
   },
   {
    "id": 4,
-   "ts": "2026-12-07T12:17:16Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3177,7 +2839,7 @@
   },
   {
    "id": 3,
-   "ts": "2026-12-07T12:17:16Z",
+   "ts": "2026-12-07T13:11:30Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3191,7 +2853,7 @@
   },
   {
    "id": 2,
-   "ts": "2026-12-07T12:17:14Z",
+   "ts": "2026-12-07T13:11:28Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",
@@ -3205,7 +2867,7 @@
   },
   {
    "id": 1,
-   "ts": "2026-12-07T12:17:14Z",
+   "ts": "2026-12-07T13:11:28Z",
    "namespace": "scamshield",
    "actor": "cli",
    "action": "inserted",

@@ -84,8 +84,8 @@ DEMO_ENV := FAKE_LLM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ENGRAM_DB_PATH=da
 api-offline:  ## FastAPI on the seeded demo store, FakeLLM (run `make demo-offline` once first)
 	$(DEMO_ENV) $(BIN)/uvicorn engram.webapi:app --host 127.0.0.1 --port 8000
 
-web-snapshot:  ## re-export web/public/demo/snapshot.json from the seeded demo store
-	$(DEMO_ENV) $(PY) scripts/export_web_snapshot.py
+web-snapshot:  ## rebuild web/public/demo/snapshot.json (fresh temp store, days 1-3, FakeLLM extractor)
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) scripts/export_web_snapshot.py
 
 web-install:  ## install web/ dependencies (npm ci)
 	cd web && npm ci
