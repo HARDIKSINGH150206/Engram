@@ -12,6 +12,7 @@ PY := $(BIN)/python
 NS ?= scamshield
 
 .PHONY: review-gold help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
+        web web-install web-check web-snapshot api-offline \
         eval eval-ingest eval-reindex eval-answer eval-judge eval-report eval-smoke ablate redteam \
         export-okf reindex clean-state demo-cache demo-offline scan disjoint
 
@@ -74,8 +75,26 @@ demo-offline:  ## ONE command: seed + cache + UI with no LM Studio and no networ
 demo:  ## Streamlit UI on :8501
 	$(BIN)/streamlit run app/streamlit_app.py
 
-api:  ## FastAPI on 127.0.0.1:8000
-	$(BIN)/uvicorn engram.http:app --host 127.0.0.1 --port 8000
+api:  ## FastAPI on 127.0.0.1:8000 (engram.http + web UI read endpoints, CORS for :5173)
+	$(BIN)/uvicorn engram.webapi:app --host 127.0.0.1 --port 8000
+
+DEMO_ENV := FAKE_LLM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ENGRAM_DB_PATH=data/demo/engram.db \
+  CHROMA_DIR=data/demo/chroma OKF_DIR=data/demo/okf LOG_DIR=data/demo/logs
+
+api-offline:  ## FastAPI on the seeded demo store, FakeLLM (run `make demo-offline` once first)
+	$(DEMO_ENV) $(BIN)/uvicorn engram.webapi:app --host 127.0.0.1 --port 8000
+
+web-snapshot:  ## re-export web/public/demo/snapshot.json from the seeded demo store
+	$(DEMO_ENV) $(PY) scripts/export_web_snapshot.py
+
+web-install:  ## install web/ dependencies (npm ci)
+	cd web && npm ci
+
+web:  ## web UI dev server on http://localhost:5173 (falls back to the offline snapshot)
+	cd web && (test -d node_modules || npm ci) && npm run dev
+
+web-check:  ## web UI lint + typecheck + unit tests + production build
+	cd web && npm run lint && npm run test && npm run build
 
 mcp:  ## MCP stdio server
 	$(PY) -m engram.mcp_server
