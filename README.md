@@ -49,29 +49,33 @@ python -m engram export-okf --ns scamshield
 
 ## Web UI
 
-A landing page and an Obsidian-style app (graph view, Markdown notes with backlinks, cited Q&A, Scam Shield dashboard) in `web/` (Vite + React + TypeScript + Tailwind). Needs Node 20+.
+A landing page and an Obsidian-style app (graph view, Markdown notes with backlinks, cited Q&A, Scam Shield dashboard) in `web/` (Vite + React + TypeScript + Tailwind). Black-and-white design with a light theme; it follows the system setting until you use the toggle in the navbar or the app ribbon. Needs Node 20+.
 
 ```bash
 make api        # FastAPI on 127.0.0.1:8000 (uses LM Studio for live answers)
 make web        # http://localhost:5173  (landing) and http://localhost:5173/app
 ```
 
-**No models, no API:** `make web` alone runs on a committed offline snapshot (`web/public/demo/snapshot.json`, rebuilt by `make web-snapshot`): the synthetic Scam Shield chats, days 1–3, with facts from the deterministic offline extractor. Answers there are the **real cached qwen2.5-7b-instruct answers** and real guardrail outcomes, not new model output, and the app shows a **cached demo** badge (force it with `/app?offline=1`). `make api-offline` serves the same demo store through the API with FakeLLM; the UI still only shows cached answers. Note edits stay in the browser as drafts: OKF files are generated from the graph, and SQLite remains the source of truth. Keyboard: `Ctrl/⌘ K` commands, `Ctrl/⌘ O` quick switcher, `Ctrl/⌘ G` graph, `?` for all shortcuts. Checks: `make web-check` (ESLint, TypeScript, Vitest, production build). The Streamlit demo (`make demo`, `make demo-offline`) is still there as a fallback.
+**No models, no API:** `make web` alone runs on a committed offline snapshot (`web/public/demo/snapshot.json`, rebuilt by `make web-snapshot`): the synthetic Scam Shield chats, days 1–3, with facts from the deterministic offline extractor. Answers there are the **real cached qwen2.5-7b-instruct answers** and real guardrail outcomes, not new model output, and the app shows a **cached demo** badge (force it with `/app?offline=1`). `make api-offline` serves the same demo store through the API with FakeLLM; the UI still only shows cached answers. Note edits stay in the browser as drafts: OKF files are generated from the graph, and SQLite remains the source of truth. Keyboard: `Ctrl/⌘ K` commands, `Ctrl/⌘ O` quick switcher, `Ctrl/⌘ G` graph, `?` for all shortcuts. In the graph, shape shows the entity type (circle person, square organisation, diamond identifier) and a dashed outline marks a superseded fact.
 
-| Landing (1440 px) | Graph view (1440 px) |
+Checks: `make web-check` (ESLint, TypeScript, Vitest, production build). Vitest includes an automated WCAG contrast check of every text/surface token pair in both themes (`web/src/styles/contrast.test.ts`, AA ≥ 4.5:1). The Streamlit demo (`make demo`, `make demo-offline`) is still there as a fallback.
+
+| Landing, dark (1440 px) | Landing, light (1440 px) |
 |---|---|
-| ![Landing page](docs/screenshots/landing-1440.png) | ![Graph view](docs/screenshots/app-graph-1440.png) |
-| **Note with backlinks and facts** | **Ask: cited answer and a blocked injection** |
-| ![Note view](docs/screenshots/app-note-1440.png) | ![Ask view](docs/screenshots/app-ask-1440.png) |
-
-Mobile (375 px): <a href="docs/screenshots/landing-375.png">landing</a> · <a href="docs/screenshots/app-graph-375.png">graph</a> · <a href="docs/screenshots/app-note-375.png">note</a> · <a href="docs/screenshots/app-ask-375.png">ask</a> · full pages: <a href="docs/screenshots/landing-1440-full.png">1440</a>, <a href="docs/screenshots/landing-375-full.png">375</a> · <a href="docs/screenshots/app-scamshield-1440.png">Scam Shield dashboard</a>. Regenerate with `cd web && npm run screenshots` while `make web` runs.
+| ![Landing page, dark](docs/screenshots/landing-1440-dark.png) | ![Landing page, light](docs/screenshots/landing-1440-light.png) |
+| **Graph view** | **Note with backlinks and facts** |
+| ![Graph view](docs/screenshots/app-graph-1440-dark.png) | ![Note view, light](docs/screenshots/app-note-1440-light.png) |
+| **Ask: cited answer and a blocked injection** | **Scam Shield dashboard** |
+| ![Ask view](docs/screenshots/app-ask-1440-dark.png) | ![Scam Shield dashboard](docs/screenshots/app-scamshield-1440-dark.png) |
 
 <p>
-<img src="docs/screenshots/landing-375.png" width="180" alt="Landing page at 375 px">
-<img src="docs/screenshots/app-graph-375.png" width="180" alt="Graph view at 375 px">
-<img src="docs/screenshots/app-note-375.png" width="180" alt="Note view at 375 px">
-<img src="docs/screenshots/app-ask-375.png" width="180" alt="Ask view at 375 px">
+<img src="docs/screenshots/landing-375-dark.png" width="160" alt="Landing page at 375 px, dark">
+<img src="docs/screenshots/app-graph-375-light.png" width="160" alt="Graph view at 375 px, light">
+<img src="docs/screenshots/app-note-375-dark.png" width="160" alt="Note view at 375 px, dark">
+<img src="docs/screenshots/app-ask-375-light.png" width="160" alt="Ask view at 375 px, light">
 </p>
+
+All screenshots, both themes and both widths, are in [`docs/screenshots/`](docs/screenshots/), including full-page landing captures. Regenerate them with `cd web && npm run screenshots` (and the Open Graph image with `npm run og`) while `make web` runs.
 
 ## Results
 

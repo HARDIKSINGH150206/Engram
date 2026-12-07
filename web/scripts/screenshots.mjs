@@ -1,5 +1,5 @@
 // Capture README screenshots of the landing page and the app (graph, note, ask) at 1440px and
-// 375px, in cached-demo mode, and fail if the page logs any console error.
+// 375px, in the dark and light themes, in cached-demo mode; fail if the page logs a console error.
 //
 //   npm run dev   (or npm run preview)   then   npm run screenshots
 //
@@ -31,17 +31,21 @@ async function revealAll(page) {
   await wait(300);
 }
 
+const THEMES = (process.env.THEMES ?? "dark,light").split(",");
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  for (const s of SIZES) {
+  for (const theme of THEMES)
+  for (const s0 of SIZES) {
+    const s = { ...s0, name: `${s0.name}-${theme}` };
     const ctx = await browser.newContext({
       viewport: s.viewport,
       deviceScaleFactor: s.deviceScaleFactor,
       isMobile: s.isMobile,
       hasTouch: s.isMobile,
       reducedMotion: "reduce",
-      colorScheme: "dark",
+      colorScheme: theme,
     });
+    await ctx.addInitScript((t) => localStorage.setItem("engram.theme", t), theme);
     const page = await ctx.newPage();
     page.on("console", (m) => m.type() === "error" && errors.push(`[${s.name}] ${m.text()}`));
     page.on("pageerror", (e) => errors.push(`[${s.name}] ${e.message}`));
@@ -74,7 +78,7 @@ try {
     await wait(400);
     await page.screenshot({ path: `${OUT}/app-ask-${s.name}.png` });
 
-    if (s.name === "1440") {
+    if (s0.name === "1440") {
       await page.getByRole("button", { name: "Scam Shield" }).click();
       await page.getByRole("heading", { name: "Caller risk dashboard" }).waitFor();
       await wait(300);

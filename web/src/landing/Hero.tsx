@@ -41,7 +41,7 @@ export function Hero({ snap }: { snap: Snapshot | null }) {
           <div className="overflow-hidden rounded-card border border-line bg-base">
             <div className="flex h-10 items-center justify-between border-b border-line px-4 font-mono text-xs text-faint">
               <span>scamshield / graph</span>
-              <span>{snap ? `${snap.stats.entities} entities · ${snap.stats.facts_active} facts · ${snap.stats.facts_historical} superseded` : ""}</span>
+              <span className="hidden sm:inline">{snap ? `${snap.stats.entities} entities · ${snap.stats.facts_active} facts · ${snap.stats.facts_historical} superseded` : ""}</span>
             </div>
             <div className="h-[320px] sm:h-[440px]">
               {graph ? <MiniGraph data={graph} className="h-full w-full" label="Scam Shield knowledge graph from the demo data" /> : <Skeleton className="m-6 h-[calc(100%-3rem)]" />}
