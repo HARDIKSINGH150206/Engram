@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id='t'>Cost per query</title><desc id='d'>Median latency in seconds and median tokens per query for OKF-only, RAG-only, Engram.</desc>
+<rect x="0.5" y="0.5" width="759" height="249" rx="10" fill="#ffffff" stroke="#d1d7de"/>
+<text x="24.0" y="30.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Cost per query</text>
+<text x="24.0" y="48.0" font-size="11.5" fill="#59636e" text-anchor="start" font-weight="400">median over 70 questions · same laptop, same answerer</text>
+<text x="24.0" y="82.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="600">Median latency (s)</text>
+<text x="86.0" y="115.0" font-size="11.5" fill="#1f2328" text-anchor="end" font-weight="400">OKF-only</text>
+<rect x="96.0" y="100.0" width="46.6" height="22.0" rx="3" fill="#c3c9d1" stroke="#d1d7de"/>
+<text x="150.6" y="115.0" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">8.1</text>
+<text x="86.0" y="151.0" font-size="11.5" fill="#1f2328" text-anchor="end" font-weight="400">RAG-only</text>
+<rect x="96.0" y="136.0" width="190.0" height="22.0" rx="3" fill="#7d8590"/>
+<text x="294.0" y="151.0" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">33.1</text>
+<text x="86.0" y="187.0" font-size="11.5" fill="#1f2328" text-anchor="end" font-weight="400">Engram</text>
+<rect x="96.0" y="172.0" width="27.2" height="22.0" rx="3" fill="#1f2328"/>
+<text x="131.2" y="187.0" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">4.7</text>
+<text x="394.0" y="82.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="600">Median tokens (in + out)</text>
+<text x="456.0" y="115.0" font-size="11.5" fill="#1f2328" text-anchor="end" font-weight="400">OKF-only</text>
+<rect x="466.0" y="100.0" width="190.0" height="22.0" rx="3" fill="#c3c9d1" stroke="#d1d7de"/>
+<text x="664.0" y="115.0" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">5,148</text>
+<text x="456.0" y="151.0" font-size="11.5" fill="#1f2328" text-anchor="end" font-weight="400">RAG-only</text>
+<rect x="466.0" y="136.0" width="102.1" height="22.0" rx="3" fill="#7d8590"/>
+<text x="576.1" y="151.0" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">2,766</text>
+<text x="456.0" y="187.0" font-size="11.5" fill="#1f2328" text-anchor="end" font-weight="400">Engram</text>
+<rect x="466.0" y="172.0" width="42.3" height="22.0" rx="3" fill="#1f2328"/>
+<text x="516.3" y="187.0" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">1,146</text>
+<text x="24.0" y="232.0" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400">Engram makes about 1.1 LLM calls per query, RAG-only 1.0, OKF-only 4.3. Measures these implementations, not the approaches in general.</text>
+</svg>
