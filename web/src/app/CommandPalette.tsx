@@ -25,7 +25,9 @@ export function CommandPalette() {
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const close = () => dispatch({ type: "palette", mode: null });
-  useEffect(() => input.current?.focus(), [mode]);
+  useEffect(() => {
+    input.current?.focus();
+  }, [mode]);
 
   const items = useMemo<Item[]>(() => {
     if (mode === "switch") {

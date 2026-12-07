@@ -88,7 +88,9 @@ export function AskView() {
   const [intent, setIntent] = useState<"ask" | "remember">("ask");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "end" }), [msgs]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "end" });
+  }, [msgs]);
 
   const askProbe = ws.guard_probes.find((p) => p.kind === "ask");
   const writeProbes = ws.guard_probes.filter((p) => p.kind === "write" && !p.label.endsWith(")"));

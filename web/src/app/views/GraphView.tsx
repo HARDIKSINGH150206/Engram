@@ -64,6 +64,7 @@ export default function GraphView() {
   const { ws, d, ui, dispatch, openNote } = useApp();
   const fg = useRef<ForceGraphMethods<N, L> | undefined>(undefined);
   const [wrap, size] = useSize<HTMLDivElement>();
+  const mounted = size.w > 0;
 
   const [stress, setStress] = useState(false);
   const [local, setLocal] = useState(false);
@@ -72,6 +73,7 @@ export default function GraphView() {
   const [kinds, setKinds] = useState<Record<NodeKind, boolean>>({ entity: true, fact: true, episode: true, topic: true });
   const [showSuperseded, setShowSuperseded] = useState(true);
   const [labels, setLabels] = useState(true);
+  const [orphans, setOrphans] = useState(true);
   const [settings, setSettings] = useState(false);
   const [charge, setCharge] = useState(-60);
   const [distance, setDistance] = useState(36);
@@ -112,15 +114,27 @@ export default function GraphView() {
 
   const adj = useMemo(() => adjacency(data.links as { source: string; target: string }[]), [data]);
 
+  // an entity "exists" from its first fact (as subject or object)
+  const entityFrom = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const f of ws.facts) {
+      const t = Date.parse(f.valid_from);
+      for (const id of [f.subject_id, f.object_id]) if (id && t < (m.get(id) ?? Infinity)) m.set(id, t);
+    }
+    return m;
+  }, [ws.facts]);
+
   const visible = useCallback(
     (n: GraphNode) => {
       if (!kinds[n.kind]) return false;
+      if (!orphans && !adj.degree.get(n.id)) return false;
       const ts = timeState(n, time);
       if (ts === "hidden") return false;
+      if (time !== null && n.kind === "entity" && (entityFrom.get(n.id) ?? -Infinity) > time) return false;
       if (!showSuperseded && ts === "superseded") return false;
       return true;
     },
-    [kinds, time, showSuperseded],
+    [kinds, time, showSuperseded, orphans, adj, entityFrom],
   );
 
   const matches = useMemo(() => {
@@ -145,12 +159,12 @@ export default function GraphView() {
     g.d3Force("x", forceX(0).strength(gravity));
     g.d3Force("y", forceY(0).strength(gravity));
     g.d3ReheatSimulation();
-  }, [charge, distance, gravity, data]);
+  }, [charge, distance, gravity, data, mounted]);
 
   useEffect(() => {
     const t = setTimeout(() => fg.current?.zoomToFit(prefersReducedMotion() ? 0 : 400, 48), stress ? 1600 : 700);
     return () => clearTimeout(t);
-  }, [data, stress]);
+  }, [data, stress, mounted]);
 
   // timeline playback
   useEffect(() => {
@@ -381,6 +395,7 @@ export default function GraphView() {
             <p className="mb-3 font-medium text-fg-strong">Display</p>
             <Toggle label="Labels" checked={labels} onChange={setLabels} />
             <Toggle label="Show superseded facts" checked={showSuperseded} onChange={setShowSuperseded} />
+            <Toggle label="Show orphans" checked={orphans} onChange={setOrphans} />
             <Slider label="Node size" value={nodeScale} min={0.5} max={2.5} step={0.1} onChange={setNodeScale} />
             <p className="mt-4 mb-3 font-medium text-fg-strong">Forces</p>
             <Slider label="Repel" value={-charge} min={5} max={300} step={5} onChange={(v) => setCharge(-v)} />

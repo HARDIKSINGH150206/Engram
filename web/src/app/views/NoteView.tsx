@@ -32,7 +32,9 @@ export function NoteView({ path }: { path: string }) {
   }, []);
 
   const parsed = useMemo(() => (note ? parseNote(note.text) : null), [note]);
-  const md = useMemo(() => (parsed ? prepareMarkdown(parsed.body) : ""), [parsed]);
+  const title = d.titles.get(path) ?? "";
+  // the inline title is rendered above the properties; drop a body H1 that repeats it
+  const md = useMemo(() => (parsed ? prepareMarkdown(dropTitleHeading(parsed.body, title)) : ""), [parsed, title]);
 
   const components = useMemo<Components>(
     () => ({
@@ -207,4 +209,9 @@ function Prop({ k, children }: { k: string; children: ReactNode }) {
       <dd className="min-w-0 text-fg">{children}</dd>
     </>
   );
+}
+
+function dropTitleHeading(body: string, title: string): string {
+  const lines = body.replace(/^\s+/, "").split("\n");
+  return lines[0]?.trim() === `# ${title}` ? lines.slice(1).join("\n") : body;
 }
