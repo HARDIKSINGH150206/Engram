@@ -11,9 +11,9 @@ endif
 PY := $(BIN)/python
 NS ?= scamshield
 
-.PHONY: help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
-        eval eval-ingest eval-answer eval-judge eval-report eval-smoke ablate redteam \
-        export-okf reindex clean-state demo-cache scan disjoint
+.PHONY: review-gold help setup lock test test-live lint fmt health bench data demo-seed demo api mcp \
+        eval eval-ingest eval-reindex eval-answer eval-judge eval-report eval-smoke ablate redteam \
+        export-okf reindex clean-state demo-cache demo-offline scan disjoint
 
 help:  ## list targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -65,6 +65,12 @@ data:  ## download LongMemEval-S and write the stratified sample
 demo-seed:  ## load the seeded Scam Shield namespace
 	$(PY) -m engram seed-demo
 
+demo-offline:  ## ONE command: seed + cache + UI with no LM Studio and no network (FakeLLM)
+	FAKE_LLM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ENGRAM_DB_PATH=data/demo/engram.db \
+	  CHROMA_DIR=data/demo/chroma OKF_DIR=data/demo/okf LOG_DIR=data/demo/logs \
+	  sh -c 'rm -rf data/demo && $(PY) -m engram seed-demo && \
+	  $(PY) scripts/cache_demo_answers.py && $(BIN)/streamlit run app/streamlit_app.py --server.headless true --browser.gatherUsageStats false'
+
 demo:  ## Streamlit UI on :8501
 	$(BIN)/streamlit run app/streamlit_app.py
 
@@ -76,13 +82,15 @@ mcp:  ## MCP stdio server
 
 eval-ingest:  ## ingest eval namespaces (cached by episode hash)
 	$(PY) eval/run_eval.py ingest
+eval-reindex:  ## rebuild Chroma + BM25 for the eval namespaces (fails if bge is unavailable)
+	$(PY) eval/run_eval.py reindex
 eval-answer:  ## answer with the three systems
 	$(PY) eval/run_eval.py answer --systems okf,rag,engram
 eval-judge:  ## judge cached answers (loads judge model)
 	$(PY) eval/run_eval.py judge
 eval-report:  ## tables + bootstrap CIs -> eval/results/summary.md
 	$(PY) eval/run_eval.py report
-eval: eval-ingest eval-answer eval-judge eval-report  ## full benchmark
+eval: eval-ingest eval-reindex eval-answer eval-judge eval-report  ## full benchmark
 
 eval-smoke:  ## 20-question smoke eval (add FAKE=1 for the offline FakeLLM pipeline check)
 	$(PY) eval/run_eval.py smoke --n 20 $(if $(FAKE),--fake,)
@@ -100,6 +108,9 @@ demo-cache:  ## pre-compute cached demo answers (real models loaded)
 
 scan:  ## pre-push scan: synthetic numbers / no real bank names (docs/11 §7)
 	bash scripts/scan_names.sh
+
+review-gold:  ## review gold extractor labels in the terminal, resumable (ARGS="--only 003,018")
+	$(PY) scripts/review_gold.py $(ARGS)
 
 disjoint:  ## training vs eval overlap check
 	$(PY) eval/check_disjoint.py

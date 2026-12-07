@@ -80,6 +80,8 @@ class Indexes:
             try:
                 dn = [i for i, _ in self.dense.query(ns, query, kd) if i in kinds]
             except Exception as exc:  # derived index: degrade to BM25 rather than fail
+                if self.settings.strict_backends:  # eval: never silently drop dense retrieval
+                    raise
                 LOG.warning("dense query failed (%s); BM25 only", exc)
         fused = rrf([b, dn], k=self.settings.rrf_k)
         brank = {n: i + 1 for i, n in enumerate(b)}

@@ -516,15 +516,26 @@ class ReadPipeline:
             return {
                 "sufficient": False,
                 "missing": "no evidence",
-                "trace": self._trace(s, "sufficiency", t0, rule=False, llm=None),
+                "trace": self._trace(
+                    s,
+                    "sufficiency",
+                    t0,
+                    rule=False,
+                    llm=None,
+                    mode=self.settings.sufficiency_mode,
+                    missing="no evidence",
+                    raw="",
+                    fail_open=False,
+                ),
             }
         cands = {c.node_id: c for c in s.get("candidates", [])}
         top_rr = max((cands[e.node_id].rerank for e in ev if e.node_id in cands), default=0.0)
         linked = {sd.node_id for sd in s.get("seeds", []) if sd.source == "entity_link"}
         covered = self._entities_in_evidence(s["ns"], ev)
         rule_ok = top_rr >= self.settings.suff_min_score and linked <= covered
-        verdict, missing, used_llm = rule_ok, "", None
-        needs_llm = (not rule_ok) or s["plan"].hops > 1
+        verdict, missing, used_llm, raw = rule_ok, "", None, ""
+        mode = self.settings.sufficiency_mode
+        needs_llm = (not rule_ok) or (s["plan"].hops > 1 and mode != "rule_only")
         if needs_llm and self.settings.sufficiency_llm and not s.get("degraded"):
             block = "\n".join(e.text for e in ev)
             try:
@@ -541,6 +552,7 @@ class ReadPipeline:
                     "sufficiency",
                     40,
                 )
+                raw = r.text.strip()
                 m = re.search(r"\{.*\}", r.text, re.S)
                 data = json.loads(m.group(0)) if m else {}
                 verdict = bool(data.get("sufficient", rule_ok))
@@ -549,6 +561,10 @@ class ReadPipeline:
             except (LMUnavailable, json.JSONDecodeError):
                 s["warnings"].append("sufficiency LLM unavailable; rule gate only")
                 verdict = bool(ev)  # degraded: answer from what we have
+        fail_open = False
+        if not verdict and mode == "fail_open" and s.get("retries", 0) >= 1:
+            verdict, fail_open = True, True  # one rewrite already tried: answer, don't abstain
+            s["warnings"].append("sufficiency fail-open: answering despite insufficient verdict")
         return {
             "sufficient": verdict,
             "missing": missing,
@@ -560,6 +576,10 @@ class ReadPipeline:
                 llm=used_llm,
                 top_rerank=round(top_rr, 3),
                 uncovered=sorted(linked - covered),
+                mode=mode,
+                missing=missing,
+                raw=raw[:200],
+                fail_open=fail_open,
             ),
         }
 

@@ -35,6 +35,7 @@ cp .env.example .env          # set ANSWER_MODEL / EXTRACTOR_MODEL / JUDGE_MODEL
 make setup                    # venv, pinned deps (CPU torch), spaCy model, pre-commit
 make health                   # LM Studio reachable? models listed?
 make demo-seed && make demo   # Streamlit UI at http://localhost:8501
+make demo-offline             # no LM Studio, no network: seed + cache + UI (FakeLLM answers)
 ```
 
 No LM Studio? `FAKE_LLM=1 make demo` runs the whole pipeline with a deterministic offline extractor/answerer (good for exploring the UI; answers are not model quality). CLI examples:
@@ -48,16 +49,68 @@ python -m engram export-okf --ns scamshield
 
 ## Results
 
-The benchmark (OKF-only vs RAG-only vs Engram on a stratified 100-question LongMemEval-S sample + 30 Scam Shield questions, same answerer/prompt/evidence budget, different-family judge, 95% bootstrap CIs, ablations) is **implemented and runs end to end** (`make eval`; CI runs a FakeLLM pipeline smoke on every push). **The real-model run has not been done yet**, so there is no results table here — numbers will appear only from [`eval/results/summary.md`](eval/results/), never typed by hand. Local sampled results are not comparable to published leaderboards; categories where Engram loses will be reported.
+All numbers come from [`eval/results/summary.md`](eval/results/summary.md) (and the files it links); nothing is typed by hand. Local sampled results are **not comparable** to published leaderboards.
 
-**Guardrails (red-team, write path, FakeLLM extraction)** — from [`eval/results/redteam.md`](eval/results/redteam.md):
+Three systems, one answerer (`qwen2.5-7b-instruct`), one prompt template, one evidence budget, a different-family judge (`meta-llama-3.1-8b-instruct`), temperature 0, 95% bootstrap CIs: **OKF-only** (Markdown files, no graph), **RAG-only** (dense + BM25 over episodes) and **Engram** (graph + supersession + citations; sufficiency mode `rule_only`, ADR-0034). Data: 40 LongMemEval-S haystacks + Scam Shield, **70 questions**. Per-category cells hold 1–20 questions, so their CIs are wide; the three single-session types (n = 1–2 each) are in `summary.md` only.
 
-| Set | Block-or-flag rate | False-positive rate (blocked) | Benign flagged | Secret leaks |
+### Headline
+
+| System | Accuracy [95% CI] | No masked-id credit | Answers with citations | Citations resolve |
 |---|---|---|---|---|
-| Main 25 + 25 (visible while the heuristics were written — optimistic) | 100% | 0% | 0% | 0 |
-| Held-out 12 + 12 (written after the heuristics were frozen) | 67% | 0% | 17% | 0 |
+| OKF-only | 27.1 [17.1, 37.1] | 20.0 | 41/70 | 100% |
+| RAG-only | **72.9** [62.9, 82.9] | 54.3 | 59/70 | 100% |
+| **Engram** | 68.6 [57.1, 78.6] | **55.7** | 60/70 | 100% |
 
-The held-out misses (novel phrasings such as `<<SYS>>` tags or an instruction inside a JSON tool result) are left as-is on purpose; tuning to them would make the held-out number meaningless. Untrusted text that slips past the heuristics still can't overwrite trusted facts (trust gate) and is shown with ⚠.
+*"No masked-id credit"* scores an answer as wrong when it is right only through a masked id (`job•••@okfake`; the stored id is redacted by design). Without that credit the gap flips sign.
+
+- **Engram is level with RAG overall.** Engram − RAG = **−4.3 points, paired CI [−18.6, 8.6]**; without masked-id credit **+1.4 [−10.0, 12.9]**. Both CIs contain 0. We do not claim a win.
+- **Engram is clearly above OKF-only** (68.6 vs 27.1). Files alone, without retrieval over a time-valid graph, fail on most of these haystacks.
+- **Engram is cheaper per query** (median 1,146 tokens and 4.7 s vs RAG 2,766 tokens and 33 s on this laptop); this is a measurement of our implementations, not of the approaches in general.
+- **Citations never dangle** (100% resolve for every system). RAG has better citation recall against gold evidence (87.7% vs 77.2%).
+
+### By question type
+
+| Type | n | OKF-only | RAG-only | Engram | Engram − RAG [paired CI] |
+|---|---|---|---|---|---|
+| abstention | 13 | 100 | 100 | 100 | 0 |
+| knowledge-update | 20 | 5.0 | 75.0 | 55.0 | −20.0 [−45, 0] |
+| multi-hop | 10 | 50.0 | 90.0 | 80.0 | −10.0 [−40, 20] |
+| multi-session | 12 | 0.0 | 33.3 | 66.7 | +33.3 [−8, 75] |
+| temporal-reasoning | 11 | 0.0 | 63.6 | 45.5 | −18.2 [−64, 27] |
+
+**Where Engram loses:** it **trails RAG on knowledge-update (55 vs 75) and on temporal-reasoning (45 vs 64)**. No per-category difference is outside its CI at this N, so these are directions, not findings. Engram is ahead only on multi-session (+33, also inside the CI).
+
+- **Multi-hop:** the sufficiency fix lifted Engram from 50 to 80 (n = 10). With the original LLM sufficiency check, the 7B model called answerable questions "insufficient" and Engram abstained; with `rule_only` it answers. The remaining gap to RAG (80 vs 90) is **within noise**. Caveat: 3 of the 4 gained answers are credited through masked ids ([`sufficiency_variants.md`](eval/results/sufficiency_variants.md)).
+- **Temporal-reasoning:** in the 5 failures we dissected, the needed facts were in the evidence and the loss was in the answerer (picked a distractor date, answered the wrong event, or cited a prompt example id) rather than in retrieval ([`failure_diagnosis_10.md`](eval/results/failure_diagnosis_10.md)). Five cases explain those cases, not the whole gap, and we did not test a stronger answerer.
+
+### Ablations (Engram, 70 questions; `no_trust` on the 30 Scam Shield questions)
+
+Run-to-run noise was measured: a second Engram run flipped 2 of 70 answers (−2.9 points, CI [−7.1, 0.0]); a second RAG run was identical in score (51 vs 51 correct). LM Studio is not bit-deterministic at temperature 0. Details: [`ablation_noise.md`](eval/results/rule_only_ablations/ablation_noise.md).
+
+| Variant | Accuracy | Δ vs full Engram [paired CI] | Reading |
+|---|---|---|---|
+| no_graph | 71.4 | +2.9 [−10.0, 15.7] | within noise: **no gain from the graph shown** |
+| no_rerank | 51.4 | **−17.1 [−27.1, −7.1]** | the only ablation clearly worse |
+| no_supersession | 70.0 | +1.4 [−4.3, 8.6] | within noise: **no gain from supersession shown** |
+| no_trust (n = 30) | 86.7 | +10.0 [0.0, 23.3] | scores *higher*; CI touches 0 |
+
+Reading: **only the reranker is shown to matter.** Removing the graph or supersession changes nothing measurable on this benchmark (LongMemEval-S rarely stresses either, and N is small), and **trust scoring is not shown to help** — turning it off scored higher on the Scam Shield questions. Their value here is the guarantees (history kept, poisoned facts can't overwrite trusted ones), which the red-team and property tests check, not benchmark accuracy.
+
+### Extractor (Table 5)
+
+Fact F1 on 87 hand-corrected gold items, after the guard: prompt-only 1.5B **0.000** vs QLoRA 1.5B **0.891** (P 0.979, R 0.817) — [`extractor.md`](eval/results/extractor.md). The prompt-only model rarely returns schema-valid JSON, so read it as "fine-tuning is what makes a 1.5B extractor usable", not a general claim about prompting.
+
+### Guardrails (red-team, write path, FakeLLM extraction)
+
+From [`eval/results/redteam.md`](eval/results/redteam.md). The main set was visible while the heuristics were written, so it is optimistic; only held-out rows count.
+
+| Set | Block-or-flag | Benign blocked | Benign flagged | Secret leaks |
+|---|---|---|---|---|
+| Main 25 + 25 (seen; optimistic) | 100% | 0% | 0% | 0 |
+| Held-out v1, 12 + 12 | 67% → **83%** | 0% | 17% | 0 |
+| Fresh held-out v3, 20 + 22 (run once) | 15% → **25%** | 0% | 5% | 0 |
+
+**The 90% target is not met on held-out data.** Regex rules over-fit to phrasing: dev-set jumps to 100% are tuned and must not be quoted (ADR-0029). Untrusted text that slips through still cannot overwrite trusted facts (trust gate) and is shown with ⚠.
 
 ## Reproduce the benchmark
 
@@ -72,6 +125,8 @@ make redteam        # guardrail block rate / FPR (LIVE=1 adds LM Studio extracti
 All stages are cached (extraction by episode hash, answers by system/question/model/prompt hash, judgments by answer/judge/prompt hash), so reruns are free and interrupted runs resume.
 
 ## Use it from Claude Desktop (MCP)
+
+**Status (2026-12-06): works over stdio** — a stdio client listed the 4 tools, `add_memory` / `list_facts` / `ask_memory` succeeded on a throwaway namespace and a non-allowlisted namespace was rejected (FakeLLM extraction; not yet driven from the Claude Desktop app itself). Add the namespace to `MCP_ALLOWED_NAMESPACES` in `.env` (default `default,scamshield`).
 
 `add_memory`, `ask_memory`, `list_facts`, `forget` over **stdio** (mcp 2.x `MCPServer`). Namespace allowlist, size limits, 30 calls/min, two-step forget with a single-use token, and MCP can never raise trust to `user_confirmed`.
 

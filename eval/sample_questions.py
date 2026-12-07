@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from eval.datasets import LME_PATH, LME_SAMPLE
+from eval.eval_data import LME_PATH, LME_SAMPLE
 
 FLOORS = {"knowledge-update": 12, "multi-session": 12, "temporal-reasoning": 12}
 SEED = 13

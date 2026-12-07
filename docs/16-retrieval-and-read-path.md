@@ -88,8 +88,10 @@ Rules first (fast, deterministic), LLM only when ambiguous.
 ## 6. Sufficiency check and retry
 
 1. **Rule gate:** sufficient if top rerank score ≥ `SUFF_MIN_SCORE` (start 0.35 after sigmoid) **and** every linked question entity appears in at least one evidence item.
-2. If the rule says insufficient, or the router flagged multi-hop, ask the answerer: *"Given the evidence, can the question be answered fully? Reply JSON {\"sufficient\": bool, \"missing\": str}"* (≤ 40 tokens out).
+2. If the rule says insufficient, ask the answerer (in `SUFFICIENCY_MODE=llm_check`/`fail_open` also when the router flagged multi-hop): *"Given the evidence, can the question be answered fully? Reply JSON {\"sufficient\": bool, \"missing\": str}"* (≤ 40 tokens out).
 3. **Retry once:** rewrite the query using `missing` (LLM, ≤ 60 tokens) + widen plan (`hops+1` up to 2, `top_k×1.5`, `mode=both`). Second insufficiency → abstain with `insufficient_evidence`.
+4. **Logged reason:** the trace's `sufficiency` event records `rule`, `llm`, `mode`, the model's `missing` text and its raw reply (≤ 200 chars) and `fail_open`; eval answer rows carry the whole trace.
+5. **`SUFFICIENCY_MODE`** (default `rule_only`, ADR-0034): `rule_only` skips the LLM check when the rule gate passes (multi-hop included), so steps 2-3 run only when the rule gate fails; `llm_check` is the original flow (steps 1-3, LLM check also on multi-hop plans); `fail_open` is `llm_check` but answers anyway when the check still says "insufficient" after the one rewrite and there is evidence (a warning is added). Measured in `eval/results/sufficiency_variants.md` and `eval/results/new_prompt/`.
 
 ## 7. Answer and citations
 

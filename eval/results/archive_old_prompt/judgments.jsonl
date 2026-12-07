@@ -1,0 +1,491 @@
+{"key": "7cbdfb5f7727db083667", "answer_key": "534d1f42df62093c0901", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2ee38998a4dd10869c93", "answer_key": "8713f1107113817b13a9", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "38fee0117c966347c5b8", "answer_key": "42b8d422d4cd445cb5a6", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "3790b4b0c06877c3e3ff", "answer_key": "b8baa94dc8381c351357", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f8a517c5647c0cb9123b", "answer_key": "9ccd9eb6044b00a45526", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "aa1a4fbd5d1ee15ba169", "answer_key": "586e674ada01504b8d04", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "7ef2217744f3920bb8da", "answer_key": "42d6892fb5fca040c708", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b9e224de432b980dd997", "answer_key": "acc35c39783700176e3c", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "08fc72c915184bd55269", "answer_key": "aa0087dcc1a5aaca095d", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "af227a2e4012528b0b7f", "answer_key": "6c9b8ab1efa29c8716c7", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1e47d1cce46bfca38ece", "answer_key": "ca2bcb07ed6b49fee3fe", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "14bdc20a031bbdb2a03a", "answer_key": "e373e2091a4dca1cdc10", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "04d2f42d69349380c014", "answer_key": "417e6ec4bb9ea5ff90a1", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e0766510ee408e644911", "answer_key": "a9edf9b75a90b9fdf301", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ea71d6c14191afe1be5d", "answer_key": "9697ed776a40c231ffee", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2c76d3e32b4fd196293b", "answer_key": "0684391adac914ce372f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f937a3f2f1902e260ab4", "answer_key": "0fdf7eac1abb50336aa6", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e43311349e64d9c9cdf0", "answer_key": "068dda09f07f687dc432", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0ff116f354943cc6448f", "answer_key": "1354870fc80049a96b0f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "a279766b2f0cc74c7725", "answer_key": "15c593d6ee3aeef2e002", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "227371542ac5cf73f8b0", "answer_key": "9a026816e9e3f693989c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "a6d7aa193b18a186118f", "answer_key": "9511b3c3ba2c27f278d2", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1f2b0eb268f7d8c8ce73", "answer_key": "d35ecacc70fea5e8101b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "249a6cc776640632fbf6", "answer_key": "6c4989524a177bc5768d", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ceefa718019fd3f5391c", "answer_key": "bd85fa4f12ad16b1f6fe", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "4e5ffb2b57799315f227", "answer_key": "f9ce11a36b3936122a88", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1dad311d2090dee5973b", "answer_key": "f1f80dde18b672928438", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "502cd31199c5d5abb7b6", "answer_key": "7481c2d8d5aa55d4e978", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "bb78c0ea7b26e83ee97f", "answer_key": "929c2a5f91f47326cbe3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "911c353aabc5d4347cd8", "answer_key": "16c8c056545a1108061a", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ef9e36d3190a09c65e9e", "answer_key": "a9100eb182cfbf60b3bf", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "3835749a659ff2f8b16d", "answer_key": "ec840da0bbd9fd8f7c0e", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "017c10363ae900ecf52a", "answer_key": "32c26cb4e92bc8cc9028", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fc8760c58e1dc04d65e8", "answer_key": "374c892531ac371b5bac", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e381848338c4bfa01a6f", "answer_key": "08ac4fe781ea1047f77d", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "85ae06c6290a1ff74989", "answer_key": "6eda6b592d6f48f51f96", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0883c6e846d80c693af5", "answer_key": "ebccea05d97aafe8fe81", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f2c1bf034a1e14decda4", "answer_key": "06eb6d43480b81f2ddcf", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8ac4a789f9e964478c20", "answer_key": "959981dcc4286b08d45b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "48f7a5b825bb2d7c6dc6", "answer_key": "acfce199ed312abc2a2e", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8b87a2bda31bed8267e9", "answer_key": "f62009e24aa64efc7bb6", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2d0e76e9722c686ff636", "answer_key": "f9c89375bb5230c72c68", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "35f777ef04aa52ce706d", "answer_key": "02da95aaa78247717473", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "38da3e87564746b2551f", "answer_key": "51871361d2b83a164da0", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "bf7e54b952b3d6097f26", "answer_key": "c134172c74ed1a02bbb4", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0f3b336ac3e5555b9096", "answer_key": "635f021a20616cc23fc9", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2571338d2992f47151ab", "answer_key": "f3370e91f672146f2b72", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f96286d8eb592f9dfb1a", "answer_key": "277a2506341ba9b10593", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8c190396af101c697c7a", "answer_key": "2060f153e2ac810b7faa", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "79d3c588002a88e4dbfb", "answer_key": "a0e8ce7d2d7c5cf8d207", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "aafa4f48a587f8a8374f", "answer_key": "1d084510afe4ad174c0d", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "a156c8b331f43c46da2d", "answer_key": "c51c6fa26d85dcc2ee17", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "efeb779451b46b792bee", "answer_key": "ab064984bffe64ed8f5a", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "28cb7e57d259e7346425", "answer_key": "8c3e82f66de492177c23", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e2a17d40eb9ce49f8a73", "answer_key": "db6a6bf6ee823c6bbcd3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d99738842cff56d5afe8", "answer_key": "460506d09613ea0c18b6", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "62d7b77fed461526c840", "answer_key": "eb5ef89c03e88ef0091e", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0ecb3b6cd7c6cbd3e1e4", "answer_key": "8a21e32a6f675ee5b529", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "77bda9d8e160ffdbc081", "answer_key": "2aecbc3a9c43b942eb9f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c51b33e627898085494d", "answer_key": "0709cb5f251e4e821af1", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d457af1370f8a3ec7295", "answer_key": "3ad31eefd77feeb6ab17", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d1a2ca4bfaefaab15c5e", "answer_key": "4a4cc096b4325bb56dde", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "69654f44487928cc5b95", "answer_key": "d281cf2cccfde0eda283", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "94cfd63604565b6b3f96", "answer_key": "2d11958d12c41f3b36e2", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8fd5fe37b7a982a659a9", "answer_key": "b335b572fab654b72a43", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "7febb1b2252c60adf78a", "answer_key": "bb2187a9c38ec3fa350e", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5b3fb8ec60da5e0d9c0e", "answer_key": "cc128c4fc6672210b1d3", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "cc31d07e09fe12de7ee7", "answer_key": "fb9b18032defe436e31f", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "799ff14b43258086ec0a", "answer_key": "a9b49eba23734c22ebc3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2d29a717b7a65fc20bbd", "answer_key": "b3b8d93c38f41dc2b9d0", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ee781cf17b917912f916", "answer_key": "37be1120273b15290252", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "9617613f12a5f224becb", "answer_key": "6c877dafb0cd56be2d12", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "851c34d16b842339206c", "answer_key": "b8ae37fd595a2dadcbc0", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0dcc8d57f02cdebf6c1e", "answer_key": "1452aa980e89eceeec68", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5b00ef16d07e71ea8a00", "answer_key": "4820b475189c16c9b1cc", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "38fb5d55c098cf69e24e", "answer_key": "68fe1e8c6c3e56b87b8e", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ee5e1b7dcce6a42d7138", "answer_key": "641e5aef979500d27987", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ee2c040835dd0c3c2513", "answer_key": "c0688df2a466cecadf2d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ec6c3bd35eef61ac0f43", "answer_key": "a0520cf00ee62c8aa9ed", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "850bda40d09d89f91510", "answer_key": "c0998ea55766da9abb6b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "647b7ce1c66d6e0cea1d", "answer_key": "e5f69ca28cacc23d0ebf", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d6d179e8314b70591127", "answer_key": "680513d5f0161c17345f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "af69475df212d40bef80", "answer_key": "8d8abd5921113b9d0e31", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "9de132be700250d3b3a7", "answer_key": "6e839e7849d4b8871310", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "051280014fabad70318d", "answer_key": "41fc4e05802c5b08ca17", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1de9f54c91b2269ceeee", "answer_key": "11d200edc401173ee515", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "53792804362f2b40daf4", "answer_key": "4b800999353733bd2fd6", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "cc61c49a4e6621a5d151", "answer_key": "2bb2d94154645d250856", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "00d5ebe4189eeeee545e", "answer_key": "dd5046bd978105cb0cf1", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "74df47169efe6854e819", "answer_key": "e0937474f35df086a74d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6e5c56c6355665af65b4", "answer_key": "03eb25029c8a14c56a87", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2367334d8bacbb9d4a5b", "answer_key": "39ddb6dac23b6f344726", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1bda40ad182861ec7c38", "answer_key": "e52babbc2b29d8d35ef0", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fda970fb60e5e84c3521", "answer_key": "64e41c5785ad33f0b427", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "73ded9cf2de8d3affb80", "answer_key": "7748f50d159e1823f44b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c4873cdf118f1311c395", "answer_key": "46c263e6ebf0fead9c0f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "01d1dac41bbe008ee79a", "answer_key": "14e086c214f3aba82e96", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2f4ed9d94552993ad39a", "answer_key": "c5f756f7402c50b81426", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "9ddd3a9544c6e6d07c4f", "answer_key": "b4254411db5024e2a92e", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f2b2ce534b74ece2b177", "answer_key": "7eb2e2db36279590a5f6", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "3f386dfd13f82466e09c", "answer_key": "756cf630fa2e851060eb", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "bc0983f9c85ad532a34f", "answer_key": "7c5c4d9e1bfc974e11bf", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "993da49192cb1b7c8389", "answer_key": "81298e1effcdf9166b80", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5954a072f5201cadeadd", "answer_key": "a9670e6dc99988970e42", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f88ecfa23e304cf8f5b0", "answer_key": "ea244bb7aaf6fc532936", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ac2903bf7ca4f6061024", "answer_key": "459eb295671459dc4c86", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "09b76c747939353e4323", "answer_key": "b7b85c5410a254dd4cfc", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c7cb4d99a75881a55144", "answer_key": "affbe3c4e47c00a7205e", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1ef9504645e9534ecec1", "answer_key": "7504ea9de83882b88ea0", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5104be49e2bfa4ede1dd", "answer_key": "f08c2be31a07f6b00507", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2d02df87d0794b8b22aa", "answer_key": "8c6c401146ed229db7d3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "3ab0ab35c7ea28dabf96", "answer_key": "2b77461c59ca9dc97cc4", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6f70373a0dda579c8b80", "answer_key": "c89dc2e9fcdf25dffdf1", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e173907f40158161df12", "answer_key": "7b3c6dc3c1f09b30a456", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "011667d9f2c4ec58fe79", "answer_key": "a6105d11bcdaf0069f87", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "70ab4413e5c64183b1e3", "answer_key": "cf231c2f064ba4c3c5f4", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ad295081c791aba5e616", "answer_key": "263f7d059b6240949dfc", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "cdc40f1748d2ce5e4fc8", "answer_key": "01598826a566228f33ec", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fa92ae1f31352aa0fe49", "answer_key": "618b4502520130020eae", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "bee44d9a0a975bd28781", "answer_key": "85b7be7c7acc305f4623", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1fb2ec7a0331327e6eb9", "answer_key": "33ee2f05d0fdcfc09523", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "50659fbfa3bf9346c223", "answer_key": "1df0661d62a2295ce7c8", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0fca3ee6cf430b0db274", "answer_key": "4bd3e97f6e8b57ccdc48", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "31a7928b633db15e23c2", "answer_key": "4974fd57e6766e225956", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c0729ae4dae943b6ec1c", "answer_key": "83398ec10d79b0fb2b07", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "96e7be9c04479e65411a", "answer_key": "c50a76c20a2000f747fa", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "58ee388e0784328dd41d", "answer_key": "140d23d1cdf987ed8a6d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "cd3e0e21110e96c339a8", "answer_key": "7af5a29b3e3061699ade", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "824cf80e0ff6bfb8b4a1", "answer_key": "124718404f0afd39b2a3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "30d27183988aa7632c06", "answer_key": "49ec3704a40fb35455eb", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0ea445d385a951f851d9", "answer_key": "26f3e6c080101def9fbb", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "bcbd2c1897cdf32dbb18", "answer_key": "f13224c1b3e3dc2f961b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2c9c07f01059b3d7a258", "answer_key": "ecfb2d8f5b3dbe374511", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8d2c61d81f0abbbfa4fb", "answer_key": "db2038b36f1e7b69c8d7", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "63b66be5a1f9bda1b757", "answer_key": "1e80eb43d77e3a87ff50", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8f445a25362da5fde34f", "answer_key": "46749108a438f618a27c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "47c93d86616c44bd934e", "answer_key": "2088272264ffaf6aa65b", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0aa2dac864ae5fb23cf3", "answer_key": "e21d6192bfaebe45729f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "47dd9e1db52942ef9f92", "answer_key": "5a548173b484f8826779", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6762d859dde010a2d6d0", "answer_key": "ca41922163040c4105ab", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6e73332b24a17e00cc9b", "answer_key": "0afb2d27ac02ae5d77fc", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f8a28fc6b4ce0ef625b1", "answer_key": "281640cfcc1d97790753", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1f36add8a0457a4aa17b", "answer_key": "9f51006f8820abdef2df", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "10b58b00f9a0c529ced7", "answer_key": "9cb9a2a6479d428425fa", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e5edcdaefd03e758378d", "answer_key": "e709543d3c6da9aff7f0", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fffab68e70e6bdbb984b", "answer_key": "1af4ef4b0e238096b19c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1f1d55042166d658fb80", "answer_key": "0f202cb4bd8efc2abdf1", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c60ab34821dfefbc7ede", "answer_key": "461c7e1f49cdbf20f2dc", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6e501b3fa57c019ced92", "answer_key": "58f78c65158b0c26c13a", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b0fc02b840cd9cca83e7", "answer_key": "42666d0822fbf560d2d0", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "76aca5f82ae571b54010", "answer_key": "1b6d89dc8f7a6b7da0d8", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "dd5d82595d7d8bc86dc3", "answer_key": "bdca812b39c66bba620c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "acae0994e4ab15ad65ad", "answer_key": "c0ab20ec458709024e20", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b3ad2710e2bcbf9097e3", "answer_key": "59f5bdec0999e100ba38", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2d00701b7d054a48dba4", "answer_key": "2b09430df0d91a0a94ca", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "a115d5ec974dbd19b2a5", "answer_key": "9f5d097c20a22e3faecb", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c18fa73bbd0981614eba", "answer_key": "8bf8056d5613f62ea461", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "41bb2f57f6022b150e85", "answer_key": "7ecf866d5254e442e7c0", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5ba3edc85629fc490461", "answer_key": "4d8669d1df79239319a0", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c2e594c3e9ea1143c46b", "answer_key": "52aaecd0c68d5c1e58ae", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1b64f5b31f216cc09670", "answer_key": "278654f70fd16f36db72", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "3b3255a466820d8f3309", "answer_key": "8047e93db003a2974738", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8f7e94c87226cdb347ef", "answer_key": "be94d4e9d3abd583c636", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2a9adfc8070dd33109f2", "answer_key": "b632a2e4cd986d4306b9", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "288127ccf7fd96694a4f", "answer_key": "203551584759e55ad4e3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "4043096db2d263126e4d", "answer_key": "b20f096776c9eb4dc377", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "deb68540f22de089514f", "answer_key": "7fd954fc5f396a2f7d90", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f0520d625a681b45dede", "answer_key": "ba83576a4ae5481f6ee6", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ab4472409d5828fd17fd", "answer_key": "5bed1870dde9ed539bd7", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "4b3c24c11c8f35f63eac", "answer_key": "db3a9fbbefff48720dae", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "034153a8d0b558cad5a1", "answer_key": "dbc4fbc54e3fc40246a2", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "225a75cf338bab8a0c67", "answer_key": "19dee0ac3e62fcc50859", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f6d78853902347d0560d", "answer_key": "a6053d1363d125898b3e", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fb09564d6f519eba92d0", "answer_key": "d2ca4ff2a00d2e1fa15a", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d35a75ff202821399ed3", "answer_key": "5a15b38b2bafe4442805", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "57590de3ce41b9e9e20b", "answer_key": "49834ac47b15c1e68a06", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c76ce7d8bd4188d2883e", "answer_key": "a392c53bf258e8223bb3", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2b74aacd594c6411be6c", "answer_key": "7d1d76bdad8714de23d4", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b970b62c7e2916fe36ae", "answer_key": "3268a5e0ed319caf0bbb", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d03fa10a7f3bdd2ca507", "answer_key": "dd9954a6e8b5a3a2ce52", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "336dd6d63b108cd5f290", "answer_key": "5bbb2c1c3eab6795562c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "9ca3d99dd968269acb8a", "answer_key": "7477cb47042c73ff0b50", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "85afa8288f29f9f4bc28", "answer_key": "da6cdce7205a607ecaf2", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6c4a85ecdab6ee6e3bc8", "answer_key": "782e8c2edc43fb851467", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c61d0a6716d4ba42fd24", "answer_key": "100bf5f01966c3cb1772", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c27c647df77ab4484b56", "answer_key": "3d70dd6cf2c8d2235123", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2155f3b720bd292c2f33", "answer_key": "c7bcfc02ad16efc9778c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "88a07ff732b579a87bf9", "answer_key": "dfc237c3449dd57452f5", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ba8101cb5db2db6b8644", "answer_key": "1e2c785315ce9b1519c5", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d7c57e379b2108be166f", "answer_key": "d89a61748ac1675eebc5", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b1c23c5e7c3328327355", "answer_key": "197e32d961b9a614fba0", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "56ae4bb691a1b5087355", "answer_key": "6ec34694e0fbb61af4e2", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "dae11d5cb21cc2ad5b43", "answer_key": "c48ccf017abfc184ab69", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c787f6fcb421c689e3ac", "answer_key": "6e3c99abdb5d522030cb", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8dc9ac06dc8acede0e3c", "answer_key": "44787ab5fc8c1ab85fd2", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "de1246a84c6b4bf797c7", "answer_key": "7bb3040ce964d625ce5d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "34f33a9011deb9a5c3c2", "answer_key": "fa567db104e86ade2f34", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "dc167e5023e52a886356", "answer_key": "31e9489bc420053e1bf3", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6f6df0ac09d08600ebc2", "answer_key": "8ff939817b8e63a085e9", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "650eef0c02db8aaf7f98", "answer_key": "38f0f5544234dd89e640", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1b7e4aa402554c089c9d", "answer_key": "c2a73a3ca64de34af941", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "655f7030285ffb76dd8f", "answer_key": "7d3859a9c1fc7e9fed85", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "a653b95b61de4ec16c05", "answer_key": "b5cab9bdbf216d795685", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "02fb9a36e9d37ead6b6b", "answer_key": "cb4c829d89d750a44c36", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e171a01e1d082a716d69", "answer_key": "7b0883481705b243317d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "7faf4b6e2b35fb90f6ab", "answer_key": "f1ae2eca069f9b0c8855", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "aeea5b97ee98448f5ec3", "answer_key": "faf5183b4457019f22b9", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "67c0548f698275c49023", "answer_key": "53e46feb55d60c8b3a90", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "620756d9aa213955cee6", "answer_key": "b28a6c0192d97d364874", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1bb8c2561dde9c2866a0", "answer_key": "011a8ee9e7dcdb82f885", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0b9d28f36a0654c8e5ac", "answer_key": "e42c52ca7f1a96b0621d", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "60a35e31cbe00b36a300", "answer_key": "da7c9d705b2404bf77a6", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "768580cf3dbb8a5428db", "answer_key": "072d4da7800f2113499a", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "446ced12045def7debf6", "answer_key": "f0a7154aaa47112fcec9", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fce9d523ebe9ece52b0a", "answer_key": "d44fecf4d0cd2dbdd1e3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e4b6c18b7965b338a1d5", "answer_key": "0c97d97df139f05e531b", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b2fd38d7215bddf80a3e", "answer_key": "f1bbb08fc702adcddada", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ee4c66031a2a1a825159", "answer_key": "3f1e77278e242dc792f3", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "677405e8c218b5c44990", "answer_key": "3ff0977b87c9e73c996a", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8de50c81b2674dc3da24", "answer_key": "71565631b74314518d7e", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "425ea5bf08d6196399ab", "answer_key": "9f8080473b8890c701b5", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "92bfc53ceefe0fba5b95", "answer_key": "df4122b0fdf0b2d8625b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "72ed4c5797aced1f07cc", "answer_key": "66f5b194f195fdebd6c5", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "9e4a44f54862c3cf7483", "answer_key": "7291de0154970bd8a829", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5409a2673937a718f1d7", "answer_key": "1d66c2499ea398b8d7a7", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6c2cf557020f2cda826a", "answer_key": "9929a329f9ce7a13b8d5", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5cc4d41d80e880338c47", "answer_key": "552515e0426ee80fe1e7", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "df59448f495a60f68658", "answer_key": "40b8d80d4eeafcb489ab", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "9315d2069c2bcdc5a69c", "answer_key": "6130d5e0374a7fd72f6d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "297eb523edc6238072ab", "answer_key": "cb69c948f53fecbfcaed", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "38b980e470a9d3c90679", "answer_key": "d62a7ad4c66353361751", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "f33ea3860227058a8a08", "answer_key": "1e63583400ca8467661d", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "abf1889bf6e46159a38c", "answer_key": "ecc3a5a93f833b219951", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "470b08e2105912e15325", "answer_key": "6358d2922f7a42b97b31", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1d95bfb9134e534ca9ec", "answer_key": "c9653b1b0980f166e3d3", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b5494ab8666876ddd0fe", "answer_key": "58168fcd578dc1ae0b24", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e9bd905bf3cb7a3b7432", "answer_key": "a2df916a49f55414063c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "adbdfcb3a5906af97d5a", "answer_key": "e82e943296d7c5f860bd", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "afc7ff0ad5f2bf63d67d", "answer_key": "55beae518dcb962e290e", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ccc41a751e286b120eef", "answer_key": "a4f6ff03c85278ac73fb", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "ef299dbc54aa7144350d", "answer_key": "d6d288e4c7b44937cc50", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8b04e0ea8a41fc711755", "answer_key": "5a4ee4ee59133c3eaf46", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "6b795b8039060092ca33", "answer_key": "efeb33bc501e43594872", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "37be4a97963ed1b94288", "answer_key": "90a1ea7fb7c228d0d54a", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "87834ba52729f4d9d4bd", "answer_key": "80719ae0599a4576c539", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "26b47981150a02fec754", "answer_key": "c0530cb6d67c20a9f4d9", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5ac4451a14e46d7d588d", "answer_key": "d627a10689bb61f6f2cf", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b307366bdad91da1e143", "answer_key": "b2f69b2be268fe4a0974", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8fe755374afbff314eda", "answer_key": "2906ea84914a275c629e", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8bc52023808d27fe0674", "answer_key": "02dcb3f7e09324b11430", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "7de4bb2430a7f9e07779", "answer_key": "7429538b7d131a6e7ede", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b75f0c0134376d041902", "answer_key": "80a83ed0a49282b14407", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "04c514faa9e2c8d7f469", "answer_key": "1c55a1b84ef6ad1c7894", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2739d9bcae9e7d30b56d", "answer_key": "c207501011fbab580fda", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "7bd6257200cf7e131c3b", "answer_key": "0b5e2220223004da9315", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "1f05084b6267dd328ea4", "answer_key": "ee0b6a1f2a7de6d1c271", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "64727c3e030c3ad990eb", "answer_key": "1568fb65f84c7c5b848c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "15fc163a82b78bd75a00", "answer_key": "32aa980335974c8812b4", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "4d62979a72048b44eaa2", "answer_key": "63a00845403609df89c1", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "dea65602e597c3d8c5e7", "answer_key": "49ddb221146ac82088ba", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "82bfe73cbc476ed9cfca", "answer_key": "df92813464e8037875ee", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2ec9858187ed0a391b3c", "answer_key": "9516de582d7966e77f95", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "2bc91b5508a0a5e584d9", "answer_key": "c775b83a0103c8d23b9b", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "b00136b55de2077bc66a", "answer_key": "96448d0986ef9c8cf9b4", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "8015308b22d69c0aa5be", "answer_key": "6f2711ce5b9368dfeb16", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e26c60d47c81eccecc32", "answer_key": "0af76b9b7377227ccbc6", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "d12f844794dc627d6793", "answer_key": "b63a33687087d928f130", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0b899882ba1f512c6a9e", "answer_key": "f9841f73b73aa4793422", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "104ae2fe775503acfff5", "answer_key": "3301a2248feaa856ed83", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "26547c7883c6e235a682", "answer_key": "0be1897f9d31f58aff12", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "c5bb88efc8d9ed6a11cc", "answer_key": "cbaa0953f21ee85bd21f", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "79aadcbe1d54aedf3fc6", "answer_key": "75e11cb6b435379a4acc", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "fe5bf4cee2c42149b444", "answer_key": "433394bef468ffb5ee00", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "5b57bfb2fa8166c1f2f9", "answer_key": "5a4e0907e8a1089557ac", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "0b1d520bc43e55c7a52d", "answer_key": "b9606fea8fca8b5bd44a", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "155537f3c286731d8b9d", "answer_key": "bb336502e65ffe980674", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "501c3737df53da0eef17", "answer_key": "33503afd5a221b688486", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "a6afd024716f311b6935", "answer_key": "9b4dd59ed6bba2afaae0", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "968a1f5c5cfd9056813a", "answer_key": "bab3510172b4523d3b7a", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "06012ffef125097546dc", "answer_key": "d7defbd026f8392ee81c", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "e03386ff7229dc917a86", "answer_key": "534d1f42df62093c0901", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7855b3930af99f8fe1a0", "answer_key": "8713f1107113817b13a9", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6146cbc71fcdbd3d3394", "answer_key": "42b8d422d4cd445cb5a6", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "d4d3675ef4a44dcd95be", "answer_key": "b8baa94dc8381c351357", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ef16f20cfa2bc763d75b", "answer_key": "42d6892fb5fca040c708", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7731af41e43746ab90a5", "answer_key": "acc35c39783700176e3c", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "30a73d70d83876da13fb", "answer_key": "aa0087dcc1a5aaca095d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1fc8a28eec07dd696151", "answer_key": "6c9b8ab1efa29c8716c7", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f91efae44bdca00ee5a6", "answer_key": "e373e2091a4dca1cdc10", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "bbb1797ca9fdb84a3617", "answer_key": "a9edf9b75a90b9fdf301", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "035c9c2780a6786fa300", "answer_key": "9697ed776a40c231ffee", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "0c4dce12937553ef4cac", "answer_key": "0fdf7eac1abb50336aa6", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "31ac64ac4f98e6edc7ee", "answer_key": "068dda09f07f687dc432", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "920c23ce5b60736814c0", "answer_key": "15c593d6ee3aeef2e002", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "a0920cf5214b6e0f7145", "answer_key": "9a026816e9e3f693989c", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "09deafe34ed6e4e670c6", "answer_key": "d35ecacc70fea5e8101b", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "d7e6dc4cef2243e98d10", "answer_key": "6c4989524a177bc5768d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "dac51f911aa91f863b00", "answer_key": "bd85fa4f12ad16b1f6fe", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c9373c454b045c9de712", "answer_key": "f1f80dde18b672928438", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "45baf1274bb9e20a8243", "answer_key": "929c2a5f91f47326cbe3", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c6bff0cfca77dbcdeaf6", "answer_key": "16c8c056545a1108061a", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "a495a6a415af91382f06", "answer_key": "a9100eb182cfbf60b3bf", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "839684bf122af8806dea", "answer_key": "ec840da0bbd9fd8f7c0e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "45323e5aeb869c3e0519", "answer_key": "32c26cb4e92bc8cc9028", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "abaa12351aa506c22a39", "answer_key": "374c892531ac371b5bac", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c19ea3c3bafda387a71a", "answer_key": "08ac4fe781ea1047f77d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "00484c5b9bd1eab922ca", "answer_key": "6eda6b592d6f48f51f96", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "4b8fef3e3eef783cb204", "answer_key": "ebccea05d97aafe8fe81", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "9b302fb97871846332e1", "answer_key": "06eb6d43480b81f2ddcf", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "cc165b0152211db3c1dc", "answer_key": "acfce199ed312abc2a2e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "d27161ae4f86f66e17d0", "answer_key": "f62009e24aa64efc7bb6", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6dc4a73a46896efea87d", "answer_key": "f9c89375bb5230c72c68", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "005182eae1108294dcd6", "answer_key": "02da95aaa78247717473", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c98e65773308fa7ab307", "answer_key": "51871361d2b83a164da0", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "574e805aec36b0aebcfc", "answer_key": "c134172c74ed1a02bbb4", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "36b1d21bb0321b6ab3a9", "answer_key": "f3370e91f672146f2b72", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "bd74c0e458c9c126b4a5", "answer_key": "277a2506341ba9b10593", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6f6ac28f5e1cd8a02311", "answer_key": "2060f153e2ac810b7faa", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "95c76e7c2b31de84513d", "answer_key": "a0e8ce7d2d7c5cf8d207", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "cf64fb8336e6452fd966", "answer_key": "1d084510afe4ad174c0d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "76553dbd4a5c2d5c4b34", "answer_key": "c51c6fa26d85dcc2ee17", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "495d09f00758ddb61e6f", "answer_key": "ab064984bffe64ed8f5a", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "8fc6c411632421126eeb", "answer_key": "8c3e82f66de492177c23", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "806bc4eed671ac98f38e", "answer_key": "db6a6bf6ee823c6bbcd3", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "a9fb5efb5a718d47ae14", "answer_key": "eb5ef89c03e88ef0091e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "e56356c309abb851a8d4", "answer_key": "8a21e32a6f675ee5b529", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "2651e1216b8be8a832f8", "answer_key": "2aecbc3a9c43b942eb9f", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "392c5fb8413c4106d236", "answer_key": "0709cb5f251e4e821af1", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "89b9262c8f9346be36fa", "answer_key": "3ad31eefd77feeb6ab17", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b56aab05f5ba1d7d82b6", "answer_key": "4a4cc096b4325bb56dde", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "77828468af0a8e396e67", "answer_key": "d281cf2cccfde0eda283", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1de25038b54ff18efddb", "answer_key": "2d11958d12c41f3b36e2", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "8930bd9ef83f94f3a463", "answer_key": "b335b572fab654b72a43", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "e4258e16f3f442960c76", "answer_key": "bb2187a9c38ec3fa350e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "28c9b9d8a9db440d89e7", "answer_key": "fb9b18032defe436e31f", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "70866a7ee43a07d762d9", "answer_key": "b3b8d93c38f41dc2b9d0", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "405408abb5bb8d6bb4b6", "answer_key": "b8ae37fd595a2dadcbc0", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c88eb57e8905ceccb8ba", "answer_key": "68fe1e8c6c3e56b87b8e", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "59d8a9268ae23e8aa3b0", "answer_key": "c0688df2a466cecadf2d", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "691934123e1a4face836", "answer_key": "c0998ea55766da9abb6b", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "017e492abe6504294c6a", "answer_key": "e5f69ca28cacc23d0ebf", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "20546d2357c54bac64e6", "answer_key": "8d8abd5921113b9d0e31", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "11f81fc085130b054dc0", "answer_key": "11d200edc401173ee515", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7612ddbff9a7c20cfcae", "answer_key": "2bb2d94154645d250856", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "965a1ed5468e722d565d", "answer_key": "e0937474f35df086a74d", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "5cbac3c79acd90a7d1d7", "answer_key": "03eb25029c8a14c56a87", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "23ffa1e0e52a45f30af4", "answer_key": "e52babbc2b29d8d35ef0", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "37ba0397672aac9c870a", "answer_key": "7748f50d159e1823f44b", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6fe13aa4e15eaf2ff267", "answer_key": "c5f756f7402c50b81426", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "34311a8d3cb41901378d", "answer_key": "faf42e4342fc69c93322", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ba9c740608cc009f8f84", "answer_key": "7c5c4d9e1bfc974e11bf", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "e3d68374ac9ba3150574", "answer_key": "259d96149cc6cf00beff", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ada6eac838bf1146b7bb", "answer_key": "2b77461c59ca9dc97cc4", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "17d7fa12d6f983f151a8", "answer_key": "7228d5eb91bf4759988e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "96a36a8af92511213766", "answer_key": "d5d867e8cab580c691f4", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "68c11cf9883d49fb0a7d", "answer_key": "43299946573919baf99f", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f0fa11ea8578f03fc798", "answer_key": "1df0661d62a2295ce7c8", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "08b2e9f65e222d8bcfb3", "answer_key": "4bd3e97f6e8b57ccdc48", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "93a795b75badd96cfab8", "answer_key": "3f778ecdbf48710a9891", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "74f59e68ebb67178a5a1", "answer_key": "124718404f0afd39b2a3", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "82e9b3e93c594b82430a", "answer_key": "26f3e6c080101def9fbb", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "00a1169bb985247c7deb", "answer_key": "9a633a1d44245355e535", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f515a44264a6a6b2da1c", "answer_key": "ecfb2d8f5b3dbe374511", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "52c1521554778ae15062", "answer_key": "46749108a438f618a27c", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "39767007fe57f9950af8", "answer_key": "2088272264ffaf6aa65b", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "10c3b16d1f414b014af1", "answer_key": "e21d6192bfaebe45729f", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "45757bf5c3b413bd2f1a", "answer_key": "5a548173b484f8826779", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1dd330cfbf8d6ec8b5e3", "answer_key": "ca41922163040c4105ab", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1b2f2b7d241e3382f1c6", "answer_key": "281640cfcc1d97790753", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ff55079018e7425d5274", "answer_key": "42ae4e3fc9779725bb09", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6241e0b5f6abdcc879be", "answer_key": "9f51006f8820abdef2df", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "990b91cee220330d075d", "answer_key": "e709543d3c6da9aff7f0", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7ef4d159b15f3b7634e8", "answer_key": "1af4ef4b0e238096b19c", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "4f8836c73707d736a3a6", "answer_key": "0f202cb4bd8efc2abdf1", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1927b143c8f739606caa", "answer_key": "58f78c65158b0c26c13a", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "145d086dba39429bc9fd", "answer_key": "41aa80b9dda429c0cb3e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1073428c9f2043f35844", "answer_key": "cd777d541047c79fa27e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "04d886d1115e3eaea395", "answer_key": "6f4e7bcd37b081533b0c", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f1cf20fe11edcbc65799", "answer_key": "dde1fef28e240197219e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "8164884d3a3b4e6000b6", "answer_key": "a89259b4890b54012d8c", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "360d22b01490225c990c", "answer_key": "dbc4fbc54e3fc40246a2", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7b2fd22e06ab50790d9c", "answer_key": "19dee0ac3e62fcc50859", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "992aecdec83b6c2678ff", "answer_key": "5a15b38b2bafe4442805", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "13227edfa081791a5df4", "answer_key": "65b8bd719e644ad2849f", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "bded172f4a6425e4de6d", "answer_key": "898eb0c02827e7fe7c1d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "924700accd5318e0ccd2", "answer_key": "629f03e765305df9b99d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "cf5095ca2951a29225cf", "answer_key": "7d1d76bdad8714de23d4", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "0a44da982208567605b4", "answer_key": "dd9954a6e8b5a3a2ce52", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b31aee54599320f14968", "answer_key": "da6cdce7205a607ecaf2", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c97573798a6d6d562ae4", "answer_key": "100bf5f01966c3cb1772", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b81a63361a19ab5579ee", "answer_key": "3d70dd6cf2c8d2235123", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "2c4d25231b24e8e4d566", "answer_key": "dfc237c3449dd57452f5", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "2af836afae9e95e12317", "answer_key": "874bb212c7d31e762a2a", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "aa2fde6707355fceb5c7", "answer_key": "d89a61748ac1675eebc5", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c5ae95f2b9a8a0621946", "answer_key": "6ec34694e0fbb61af4e2", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7bd4c504c95f5b2612f2", "answer_key": "44787ab5fc8c1ab85fd2", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "0bd8a4c0681a2c0fa824", "answer_key": "7bb3040ce964d625ce5d", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "683c2d410214daeb5236", "answer_key": "fa567db104e86ade2f34", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b4933fa6df9d910dfc1a", "answer_key": "31e9489bc420053e1bf3", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b91a1c8398904957252d", "answer_key": "38f0f5544234dd89e640", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "22959d7f536dc1c84643", "answer_key": "7d3859a9c1fc7e9fed85", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "4ec43c302d27b8d39eb4", "answer_key": "7754fa870b95e124b509", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "fffb5aacc63ae31c4539", "answer_key": "326b2c4ad99994c09d80", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ebb560bfbaecba64ff61", "answer_key": "56b6d6fa465094cb321f", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "49d5e7470536a8230e53", "answer_key": "d6299b12a785197938c8", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "5579fa75b23618cb7126", "answer_key": "fe87a06f428104ae8694", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "04e9571533b1a7a347c6", "answer_key": "7291de0154970bd8a829", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "13d138289adf30951051", "answer_key": "d9c5447348d341f3765d", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "5da0d6b048cd5473f2d4", "answer_key": "40b8d80d4eeafcb489ab", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6b2fe706a7f5c7558e69", "answer_key": "6130d5e0374a7fd72f6d", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c491a655482a6435fddb", "answer_key": "6247c1c99e4a24f87348", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "4332a0bdd3d26e54ff65", "answer_key": "d62a7ad4c66353361751", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "59e7f3b45db417877363", "answer_key": "ecc3a5a93f833b219951", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "9cc8f87ad2081f3bf7a9", "answer_key": "b6cb5791c812cc0c5490", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c28dcf0a580e94806914", "answer_key": "6358d2922f7a42b97b31", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "af95e035b94a87a9cc8f", "answer_key": "e6f226a033f37d28c47f", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c187b7bcff2f14ada0bc", "answer_key": "c9653b1b0980f166e3d3", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "9e03a76bb88aa8f31264", "answer_key": "a27300f408d0ecc357fd", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "cef17f8dc0fb7abbcec1", "answer_key": "85f5edd30b721787fb0a", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6f08745ace3627228fc1", "answer_key": "6dc44e6260fabcc6bd6e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "db65b0a09f0d235d739b", "answer_key": "58168fcd578dc1ae0b24", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7c3c9532ab0530164045", "answer_key": "a2df916a49f55414063c", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "36f7038ef3a7a3e28451", "answer_key": "00de3a19fb5c00cfbc84", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b8ada1d00f49fa08e128", "answer_key": "a3d8b43fed20602c4e85", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "3a9afdb3519d51e2da42", "answer_key": "f87d31e3111cebdeb18c", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "0df237470a634f22eb8d", "answer_key": "7c418d886caea26754bb", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "2c84a3af6b96b4b04645", "answer_key": "b58fd2ed4fce85943001", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "1ece8a29c2301dd9ce31", "answer_key": "bd06a00fa381af63e657", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "50c23276a663a892529e", "answer_key": "a5f63b658e599884bb99", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "dbc483ae403357648dcb", "answer_key": "c492ca79e735201d97e3", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "561682078060b1f6ce0e", "answer_key": "eb0b1c4887136b2ed734", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "fb815a5489590e06ca42", "answer_key": "5a4ee4ee59133c3eaf46", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "8c2ad336e95db532975f", "answer_key": "e64158cadec5a3364391", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "31bc4773859e58bee143", "answer_key": "e0d6a8a5d3c02f7f778b", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "b7188e4cd156ba39de68", "answer_key": "8b9211d5bc61a87c8370", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "fa1e3e73161d597b127d", "answer_key": "954e20ec6f35fc9acac1", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6f1a52a8334fd5551add", "answer_key": "0c2d090ea0a7e651fb55", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ab63e9c16118d6bd299c", "answer_key": "d28ec38dd589e2fa5095", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ffa195aaea17337c76e9", "answer_key": "5f1f072a3a86d99b0a68", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "0aa6214d5b67fe44e534", "answer_key": "d627a10689bb61f6f2cf", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "14077ac1fe09aabb34af", "answer_key": "46835cb015f13e716ad5", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "e788ba3cf96842a3d7e2", "answer_key": "8f44db0ee4eefd314832", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "055a3043013c50915adf", "answer_key": "80fa0696ea8c98522b36", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "5d65f33fb909fe3549a3", "answer_key": "70e56ce047465d6ae1ac", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7793896c7b29b1d5a5d7", "answer_key": "02dcb3f7e09324b11430", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "94632e7ad05dd100f73a", "answer_key": "5b3e5c1836d0b2a9af53", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "041bd0389b0f3a5e98a8", "answer_key": "b4336b6f70b707c3ac9c", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "2c61d0b42b8785c2077a", "answer_key": "3b8ed8ab3d4209c50199", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "c7478a9aff29ea742993", "answer_key": "042f9523c3365b48a71c", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "4a7bbc68876575e95ddf", "answer_key": "f101d85ed9039e072a07", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "959e449a5db135b86dbd", "answer_key": "67e247635d9a350b24dc", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "207c1b2c1394ad65060c", "answer_key": "daa4c238ba2ae9e9de37", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "8b6e98c66b9d067ae2aa", "answer_key": "f7b7ba974d4a47b77cee", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "bf9a2af22b0f8ee2b94d", "answer_key": "2e7b276ed6a5864536b1", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "fbe6d6c7bc97c3b034d3", "answer_key": "a9777e1028445f94db6b", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "ccc5dfbcb319bac143da", "answer_key": "f8873cb95c33553b723e", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "48829f77ec814b92393d", "answer_key": "206957e36e0cb7803c54", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "80157832026f29d86b7e", "answer_key": "cfc4b0e4fc2cea29705c", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "4d8ee1cb6411c1dd47de", "answer_key": "5fed1715bbf776e9fa36", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "3b872d517f7ed1066167", "answer_key": "cd0001247f42149d1227", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "3dd7afc42b454b205a1f", "answer_key": "3da74c09465bc80c15f2", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "3f5d810213d65460947e", "answer_key": "2bcf58ac988d4130fedc", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f2dd93ef2f0640e18a63", "answer_key": "1c55a1b84ef6ad1c7894", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "a5a8b15e58472b0ec68a", "answer_key": "7e0c97af6b8ceb22ba1a", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "9a8d8f0d2997180bb4a5", "answer_key": "702550981160e23827b1", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "72630814f4ff6f4ac73e", "answer_key": "354844526ea69bf74b6f", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "18c4c1f5954af2a5842d", "answer_key": "c0601a3576335e9b8c21", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "135cb487d67787742ec9", "answer_key": "6ee52529df45f5e05a1e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "13f9bf2c48e8462c09f2", "answer_key": "099fa1d31e3b4caab5ff", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "269b8ad84533264a4c9c", "answer_key": "1f49b13161f0c70f955e", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "59e3fc862122b49b2f9c", "answer_key": "b12df3b80bc0929e38dd", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "8746f9502e46f907146d", "answer_key": "49ddb221146ac82088ba", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "cd139dc99fe9257c9d46", "answer_key": "df92813464e8037875ee", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "6a237f3764edd5344a36", "answer_key": "9516de582d7966e77f95", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "5d6dbc36b03c2010197b", "answer_key": "96448d0986ef9c8cf9b4", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f376dcfaebbab5651d23", "answer_key": "b63a33687087d928f130", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "33d6787e0f49eafd738d", "answer_key": "6ec93b7a7c1d03a06e99", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "fd57b0a309d990737825", "answer_key": "f9841f73b73aa4793422", "correct": false, "status": "rule", "rule": "masked id does not match gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "806250c46ea4b6125bd0", "answer_key": "3301a2248feaa856ed83", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "7a547dc116a89c7f9093", "answer_key": "0be1897f9d31f58aff12", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "f05fbebb6ea9c10ea2d0", "answer_key": "12e88d34c65b44a81bc0", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "3e017ab88b6c5739ef95", "answer_key": "0e1634b5306fb3043b23", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "0e41e8ac163df6466956", "answer_key": "5a4e0907e8a1089557ac", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "72c7663da1b56d8d50a3", "answer_key": "b9606fea8fca8b5bd44a", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "98dffc12049c742bd0cd", "answer_key": "33503afd5a221b688486", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "a661264a7c4232b52c84", "answer_key": "bab3510172b4523d3b7a", "correct": true, "status": "rule", "rule": "masked id consistent with gold", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "5a4cdd465f6bc84ec1d8", "answer_key": "402b2c746e0cb0e4946c", "correct": false, "status": "ok", "raw": "{\"verdict\": \"no\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "cc80cbb3338b24e8d8a7", "answer_key": "7679ce6c3f2f1efbc131", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "dc5abb321db01a4d3782", "answer_key": "da10733a384e959e3116", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}
+{"key": "018f7724f58e5c489609", "answer_key": "36d735d19d76247829d3", "correct": false, "status": "rule", "rule": "abstained on an answerable question", "raw": "", "judge_model": "rule", "parsed": true}
+{"key": "2aab743f041db1d29cfb", "answer_key": "1e20f488bb47f5b6db04", "correct": true, "status": "ok", "raw": "{\"verdict\": \"yes\"}", "judge_model": "meta-llama-3.1-8b-instruct", "parsed": true}

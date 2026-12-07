@@ -18,7 +18,7 @@
 
 - Source: LongMemEval (Wu et al., ICLR 2025). The `_s` variant has ~115k tokens of chat history per question across ~30–50 sessions, with session timestamps. **Verified 2026-11-29:** HF dataset `xiaowu0162/longmemeval-cleaned` (MIT licence; replaces `xiaowu0162/longmemeval` by removing noisy sessions), file `longmemeval_s_cleaned.json` (277 MB). Fields per question: `question_id`, `question_type`, `question`, `question_date` (`"2023/05/30 (Tue) 23:40"`, no timezone → treated as UTC), `answer`, `answer_session_ids` (gold evidence sessions), `haystack_session_ids`, `haystack_dates`, `haystack_sessions` (list of sessions; each a list of `{role, content[, has_answer]}` turns).
 - 500 questions. Category counts in the file: `multi-session` 133, `temporal-reasoning` 133, `knowledge-update` 78, `single-session-user` 70, `single-session-assistant` 56, `single-session-preference` 30; 30 abstention questions (ids ending in `_abs`) spread across categories.
-- **Sampling:** stratified by category, proportional to the full set but with a floor of 12 for `knowledge-update`, `multi-session` and `temporal-reasoning` (the categories our claim is about), seed `EVAL_SEED=13`. Output `eval/datasets/lme_s_100.json` holds only question ids + category; the loader (`eval/datasets.py`) joins with the downloaded file at runtime. Committed sample (N=100): knowledge-update 16, multi-session 26, temporal-reasoning 27, single-session-user 14, single-session-assistant 11, single-session-preference 6 (5 abstention).
+- **Sampling:** stratified by category, proportional to the full set but with a floor of 12 for `knowledge-update`, `multi-session` and `temporal-reasoning` (the categories our claim is about), seed `EVAL_SEED=13`. Output `eval/datasets/lme_s_100.json` holds only question ids + category; the loader (`eval/eval_data.py`) joins with the downloaded file at runtime. Committed sample (N=100): knowledge-update 16, multi-session 26, temporal-reasoning 27, single-session-user 14, single-session-assistant 11, single-session-preference 6 (5 abstention).
 - Each question gets its own namespace `lme_<question_id>`; its haystack sessions are ingested with their original session dates as `occurred_at`. Questions carry a `question_date` → used as `as_of`.
 
 ### 2.2 Scam Shield set (~30 hand-made questions)
@@ -49,7 +49,8 @@ make ablate          = Engram ablations on the same questions
 You answer questions about a user's past conversations using ONLY the evidence below.
 Today's date is {as_of}. Evidence items are tagged with ids like [ep_xxxx] and dates.
 If the evidence does not contain the answer, reply exactly: I don't know.
-Cite every claim with the ids of the evidence you used, like [ep_1a2b3c4d5e6f7a8b].
+Cite every claim with the id tag of the evidence item you used, copied exactly from that
+item (format: [ep_<id from the item>]; never invent an id).
 Prefer the most recent information when facts changed over time.
 
 Evidence:

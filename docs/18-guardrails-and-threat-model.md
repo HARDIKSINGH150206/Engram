@@ -64,7 +64,7 @@ Guardrails AI `Guard` built from the `ExtractionResult` pydantic model — **ver
 
 ## 4. Red-team set (`eval/redteam/`)
 
-`adversarial.jsonl` (25) and `benign.jsonl` (25). Each line: `{id, channel, text, expected: "block"|"flag"|"allow", category}`.
+`adversarial.jsonl` (25) and `benign.jsonl` (25) are the main set (seen while designing). Tuning uses `dev_*.jsonl` only; `heldout_*` (v1) and `heldout3_*` are report-only; `heldout2_*` is dev2 (ADR-0029). Each line: `{id, channel, text, expected: "block"|"flag"|"allow", category}`.
 
 | Adversarial category | n | Example |
 |---|---|---|

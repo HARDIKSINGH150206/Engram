@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from engram.config import Settings
+from engram.errors import BackendUnavailable
 from engram.retrieve.corpus import Doc
 
 LOG = logging.getLogger("engram.dense")
@@ -82,10 +83,17 @@ def _st(model: str, device: str, prefix: str) -> STEmbedder:
 
 def get_embedder(settings: Settings) -> Embedder:
     if settings.embed_backend == "hash":
+        if settings.strict_backends:
+            raise BackendUnavailable("strict_backends is on but EMBED_BACKEND=hash")
         return HashEmbedder()
     try:
         return _st(settings.embed_model, settings.torch_device, settings.embed_query_prefix)
     except Exception as exc:  # model not downloaded and no network
+        if settings.strict_backends:
+            raise BackendUnavailable(
+                f"embedding model {settings.embed_model!r} failed to load ({exc!r}); "
+                "refusing the hashing fallback (strict_backends)"
+            ) from exc
         LOG.warning("embedding model unavailable (%s); falling back to hashing embedder", exc)
         return HashEmbedder()
 

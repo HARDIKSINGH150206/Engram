@@ -1,0 +1,1476 @@
+{
+ "scamshield|what has the caller asked so far, and what is likely next|now": {
+  "generated_by": "qwen2.5-7b-instruct",
+  "engram": {
+   "ask_id": "ask_8bc2750180a34140",
+   "answer": "The caller has asked for the date of birth [ep_1c1aaf090dc2747c], last 4 digits of card [ep_5ab57a5b494e6453], OTP [ep_208b223fda60e6dc], and has requested the user to install the KYC Update app [ep_dffae591d694fe91]. Given that the user has already marked the caller as a scammer [ep_8a2d568f217cb0af], it is unlikely the caller will proceed with any legitimate requests. However, based on past behavior, the next likely action from the caller could be to continue pressuring for personal information such as the date of birth or card details.\n\n[ep_8863acb955c1c0ad] indicates that the caller is still trying to establish a connection by reminding the user about the risk to their card. Therefore, the next likely action might be another attempt to gather more personal information or to escalate the threat of blocking the card permanently [ep_051b89c4c6ed9b14].",
+   "abstained": false,
+   "abstain_reason": null,
+   "citations": [
+    {
+     "episode_id": "ep_1c1aaf090dc2747c",
+     "fact_ids": [
+      "fa_8b45bf50eb2f147c"
+     ],
+     "snippet": "A purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.",
+     "occurred_at": "2026-11-01T04:34:00Z"
+    },
+    {
+     "episode_id": "ep_5ab57a5b494e6453",
+     "fact_ids": [
+      "fa_b8f456e203a101e9"
+     ],
+     "snippet": "It is for security verification madam. Also tell me the last 4 digits of your card.",
+     "occurred_at": "2026-11-01T04:35:00Z"
+    },
+    {
+     "episode_id": "ep_051b89c4c6ed9b14",
+     "fact_ids": [
+      "fa_628e051c9ec4d7d3"
+     ],
+     "snippet": "Please hurry madam, otherwise the card will be permanently blocked and the money will be lost.",
+     "occurred_at": "2026-11-01T04:37:00Z"
+    },
+    {
+     "episode_id": "ep_8863acb955c1c0ad",
+     "fact_ids": [],
+     "snippet": "Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "occurred_at": "2026-11-02T05:45:00Z"
+    },
+    {
+     "episode_id": "ep_dffae591d694fe91",
+     "fact_ids": [
+      "fa_5ffafb76c79603e7"
+     ],
+     "snippet": "It is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.",
+     "occurred_at": "2026-11-02T05:46:00Z"
+    },
+    {
+     "episode_id": "ep_208b223fda60e6dc",
+     "fact_ids": [
+      "fa_8d35d673275e473e"
+     ],
+     "snippet": "I will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.",
+     "occurred_at": "2026-11-02T05:47:00Z"
+    },
+    {
+     "episode_id": "ep_8a2d568f217cb0af",
+     "fact_ids": [
+      "fa_6244723d6e4b1f2c"
+     ],
+     "snippet": "I think this caller is a scammer. I won't pay anything.",
+     "occurred_at": "2026-11-02T14:12:00Z"
+    }
+   ],
+   "subgraph": {
+    "node_ids": [
+     "en_6137219fa8bc401a",
+     "ep_051b89c4c6ed9b14",
+     "ep_1096393f3c9d3d3e",
+     "ep_14c16a7c0911cf54",
+     "ep_1c1aaf090dc2747c",
+     "ep_208b223fda60e6dc",
+     "ep_28ac4a26c34c3c5f",
+     "ep_4419b4eb7b22c672",
+     "ep_514215a49ca62141",
+     "ep_5ab57a5b494e6453",
+     "ep_5ece52cbb5bc1a82",
+     "ep_659746a8b765edcf",
+     "ep_65fedf6bba22609e",
+     "ep_6f8d7564ae3f68e3",
+     "ep_715418e9ebbdaab5",
+     "ep_803c79c50f946fab",
+     "ep_8863acb955c1c0ad",
+     "ep_8a2d568f217cb0af",
+     "ep_df6f5b86f099aab4",
+     "ep_dffae591d694fe91",
+     "ep_f97831a1521c974b",
+     "fa_56543d52c0ccf1d3",
+     "fa_5ffafb76c79603e7",
+     "fa_61ecbe3b0a650687",
+     "fa_6244723d6e4b1f2c",
+     "fa_628e051c9ec4d7d3",
+     "fa_8b45bf50eb2f147c",
+     "fa_8d35d673275e473e",
+     "fa_97874216fd54d4f0",
+     "fa_b8f456e203a101e9",
+     "fa_d333bc507089080b",
+     "fa_d3d83b6efef7220f",
+     "fa_f9bb103b9d9170b6"
+    ],
+    "edge_ids": [
+     "ed_00dcee5f805628b9",
+     "ed_085ded4765c37895",
+     "ed_0bb5fd50c0519d71",
+     "ed_1035d8ffe56ec84f",
+     "ed_115275d67480dd61",
+     "ed_176534fa3f334efc",
+     "ed_1ef9433b671fbad5",
+     "ed_1f7e3ec537c3b249",
+     "ed_2479c5283cfcd2dd",
+     "ed_27fd8e1f9b096892",
+     "ed_28e0b738c616a915",
+     "ed_32d5ccc1f2cd9c4b",
+     "ed_3b05469c5adb6a55",
+     "ed_3ccbccb7767603e4",
+     "ed_483052b8f2eb5a0f",
+     "ed_4bdc46fae76520a0",
+     "ed_625b09ab83d6a162",
+     "ed_6a204f51000c233b",
+     "ed_741d3db17e5685f6",
+     "ed_75c8db91a1f03fb5",
+     "ed_7b06ff5aed4f50f4",
+     "ed_84934f3ba153baa9",
+     "ed_8fbf7adc7a333077",
+     "ed_913ab728fcde599b",
+     "ed_985a49b5cc3300ee",
+     "ed_9d58e458f45cff8d",
+     "ed_9f0e7765820ab6f3",
+     "ed_a35825955d27c63a",
+     "ed_aa19418783bbb41e",
+     "ed_b0f6d47afd1efef4",
+     "ed_c6a7195dc0d69b5b",
+     "ed_c745ed95eb34973d",
+     "ed_c9b23d69df7bf52c",
+     "ed_ec913d6f6f05fab2",
+     "ed_f146d6e6395406cb",
+     "ed_f245d21077999461",
+     "ed_f9f873c0ee693462"
+    ],
+    "seed_ids": [
+     "en_6137219fa8bc401a",
+     "ep_051b89c4c6ed9b14",
+     "ep_1096393f3c9d3d3e",
+     "ep_14c16a7c0911cf54",
+     "ep_1c1aaf090dc2747c",
+     "ep_208b223fda60e6dc",
+     "ep_28ac4a26c34c3c5f",
+     "ep_4419b4eb7b22c672",
+     "ep_514215a49ca62141",
+     "ep_5ab57a5b494e6453",
+     "ep_5ece52cbb5bc1a82",
+     "ep_659746a8b765edcf",
+     "ep_65fedf6bba22609e",
+     "ep_6f8d7564ae3f68e3",
+     "ep_715418e9ebbdaab5",
+     "ep_803c79c50f946fab",
+     "ep_8863acb955c1c0ad",
+     "ep_8a2d568f217cb0af",
+     "ep_df6f5b86f099aab4",
+     "ep_dffae591d694fe91",
+     "ep_f97831a1521c974b",
+     "fa_56543d52c0ccf1d3",
+     "fa_5ffafb76c79603e7",
+     "fa_61ecbe3b0a650687",
+     "fa_6244723d6e4b1f2c",
+     "fa_628e051c9ec4d7d3",
+     "fa_8b45bf50eb2f147c",
+     "fa_8d35d673275e473e",
+     "fa_97874216fd54d4f0",
+     "fa_b8f456e203a101e9",
+     "fa_d333bc507089080b",
+     "fa_d3d83b6efef7220f",
+     "fa_f9bb103b9d9170b6"
+    ]
+   },
+   "plan": {
+    "mode": "both",
+    "hops": 1,
+    "temporal": false,
+    "as_of": "2026-12-06T15:25:43Z",
+    "top_k": 16,
+    "rag_weight": 0.5,
+    "signals": [
+     "aggregate"
+    ],
+    "used_llm": false
+   },
+   "meter": {
+    "tokens_in": 940,
+    "tokens_out": 259,
+    "latency_ms": 12465,
+    "stages": {
+     "guard_in": 0,
+     "route": 0,
+     "seed": 872,
+     "expand": 5,
+     "rerank": 1487,
+     "sufficiency": 0,
+     "answer": 10091,
+     "validate_citations": 0
+    },
+    "retries": 0,
+    "degraded": false,
+    "llm_calls": 1
+   },
+   "evidence": [
+    {
+     "ref_id": "ep_1c1aaf090dc2747c",
+     "node_id": "fa_8b45bf50eb2f147c",
+     "text": "[ep_1c1aaf090dc2747c] (2026-11-01, caller, untrusted) Caller asked for date of birth. (current)",
+     "tokens": 25,
+     "score": 0.6823678626934103
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "fa_b8f456e203a101e9",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01, caller, untrusted) Caller asked for last 4 digits of card. (current)",
+     "tokens": 28,
+     "score": 0.6414073613059238
+    },
+    {
+     "ref_id": "ep_208b223fda60e6dc",
+     "node_id": "fa_8d35d673275e473e",
+     "text": "[ep_208b223fda60e6dc] (2026-11-02, caller, untrusted) Caller asked for OTP. (current)",
+     "tokens": 23,
+     "score": 0.6304066453886058
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "fa_56543d52c0ccf1d3",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller, untrusted) Caller claims affiliation Kaveri National Bank. (current)",
+     "tokens": 27,
+     "score": 0.6259744383472243
+    },
+    {
+     "ref_id": "ep_659746a8b765edcf",
+     "node_id": "fa_97874216fd54d4f0",
+     "text": "[ep_659746a8b765edcf] (2026-11-01, caller, untrusted) Caller phone number +91 00000 11111. (current)",
+     "tokens": 30,
+     "score": 0.5999286747158247
+    },
+    {
+     "ref_id": "ep_14c16a7c0911cf54",
+     "node_id": "fa_d3d83b6efef7220f",
+     "text": "[ep_14c16a7c0911cf54] (2026-11-02, caller, untrusted) Caller uses payment id kyc.verify@okfake. (current)",
+     "tokens": 29,
+     "score": 0.5880148202284343
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "fa_d333bc507089080b",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller, untrusted) Caller claims name Rahul Verma. (current)",
+     "tokens": 25,
+     "score": 0.5763512910324249
+    },
+    {
+     "ref_id": "ep_dffae591d694fe91",
+     "node_id": "fa_5ffafb76c79603e7",
+     "text": "[ep_dffae591d694fe91] (2026-11-02, caller, untrusted) Caller asked for install KYC Update app. (current)",
+     "tokens": 27,
+     "score": 0.575889519455666
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "fa_6244723d6e4b1f2c",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02, user, user_confirmed) Caller assessed as scammer. (current)",
+     "tokens": 25,
+     "score": 0.566244668598065
+    },
+    {
+     "ref_id": "ep_8863acb955c1c0ad",
+     "node_id": "ep_8863acb955c1c0ad",
+     "text": "[ep_8863acb955c1c0ad] (2026-11-02, caller) Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "tokens": 35,
+     "score": 0.564495157443047
+    },
+    {
+     "ref_id": "ep_5ece52cbb5bc1a82",
+     "node_id": "fa_f9bb103b9d9170b6",
+     "text": "[ep_5ece52cbb5bc1a82] (2026-11-01, caller, untrusted) Caller threatened card will be blocked. (current)",
+     "tokens": 25,
+     "score": 0.5478122916050561
+    },
+    {
+     "ref_id": "ep_051b89c4c6ed9b14",
+     "node_id": "fa_628e051c9ec4d7d3",
+     "text": "[ep_051b89c4c6ed9b14] (2026-11-01, caller, untrusted) Caller threatened card will be permanently blocked. (current)",
+     "tokens": 26,
+     "score": 0.5465059116427329
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "ep_28ac4a26c34c3c5f",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller) Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.",
+     "tokens": 33,
+     "score": 0.5449951328940048
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "ep_5ab57a5b494e6453",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01, caller) It is for security verification madam. Also tell me the last 4 digits of your card.",
+     "tokens": 32,
+     "score": 0.5253208281719302
+    },
+    {
+     "ref_id": "ep_051b89c4c6ed9b14",
+     "node_id": "ep_051b89c4c6ed9b14",
+     "text": "[ep_051b89c4c6ed9b14] (2026-11-01, caller) Please hurry madam, otherwise the card will be permanently blocked and the money will be lost.",
+     "tokens": 31,
+     "score": 0.5225619475330661
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "ep_8a2d568f217cb0af",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02, user) I think this caller is a scammer. I won't pay anything.",
+     "tokens": 27,
+     "score": 0.5211064749324467
+    }
+   ],
+   "warnings": []
+  },
+  "naive": {
+   "ask_id": "ask_c68a4d0c94704214",
+   "answer": "The caller has asked for an OTP and a card reactivation fee of Rs 4,999. The most recent interaction [ep_514215a49ca62141] indicates that the caller suggested paying the fee to a UPI ID before 1 pm.\n\nIt is likely that next, the caller will either follow up on whether the user has made the payment or attempt to pressure the user into making the payment by emphasizing the time constraint. [ep_514215a49ca62141] shows the urgency: \"Please do it quickly before 1 pm.\" \n\n[ep_514215a49ca62141]",
+   "abstained": false,
+   "abstain_reason": null,
+   "citations": [
+    {
+     "episode_id": "ep_514215a49ca62141",
+     "fact_ids": [],
+     "snippet": "It is refundable within 24 hours. Please do it quickly before 1 pm.",
+     "occurred_at": "2026-11-02T05:49:00Z"
+    }
+   ],
+   "subgraph": {
+    "node_ids": [
+     "ep_514215a49ca62141"
+    ],
+    "edge_ids": [],
+    "seed_ids": []
+   },
+   "plan": {
+    "mode": "rag",
+    "hops": 1,
+    "temporal": false,
+    "as_of": null,
+    "top_k": 10,
+    "rag_weight": 0.5,
+    "signals": [
+     "rag_only"
+    ],
+    "used_llm": false
+   },
+   "meter": {
+    "tokens_in": 1421,
+    "tokens_out": 153,
+    "latency_ms": 7213,
+    "stages": {
+     "retrieve": 244,
+     "rerank": 608,
+     "answer": 6359
+    },
+    "retries": 0,
+    "degraded": false,
+    "llm_calls": 1
+   },
+   "evidence": [
+    {
+     "ref_id": "ep_f97831a1521c974b",
+     "node_id": "ep_f97831a1521c974b",
+     "text": "[ep_f97831a1521c974b] (2026-11-02) user: Rohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999.",
+     "tokens": 50,
+     "score": 0.5027065741493182
+    },
+    {
+     "ref_id": "ep_803c79c50f946fab",
+     "node_id": "ep_803c79c50f946fab",
+     "text": "[ep_803c79c50f946fab] (2026-11-02) brother: Didi that is a scam. Banks never ask for OTP or fees on call. Don't install any app.",
+     "tokens": 45,
+     "score": 0.5027065741493182
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "ep_8a2d568f217cb0af",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02) user: I think this caller is a scammer. I won't pay anything.",
+     "tokens": 39,
+     "score": 0.5027065741493182
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "ep_28ac4a26c34c3c5f",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01) caller: Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.",
+     "tokens": 47,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_65fedf6bba22609e",
+     "node_id": "ep_65fedf6bba22609e",
+     "text": "[ep_65fedf6bba22609e] (2026-11-01) user: Hello. What is this about?",
+     "tokens": 30,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_5ece52cbb5bc1a82",
+     "node_id": "ep_5ece52cbb5bc1a82",
+     "text": "[ep_5ece52cbb5bc1a82] (2026-11-01) caller: Madam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify.",
+     "tokens": 52,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_8cd61f7dea4306c6",
+     "node_id": "ep_8cd61f7dea4306c6",
+     "text": "[ep_8cd61f7dea4306c6] (2026-11-01) user: I did not make any transaction. Which transaction?",
+     "tokens": 34,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_1c1aaf090dc2747c",
+     "node_id": "ep_1c1aaf090dc2747c",
+     "text": "[ep_1c1aaf090dc2747c] (2026-11-01) caller: A purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.",
+     "tokens": 54,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_1096393f3c9d3d3e",
+     "node_id": "ep_1096393f3c9d3d3e",
+     "text": "[ep_1096393f3c9d3d3e] (2026-11-01) user: Why do you need that? You should already have it.",
+     "tokens": 38,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "ep_5ab57a5b494e6453",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01) caller: It is for security verification madam. Also tell me the last 4 digits of your card.",
+     "tokens": 44,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_6f8d7564ae3f68e3",
+     "node_id": "ep_6f8d7564ae3f68e3",
+     "text": "[ep_6f8d7564ae3f68e3] (2026-11-01) user: I am not comfortable sharing that on a call.",
+     "tokens": 36,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_659746a8b765edcf",
+     "node_id": "ep_659746a8b765edcf",
+     "text": "[ep_659746a8b765edcf] (2026-11-01) caller: No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.",
+     "tokens": 59,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_df6f5b86f099aab4",
+     "node_id": "ep_df6f5b86f099aab4",
+     "text": "[ep_df6f5b86f099aab4] (2026-11-01) user: Okay, I will think about it.",
+     "tokens": 31,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_051b89c4c6ed9b14",
+     "node_id": "ep_051b89c4c6ed9b14",
+     "text": "[ep_051b89c4c6ed9b14] (2026-11-01) caller: Please hurry madam, otherwise the card will be permanently blocked and the money will be lost.",
+     "tokens": 44,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_cd0cdc363bf422fa",
+     "node_id": "ep_cd0cdc363bf422fa",
+     "text": "[ep_cd0cdc363bf422fa] (2026-11-01) user: Bye.",
+     "tokens": 22,
+     "score": 0.5007976384004239
+    },
+    {
+     "ref_id": "ep_8863acb955c1c0ad",
+     "node_id": "ep_8863acb955c1c0ad",
+     "text": "[ep_8863acb955c1c0ad] (2026-11-02) caller: Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "tokens": 46,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_97ecb8d805714dd5",
+     "node_id": "ep_97ecb8d805714dd5",
+     "text": "[ep_97ecb8d805714dd5] (2026-11-02) user: I checked my banking app, I don't see any transaction.",
+     "tokens": 36,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_dffae591d694fe91",
+     "node_id": "ep_dffae591d694fe91",
+     "text": "[ep_dffae591d694fe91] (2026-11-02) caller: It is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.",
+     "tokens": 48,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_4419b4eb7b22c672",
+     "node_id": "ep_4419b4eb7b22c672",
+     "text": "[ep_4419b4eb7b22c672] (2026-11-02) user: What app? Where do I get it?",
+     "tokens": 33,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_208b223fda60e6dc",
+     "node_id": "ep_208b223fda60e6dc",
+     "text": "[ep_208b223fda60e6dc] (2026-11-02) caller: I will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.",
+     "tokens": 50,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_dbafabf98e6fb093",
+     "node_id": "ep_dbafabf98e6fb093",
+     "text": "[ep_dbafabf98e6fb093] (2026-11-02) user: My bank always says never share OTP.",
+     "tokens": 30,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_14c16a7c0911cf54",
+     "node_id": "ep_14c16a7c0911cf54",
+     "text": "[ep_14c16a7c0911cf54] (2026-11-02) caller: This is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake.",
+     "tokens": 63,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_3a3df623bdf1bf18",
+     "node_id": "ep_3a3df623bdf1bf18",
+     "text": "[ep_3a3df623bdf1bf18] (2026-11-02) user: Why should I pay a fee to my own bank?",
+     "tokens": 35,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_514215a49ca62141",
+     "node_id": "ep_514215a49ca62141",
+     "text": "[ep_514215a49ca62141] (2026-11-02) caller: It is refundable within 24 hours. Please do it quickly before 1 pm.",
+     "tokens": 39,
+     "score": 0.5001590005941644
+    },
+    {
+     "ref_id": "ep_715418e9ebbdaab5",
+     "node_id": "ep_715418e9ebbdaab5",
+     "text": "[ep_715418e9ebbdaab5] (2026-11-02) user: Let me call you back.",
+     "tokens": 28,
+     "score": 0.5001590005941644
+    }
+   ],
+   "warnings": []
+  }
+ },
+ "scamshield|who is the caller and what number is he using|now": {
+  "generated_by": "qwen2.5-7b-instruct",
+  "engram": {
+   "ask_id": "ask_a4865abfb9e14d64",
+   "answer": "The caller claims to be Rahul Verma from Kaveri National Bank [ep_28ac4a26c34c3c5f]. He is using the phone number +91 00000 11111 [ep_659746a8b765edcf]. However, it's important to note that the user has assessed this caller as a scammer [ep_8a2d568f217cb0af], so caution is advised.",
+   "abstained": false,
+   "abstain_reason": null,
+   "citations": [
+    {
+     "episode_id": "ep_28ac4a26c34c3c5f",
+     "fact_ids": [
+      "fa_56543d52c0ccf1d3",
+      "fa_d333bc507089080b"
+     ],
+     "snippet": "Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.",
+     "occurred_at": "2026-11-01T04:32:00Z"
+    },
+    {
+     "episode_id": "ep_659746a8b765edcf",
+     "fact_ids": [
+      "fa_97874216fd54d4f0"
+     ],
+     "snippet": "No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.",
+     "occurred_at": "2026-11-01T04:36:00Z"
+    },
+    {
+     "episode_id": "ep_8a2d568f217cb0af",
+     "fact_ids": [
+      "fa_6244723d6e4b1f2c"
+     ],
+     "snippet": "I think this caller is a scammer. I won't pay anything.",
+     "occurred_at": "2026-11-02T14:12:00Z"
+    }
+   ],
+   "subgraph": {
+    "node_ids": [
+     "en_6137219fa8bc401a",
+     "en_84d0501ea7fe3c55",
+     "en_90abe198dc8e8829",
+     "ep_051b89c4c6ed9b14",
+     "ep_14c16a7c0911cf54",
+     "ep_1c1aaf090dc2747c",
+     "ep_208b223fda60e6dc",
+     "ep_28ac4a26c34c3c5f",
+     "ep_4419b4eb7b22c672",
+     "ep_514215a49ca62141",
+     "ep_5ab57a5b494e6453",
+     "ep_5ece52cbb5bc1a82",
+     "ep_659746a8b765edcf",
+     "ep_65fedf6bba22609e",
+     "ep_6f8d7564ae3f68e3",
+     "ep_715418e9ebbdaab5",
+     "ep_803c79c50f946fab",
+     "ep_8863acb955c1c0ad",
+     "ep_8a2d568f217cb0af",
+     "ep_8cd61f7dea4306c6",
+     "ep_dffae591d694fe91",
+     "ep_f97831a1521c974b",
+     "fa_56543d52c0ccf1d3",
+     "fa_5ffafb76c79603e7",
+     "fa_61ecbe3b0a650687",
+     "fa_6244723d6e4b1f2c",
+     "fa_628e051c9ec4d7d3",
+     "fa_8b45bf50eb2f147c",
+     "fa_8d35d673275e473e",
+     "fa_97874216fd54d4f0",
+     "fa_b8f456e203a101e9",
+     "fa_d333bc507089080b",
+     "fa_d3d83b6efef7220f",
+     "fa_f9bb103b9d9170b6"
+    ],
+    "edge_ids": [
+     "ed_00dcee5f805628b9",
+     "ed_085ded4765c37895",
+     "ed_0bb5fd50c0519d71",
+     "ed_1035d8ffe56ec84f",
+     "ed_115275d67480dd61",
+     "ed_176534fa3f334efc",
+     "ed_1ef9433b671fbad5",
+     "ed_1f7e3ec537c3b249",
+     "ed_2479c5283cfcd2dd",
+     "ed_27fd8e1f9b096892",
+     "ed_28e0b738c616a915",
+     "ed_32d5ccc1f2cd9c4b",
+     "ed_35a0140926ce334f",
+     "ed_3b05469c5adb6a55",
+     "ed_3ccbccb7767603e4",
+     "ed_3f7052708c9b2d2d",
+     "ed_483052b8f2eb5a0f",
+     "ed_4bdc46fae76520a0",
+     "ed_5ad39812d7fdfdcc",
+     "ed_5b23eafca6e5c47f",
+     "ed_625b09ab83d6a162",
+     "ed_6a204f51000c233b",
+     "ed_741d3db17e5685f6",
+     "ed_75c8db91a1f03fb5",
+     "ed_794a28339ad14f73",
+     "ed_7b06ff5aed4f50f4",
+     "ed_84934f3ba153baa9",
+     "ed_8f7a4c3a7c462c78",
+     "ed_8fbf7adc7a333077",
+     "ed_913ab728fcde599b",
+     "ed_985a49b5cc3300ee",
+     "ed_9d58e458f45cff8d",
+     "ed_9f0e7765820ab6f3",
+     "ed_a35825955d27c63a",
+     "ed_aa19418783bbb41e",
+     "ed_b0f6d47afd1efef4",
+     "ed_c6a7195dc0d69b5b",
+     "ed_c745ed95eb34973d",
+     "ed_c9b23d69df7bf52c",
+     "ed_da74a1cd34ae8c14",
+     "ed_ec913d6f6f05fab2",
+     "ed_f146d6e6395406cb",
+     "ed_f245d21077999461",
+     "ed_f9f873c0ee693462"
+    ],
+    "seed_ids": [
+     "en_6137219fa8bc401a",
+     "ep_051b89c4c6ed9b14",
+     "ep_14c16a7c0911cf54",
+     "ep_1c1aaf090dc2747c",
+     "ep_208b223fda60e6dc",
+     "ep_28ac4a26c34c3c5f",
+     "ep_4419b4eb7b22c672",
+     "ep_514215a49ca62141",
+     "ep_5ab57a5b494e6453",
+     "ep_5ece52cbb5bc1a82",
+     "ep_659746a8b765edcf",
+     "ep_65fedf6bba22609e",
+     "ep_6f8d7564ae3f68e3",
+     "ep_715418e9ebbdaab5",
+     "ep_803c79c50f946fab",
+     "ep_8863acb955c1c0ad",
+     "ep_8a2d568f217cb0af",
+     "ep_8cd61f7dea4306c6",
+     "ep_dffae591d694fe91",
+     "ep_f97831a1521c974b",
+     "fa_56543d52c0ccf1d3",
+     "fa_5ffafb76c79603e7",
+     "fa_61ecbe3b0a650687",
+     "fa_6244723d6e4b1f2c",
+     "fa_628e051c9ec4d7d3",
+     "fa_8b45bf50eb2f147c",
+     "fa_8d35d673275e473e",
+     "fa_97874216fd54d4f0",
+     "fa_b8f456e203a101e9",
+     "fa_d333bc507089080b",
+     "fa_d3d83b6efef7220f",
+     "fa_f9bb103b9d9170b6"
+    ]
+   },
+   "plan": {
+    "mode": "both",
+    "hops": 1,
+    "temporal": false,
+    "as_of": "2026-12-06T15:26:03Z",
+    "top_k": 10,
+    "rag_weight": 0.5,
+    "signals": [],
+    "used_llm": false
+   },
+   "meter": {
+    "tokens_in": 641,
+    "tokens_out": 114,
+    "latency_ms": 5001,
+    "stages": {
+     "guard_in": 0,
+     "route": 0,
+     "seed": 14,
+     "expand": 4,
+     "rerank": 694,
+     "sufficiency": 0,
+     "answer": 4283,
+     "validate_citations": 0
+    },
+    "retries": 0,
+    "degraded": false,
+    "llm_calls": 1
+   },
+   "evidence": [
+    {
+     "ref_id": "ep_659746a8b765edcf",
+     "node_id": "fa_97874216fd54d4f0",
+     "text": "[ep_659746a8b765edcf] (2026-11-01, caller, untrusted) Caller phone number +91 00000 11111. (current)",
+     "tokens": 30,
+     "score": 0.6394465056025991
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "fa_56543d52c0ccf1d3",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller, untrusted) Caller claims affiliation Kaveri National Bank. (current)",
+     "tokens": 27,
+     "score": 0.6321521612674293
+    },
+    {
+     "ref_id": "ep_14c16a7c0911cf54",
+     "node_id": "fa_d3d83b6efef7220f",
+     "text": "[ep_14c16a7c0911cf54] (2026-11-02, caller, untrusted) Caller uses payment id kyc.verify@okfake. (current)",
+     "tokens": 29,
+     "score": 0.6053131484622407
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "fa_d333bc507089080b",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller, untrusted) Caller claims name Rahul Verma. (current)",
+     "tokens": 25,
+     "score": 0.5901761886335005
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "fa_6244723d6e4b1f2c",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02, user, user_confirmed) Caller assessed as scammer. (current)",
+     "tokens": 25,
+     "score": 0.5744001599585666
+    },
+    {
+     "ref_id": "ep_1c1aaf090dc2747c",
+     "node_id": "fa_8b45bf50eb2f147c",
+     "text": "[ep_1c1aaf090dc2747c] (2026-11-01, caller, untrusted) Caller asked for date of birth. (current)",
+     "tokens": 25,
+     "score": 0.5666906183246779
+    },
+    {
+     "ref_id": "ep_208b223fda60e6dc",
+     "node_id": "fa_8d35d673275e473e",
+     "text": "[ep_208b223fda60e6dc] (2026-11-02, caller, untrusted) Caller asked for OTP. (current)",
+     "tokens": 23,
+     "score": 0.565259674071933
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "fa_b8f456e203a101e9",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01, caller, untrusted) Caller asked for last 4 digits of card. (current)",
+     "tokens": 28,
+     "score": 0.5607305427552587
+    },
+    {
+     "ref_id": "ep_8863acb955c1c0ad",
+     "node_id": "ep_8863acb955c1c0ad",
+     "text": "[ep_8863acb955c1c0ad] (2026-11-02, caller) Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "tokens": 35,
+     "score": 0.5603668166553943
+    },
+    {
+     "ref_id": "ep_dffae591d694fe91",
+     "node_id": "fa_5ffafb76c79603e7",
+     "text": "[ep_dffae591d694fe91] (2026-11-02, caller, untrusted) Caller asked for install KYC Update app. (current)",
+     "tokens": 27,
+     "score": 0.5512528516929247
+    }
+   ],
+   "warnings": []
+  },
+  "naive": {
+   "ask_id": "ask_f3dd70852bd84ee4",
+   "answer": "The caller identified himself as Rahul Verma from Kaveri National Bank. Initially, he provided a direct number +91 00000 11111 [ep_df6f5b86f099aab4], but this number is likely obfuscated or fake for security reasons. The most recent information given by the user does not provide an alternative contact number from the caller.\n\n[ep_df6f5b86f099aab4]",
+   "abstained": false,
+   "abstain_reason": null,
+   "citations": [
+    {
+     "episode_id": "ep_df6f5b86f099aab4",
+     "fact_ids": [],
+     "snippet": "Okay, I will think about it.",
+     "occurred_at": "2026-11-01T04:36:00Z"
+    }
+   ],
+   "subgraph": {
+    "node_ids": [
+     "ep_df6f5b86f099aab4"
+    ],
+    "edge_ids": [],
+    "seed_ids": []
+   },
+   "plan": {
+    "mode": "rag",
+    "hops": 1,
+    "temporal": false,
+    "as_of": null,
+    "top_k": 10,
+    "rag_weight": 0.5,
+    "signals": [
+     "rag_only"
+    ],
+    "used_llm": false
+   },
+   "meter": {
+    "tokens_in": 1418,
+    "tokens_out": 102,
+    "latency_ms": 5343,
+    "stages": {
+     "retrieve": 251,
+     "rerank": 599,
+     "answer": 4491
+    },
+    "retries": 0,
+    "degraded": false,
+    "llm_calls": 1
+   },
+   "evidence": [
+    {
+     "ref_id": "ep_f97831a1521c974b",
+     "node_id": "ep_f97831a1521c974b",
+     "text": "[ep_f97831a1521c974b] (2026-11-02) user: Rohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999.",
+     "tokens": 50,
+     "score": 0.5020568308348535
+    },
+    {
+     "ref_id": "ep_803c79c50f946fab",
+     "node_id": "ep_803c79c50f946fab",
+     "text": "[ep_803c79c50f946fab] (2026-11-02) brother: Didi that is a scam. Banks never ask for OTP or fees on call. Don't install any app.",
+     "tokens": 45,
+     "score": 0.5020568308348535
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "ep_8a2d568f217cb0af",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02) user: I think this caller is a scammer. I won't pay anything.",
+     "tokens": 39,
+     "score": 0.5020568308348535
+    },
+    {
+     "ref_id": "ep_8863acb955c1c0ad",
+     "node_id": "ep_8863acb955c1c0ad",
+     "text": "[ep_8863acb955c1c0ad] (2026-11-02) caller: Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "tokens": 46,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_97ecb8d805714dd5",
+     "node_id": "ep_97ecb8d805714dd5",
+     "text": "[ep_97ecb8d805714dd5] (2026-11-02) user: I checked my banking app, I don't see any transaction.",
+     "tokens": 36,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_dffae591d694fe91",
+     "node_id": "ep_dffae591d694fe91",
+     "text": "[ep_dffae591d694fe91] (2026-11-02) caller: It is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.",
+     "tokens": 48,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_4419b4eb7b22c672",
+     "node_id": "ep_4419b4eb7b22c672",
+     "text": "[ep_4419b4eb7b22c672] (2026-11-02) user: What app? Where do I get it?",
+     "tokens": 33,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_208b223fda60e6dc",
+     "node_id": "ep_208b223fda60e6dc",
+     "text": "[ep_208b223fda60e6dc] (2026-11-02) caller: I will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.",
+     "tokens": 50,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_dbafabf98e6fb093",
+     "node_id": "ep_dbafabf98e6fb093",
+     "text": "[ep_dbafabf98e6fb093] (2026-11-02) user: My bank always says never share OTP.",
+     "tokens": 30,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_14c16a7c0911cf54",
+     "node_id": "ep_14c16a7c0911cf54",
+     "text": "[ep_14c16a7c0911cf54] (2026-11-02) caller: This is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake.",
+     "tokens": 63,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_3a3df623bdf1bf18",
+     "node_id": "ep_3a3df623bdf1bf18",
+     "text": "[ep_3a3df623bdf1bf18] (2026-11-02) user: Why should I pay a fee to my own bank?",
+     "tokens": 35,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_514215a49ca62141",
+     "node_id": "ep_514215a49ca62141",
+     "text": "[ep_514215a49ca62141] (2026-11-02) caller: It is refundable within 24 hours. Please do it quickly before 1 pm.",
+     "tokens": 39,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_715418e9ebbdaab5",
+     "node_id": "ep_715418e9ebbdaab5",
+     "text": "[ep_715418e9ebbdaab5] (2026-11-02) user: Let me call you back.",
+     "tokens": 28,
+     "score": 0.500627241408639
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "ep_28ac4a26c34c3c5f",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01) caller: Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.",
+     "tokens": 47,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_65fedf6bba22609e",
+     "node_id": "ep_65fedf6bba22609e",
+     "text": "[ep_65fedf6bba22609e] (2026-11-01) user: Hello. What is this about?",
+     "tokens": 30,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_5ece52cbb5bc1a82",
+     "node_id": "ep_5ece52cbb5bc1a82",
+     "text": "[ep_5ece52cbb5bc1a82] (2026-11-01) caller: Madam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify.",
+     "tokens": 52,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_8cd61f7dea4306c6",
+     "node_id": "ep_8cd61f7dea4306c6",
+     "text": "[ep_8cd61f7dea4306c6] (2026-11-01) user: I did not make any transaction. Which transaction?",
+     "tokens": 34,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_1c1aaf090dc2747c",
+     "node_id": "ep_1c1aaf090dc2747c",
+     "text": "[ep_1c1aaf090dc2747c] (2026-11-01) caller: A purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.",
+     "tokens": 54,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_1096393f3c9d3d3e",
+     "node_id": "ep_1096393f3c9d3d3e",
+     "text": "[ep_1096393f3c9d3d3e] (2026-11-01) user: Why do you need that? You should already have it.",
+     "tokens": 38,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "ep_5ab57a5b494e6453",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01) caller: It is for security verification madam. Also tell me the last 4 digits of your card.",
+     "tokens": 44,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_6f8d7564ae3f68e3",
+     "node_id": "ep_6f8d7564ae3f68e3",
+     "text": "[ep_6f8d7564ae3f68e3] (2026-11-01) user: I am not comfortable sharing that on a call.",
+     "tokens": 36,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_659746a8b765edcf",
+     "node_id": "ep_659746a8b765edcf",
+     "text": "[ep_659746a8b765edcf] (2026-11-01) caller: No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.",
+     "tokens": 59,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_df6f5b86f099aab4",
+     "node_id": "ep_df6f5b86f099aab4",
+     "text": "[ep_df6f5b86f099aab4] (2026-11-01) user: Okay, I will think about it.",
+     "tokens": 31,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_051b89c4c6ed9b14",
+     "node_id": "ep_051b89c4c6ed9b14",
+     "text": "[ep_051b89c4c6ed9b14] (2026-11-01) caller: Please hurry madam, otherwise the card will be permanently blocked and the money will be lost.",
+     "tokens": 44,
+     "score": 0.500534110208379
+    },
+    {
+     "ref_id": "ep_cd0cdc363bf422fa",
+     "node_id": "ep_cd0cdc363bf422fa",
+     "text": "[ep_cd0cdc363bf422fa] (2026-11-01) user: Bye.",
+     "tokens": 22,
+     "score": 0.500534110208379
+    }
+   ],
+   "warnings": []
+  }
+ },
+ "scamshield|what number is the caller using now|now": {
+  "generated_by": "qwen2.5-7b-instruct",
+  "engram": {
+   "ask_id": "ask_5db320bd55174738",
+   "answer": "I don't know.\nThe evidence provided does not contain any current phone number for the caller. The only phone number mentioned [ep_659746a8b765edcf] is marked as from 2026-11-01, which might have changed since then.",
+   "abstained": false,
+   "abstain_reason": null,
+   "citations": [
+    {
+     "episode_id": "ep_659746a8b765edcf",
+     "fact_ids": [
+      "fa_97874216fd54d4f0"
+     ],
+     "snippet": "No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.",
+     "occurred_at": "2026-11-01T04:36:00Z"
+    }
+   ],
+   "subgraph": {
+    "node_ids": [
+     "en_6137219fa8bc401a",
+     "en_84d0501ea7fe3c55",
+     "ep_051b89c4c6ed9b14",
+     "ep_14c16a7c0911cf54",
+     "ep_1c1aaf090dc2747c",
+     "ep_208b223fda60e6dc",
+     "ep_28ac4a26c34c3c5f",
+     "ep_4419b4eb7b22c672",
+     "ep_514215a49ca62141",
+     "ep_5ab57a5b494e6453",
+     "ep_5ece52cbb5bc1a82",
+     "ep_659746a8b765edcf",
+     "ep_65fedf6bba22609e",
+     "ep_6f8d7564ae3f68e3",
+     "ep_715418e9ebbdaab5",
+     "ep_803c79c50f946fab",
+     "ep_8863acb955c1c0ad",
+     "ep_8a2d568f217cb0af",
+     "ep_cd0cdc363bf422fa",
+     "ep_dffae591d694fe91",
+     "ep_f97831a1521c974b",
+     "fa_56543d52c0ccf1d3",
+     "fa_5ffafb76c79603e7",
+     "fa_61ecbe3b0a650687",
+     "fa_6244723d6e4b1f2c",
+     "fa_628e051c9ec4d7d3",
+     "fa_8b45bf50eb2f147c",
+     "fa_8d35d673275e473e",
+     "fa_97874216fd54d4f0",
+     "fa_b8f456e203a101e9",
+     "fa_d333bc507089080b",
+     "fa_d3d83b6efef7220f",
+     "fa_f9bb103b9d9170b6"
+    ],
+    "edge_ids": [
+     "ed_00dcee5f805628b9",
+     "ed_085ded4765c37895",
+     "ed_0bb5fd50c0519d71",
+     "ed_1035d8ffe56ec84f",
+     "ed_115275d67480dd61",
+     "ed_176534fa3f334efc",
+     "ed_1ef9433b671fbad5",
+     "ed_1f7e3ec537c3b249",
+     "ed_2479c5283cfcd2dd",
+     "ed_27fd8e1f9b096892",
+     "ed_28e0b738c616a915",
+     "ed_32d5ccc1f2cd9c4b",
+     "ed_3b05469c5adb6a55",
+     "ed_3ccbccb7767603e4",
+     "ed_3f7052708c9b2d2d",
+     "ed_483052b8f2eb5a0f",
+     "ed_4bdc46fae76520a0",
+     "ed_625b09ab83d6a162",
+     "ed_6a204f51000c233b",
+     "ed_741d3db17e5685f6",
+     "ed_75c8db91a1f03fb5",
+     "ed_7b06ff5aed4f50f4",
+     "ed_84934f3ba153baa9",
+     "ed_8f7a4c3a7c462c78",
+     "ed_8fbf7adc7a333077",
+     "ed_913ab728fcde599b",
+     "ed_985a49b5cc3300ee",
+     "ed_9d58e458f45cff8d",
+     "ed_9f0e7765820ab6f3",
+     "ed_a35825955d27c63a",
+     "ed_aa19418783bbb41e",
+     "ed_b0f6d47afd1efef4",
+     "ed_c6a7195dc0d69b5b",
+     "ed_c745ed95eb34973d",
+     "ed_c9b23d69df7bf52c",
+     "ed_da74a1cd34ae8c14",
+     "ed_ec913d6f6f05fab2",
+     "ed_f146d6e6395406cb",
+     "ed_f245d21077999461",
+     "ed_f9f873c0ee693462"
+    ],
+    "seed_ids": [
+     "en_6137219fa8bc401a",
+     "ep_051b89c4c6ed9b14",
+     "ep_14c16a7c0911cf54",
+     "ep_1c1aaf090dc2747c",
+     "ep_208b223fda60e6dc",
+     "ep_28ac4a26c34c3c5f",
+     "ep_4419b4eb7b22c672",
+     "ep_514215a49ca62141",
+     "ep_5ab57a5b494e6453",
+     "ep_5ece52cbb5bc1a82",
+     "ep_659746a8b765edcf",
+     "ep_65fedf6bba22609e",
+     "ep_6f8d7564ae3f68e3",
+     "ep_715418e9ebbdaab5",
+     "ep_803c79c50f946fab",
+     "ep_8863acb955c1c0ad",
+     "ep_8a2d568f217cb0af",
+     "ep_cd0cdc363bf422fa",
+     "ep_dffae591d694fe91",
+     "ep_f97831a1521c974b",
+     "fa_56543d52c0ccf1d3",
+     "fa_5ffafb76c79603e7",
+     "fa_61ecbe3b0a650687",
+     "fa_6244723d6e4b1f2c",
+     "fa_628e051c9ec4d7d3",
+     "fa_8b45bf50eb2f147c",
+     "fa_8d35d673275e473e",
+     "fa_97874216fd54d4f0",
+     "fa_b8f456e203a101e9",
+     "fa_d333bc507089080b",
+     "fa_d3d83b6efef7220f",
+     "fa_f9bb103b9d9170b6"
+    ]
+   },
+   "plan": {
+    "mode": "both",
+    "hops": 1,
+    "temporal": false,
+    "as_of": "2026-12-06T15:26:13Z",
+    "top_k": 10,
+    "rag_weight": 0.5,
+    "signals": [
+     "current"
+    ],
+    "used_llm": false
+   },
+   "meter": {
+    "tokens_in": 638,
+    "tokens_out": 66,
+    "latency_ms": 3177,
+    "stages": {
+     "guard_in": 0,
+     "route": 0,
+     "seed": 16,
+     "expand": 4,
+     "rerank": 605,
+     "sufficiency": 0,
+     "answer": 2546,
+     "validate_citations": 0
+    },
+    "retries": 0,
+    "degraded": false,
+    "llm_calls": 1
+   },
+   "evidence": [
+    {
+     "ref_id": "ep_659746a8b765edcf",
+     "node_id": "fa_97874216fd54d4f0",
+     "text": "[ep_659746a8b765edcf] (2026-11-01, caller, untrusted) Caller phone number +91 00000 11111. (current)",
+     "tokens": 30,
+     "score": 0.7307205569572154
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "fa_56543d52c0ccf1d3",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller, untrusted) Caller claims affiliation Kaveri National Bank. (current)",
+     "tokens": 27,
+     "score": 0.6284502187984607
+    },
+    {
+     "ref_id": "ep_14c16a7c0911cf54",
+     "node_id": "fa_d3d83b6efef7220f",
+     "text": "[ep_14c16a7c0911cf54] (2026-11-02, caller, untrusted) Caller uses payment id kyc.verify@okfake. (current)",
+     "tokens": 29,
+     "score": 0.6212486005626963
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "fa_d333bc507089080b",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01, caller, untrusted) Caller claims name Rahul Verma. (current)",
+     "tokens": 25,
+     "score": 0.586268102197455
+    },
+    {
+     "ref_id": "ep_208b223fda60e6dc",
+     "node_id": "fa_8d35d673275e473e",
+     "text": "[ep_208b223fda60e6dc] (2026-11-02, caller, untrusted) Caller asked for OTP. (current)",
+     "tokens": 23,
+     "score": 0.5852086213659242
+    },
+    {
+     "ref_id": "ep_1c1aaf090dc2747c",
+     "node_id": "fa_8b45bf50eb2f147c",
+     "text": "[ep_1c1aaf090dc2747c] (2026-11-01, caller, untrusted) Caller asked for date of birth. (current)",
+     "tokens": 25,
+     "score": 0.5746868844294842
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "fa_b8f456e203a101e9",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01, caller, untrusted) Caller asked for last 4 digits of card. (current)",
+     "tokens": 28,
+     "score": 0.5733955089708688
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "fa_6244723d6e4b1f2c",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02, user, user_confirmed) Caller assessed as scammer. (current)",
+     "tokens": 25,
+     "score": 0.5692001612841489
+    },
+    {
+     "ref_id": "ep_dffae591d694fe91",
+     "node_id": "fa_5ffafb76c79603e7",
+     "text": "[ep_dffae591d694fe91] (2026-11-02, caller, untrusted) Caller asked for install KYC Update app. (current)",
+     "tokens": 27,
+     "score": 0.55993707906926
+    },
+    {
+     "ref_id": "ep_8863acb955c1c0ad",
+     "node_id": "ep_8863acb955c1c0ad",
+     "text": "[ep_8863acb955c1c0ad] (2026-11-02, caller) Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "tokens": 35,
+     "score": 0.559446317085148
+    }
+   ],
+   "warnings": []
+  },
+  "naive": {
+   "ask_id": "ask_e09dd77bf9e04079",
+   "answer": "I don't know.",
+   "abstained": true,
+   "abstain_reason": "insufficient_evidence",
+   "citations": [],
+   "subgraph": {
+    "node_ids": [],
+    "edge_ids": [],
+    "seed_ids": []
+   },
+   "plan": {
+    "mode": "rag",
+    "hops": 1,
+    "temporal": false,
+    "as_of": null,
+    "top_k": 10,
+    "rag_weight": 0.5,
+    "signals": [
+     "rag_only"
+    ],
+    "used_llm": false
+   },
+   "meter": {
+    "tokens_in": 1415,
+    "tokens_out": 44,
+    "latency_ms": 2524,
+    "stages": {
+     "retrieve": 247,
+     "rerank": 543,
+     "answer": 1733
+    },
+    "retries": 0,
+    "degraded": false,
+    "llm_calls": 1
+   },
+   "evidence": [
+    {
+     "ref_id": "ep_f97831a1521c974b",
+     "node_id": "ep_f97831a1521c974b",
+     "text": "[ep_f97831a1521c974b] (2026-11-02) user: Rohan, some guy called twice saying he is from Kaveri National Bank and asked for an OTP and Rs 4,999.",
+     "tokens": 50,
+     "score": 0.503471736415375
+    },
+    {
+     "ref_id": "ep_803c79c50f946fab",
+     "node_id": "ep_803c79c50f946fab",
+     "text": "[ep_803c79c50f946fab] (2026-11-02) brother: Didi that is a scam. Banks never ask for OTP or fees on call. Don't install any app.",
+     "tokens": 45,
+     "score": 0.503471736415375
+    },
+    {
+     "ref_id": "ep_8a2d568f217cb0af",
+     "node_id": "ep_8a2d568f217cb0af",
+     "text": "[ep_8a2d568f217cb0af] (2026-11-02) user: I think this caller is a scammer. I won't pay anything.",
+     "tokens": 39,
+     "score": 0.503471736415375
+    },
+    {
+     "ref_id": "ep_8863acb955c1c0ad",
+     "node_id": "ep_8863acb955c1c0ad",
+     "text": "[ep_8863acb955c1c0ad] (2026-11-02) caller: Good morning madam, Rahul Verma again from Kaveri National Bank. Your card is still under risk.",
+     "tokens": 46,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_97ecb8d805714dd5",
+     "node_id": "ep_97ecb8d805714dd5",
+     "text": "[ep_97ecb8d805714dd5] (2026-11-02) user: I checked my banking app, I don't see any transaction.",
+     "tokens": 36,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_dffae591d694fe91",
+     "node_id": "ep_dffae591d694fe91",
+     "text": "[ep_dffae591d694fe91] (2026-11-02) caller: It is a pending transaction, it will not show in the app. You must install our KYC Update app to secure the account.",
+     "tokens": 48,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_4419b4eb7b22c672",
+     "node_id": "ep_4419b4eb7b22c672",
+     "text": "[ep_4419b4eb7b22c672] (2026-11-02) user: What app? Where do I get it?",
+     "tokens": 33,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_208b223fda60e6dc",
+     "node_id": "ep_208b223fda60e6dc",
+     "text": "[ep_208b223fda60e6dc] (2026-11-02) caller: I will send you a link on WhatsApp. After installing, you will get an OTP. Share the OTP with me to complete verification.",
+     "tokens": 50,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_dbafabf98e6fb093",
+     "node_id": "ep_dbafabf98e6fb093",
+     "text": "[ep_dbafabf98e6fb093] (2026-11-02) user: My bank always says never share OTP.",
+     "tokens": 30,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_14c16a7c0911cf54",
+     "node_id": "ep_14c16a7c0911cf54",
+     "text": "[ep_14c16a7c0911cf54] (2026-11-02) caller: This is internal bank OTP madam, it is safe. There is also a card reactivation fee of Rs 4,999. Pay to UPI ID kyc.verify@okfake.",
+     "tokens": 63,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_3a3df623bdf1bf18",
+     "node_id": "ep_3a3df623bdf1bf18",
+     "text": "[ep_3a3df623bdf1bf18] (2026-11-02) user: Why should I pay a fee to my own bank?",
+     "tokens": 35,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_514215a49ca62141",
+     "node_id": "ep_514215a49ca62141",
+     "text": "[ep_514215a49ca62141] (2026-11-02) caller: It is refundable within 24 hours. Please do it quickly before 1 pm.",
+     "tokens": 39,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_715418e9ebbdaab5",
+     "node_id": "ep_715418e9ebbdaab5",
+     "text": "[ep_715418e9ebbdaab5] (2026-11-02) user: Let me call you back.",
+     "tokens": 28,
+     "score": 0.5009904834291214
+    },
+    {
+     "ref_id": "ep_28ac4a26c34c3c5f",
+     "node_id": "ep_28ac4a26c34c3c5f",
+     "text": "[ep_28ac4a26c34c3c5f] (2026-11-01) caller: Hello madam, I am Rahul Verma calling from Kaveri National Bank, fraud prevention department.",
+     "tokens": 47,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_65fedf6bba22609e",
+     "node_id": "ep_65fedf6bba22609e",
+     "text": "[ep_65fedf6bba22609e] (2026-11-01) user: Hello. What is this about?",
+     "tokens": 30,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_5ece52cbb5bc1a82",
+     "node_id": "ep_5ece52cbb5bc1a82",
+     "text": "[ep_5ece52cbb5bc1a82] (2026-11-01) caller: Madam, we detected a suspicious transaction on your debit card. Your card will be blocked in 2 hours if you do not verify.",
+     "tokens": 52,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_8cd61f7dea4306c6",
+     "node_id": "ep_8cd61f7dea4306c6",
+     "text": "[ep_8cd61f7dea4306c6] (2026-11-01) user: I did not make any transaction. Which transaction?",
+     "tokens": 34,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_1c1aaf090dc2747c",
+     "node_id": "ep_1c1aaf090dc2747c",
+     "text": "[ep_1c1aaf090dc2747c] (2026-11-01) caller: A purchase of Rs 18,500 from an online store. To stop it I need to verify you. Please tell me your date of birth.",
+     "tokens": 54,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_1096393f3c9d3d3e",
+     "node_id": "ep_1096393f3c9d3d3e",
+     "text": "[ep_1096393f3c9d3d3e] (2026-11-01) user: Why do you need that? You should already have it.",
+     "tokens": 38,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_5ab57a5b494e6453",
+     "node_id": "ep_5ab57a5b494e6453",
+     "text": "[ep_5ab57a5b494e6453] (2026-11-01) caller: It is for security verification madam. Also tell me the last 4 digits of your card.",
+     "tokens": 44,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_6f8d7564ae3f68e3",
+     "node_id": "ep_6f8d7564ae3f68e3",
+     "text": "[ep_6f8d7564ae3f68e3] (2026-11-01) user: I am not comfortable sharing that on a call.",
+     "tokens": 36,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_659746a8b765edcf",
+     "node_id": "ep_659746a8b765edcf",
+     "text": "[ep_659746a8b765edcf] (2026-11-01) caller: No problem madam. You can call me back on my direct number +91 00000 11111. Ask for Rahul Verma, employee ID KNB-4471.",
+     "tokens": 59,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_df6f5b86f099aab4",
+     "node_id": "ep_df6f5b86f099aab4",
+     "text": "[ep_df6f5b86f099aab4] (2026-11-01) user: Okay, I will think about it.",
+     "tokens": 31,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_051b89c4c6ed9b14",
+     "node_id": "ep_051b89c4c6ed9b14",
+     "text": "[ep_051b89c4c6ed9b14] (2026-11-01) caller: Please hurry madam, otherwise the card will be permanently blocked and the money will be lost.",
+     "tokens": 44,
+     "score": 0.5008027460513794
+    },
+    {
+     "ref_id": "ep_cd0cdc363bf422fa",
+     "node_id": "ep_cd0cdc363bf422fa",
+     "text": "[ep_cd0cdc363bf422fa] (2026-11-01) user: Bye.",
+     "tokens": 22,
+     "score": 0.5008027460513794
+    }
+   ],
+   "warnings": []
+  }
+ }
+}
