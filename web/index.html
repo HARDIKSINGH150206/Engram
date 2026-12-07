@@ -1,12 +1,29 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Engram: local-first graph memory for AI agents, with citations on every answer and guardrails against memory poisoning." />
-    <meta name="theme-color" content="#161616" />
+    <title>Engram · Local graph memory for AI agents</title>
+    <meta name="description" content="Engram stores what an AI agent learns as a temporal knowledge graph on your machine. Every answer cites the episode it came from; changed facts replace old ones; poisoned input is blocked." />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Engram · Local graph memory for AI agents" />
+    <meta property="og:description" content="Every answer cites the episode it came from. Changed facts replace old ones. Runs on a laptop." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Engram: memory that remembers why</title>
+    <script>
+      // apply the theme before first paint: stored choice, else the system preference
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("engram.theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

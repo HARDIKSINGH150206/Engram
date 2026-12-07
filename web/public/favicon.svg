@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#161616"/><g stroke="url(#g)" stroke-width="2" fill="none"><path d="M10 11 L22 9 L20 22 L9 21 Z"/><path d="M10 11 L20 22"/></g><g fill="url(#g)"><circle cx="10" cy="11" r="3"/><circle cx="22" cy="9" r="2.5"/><circle cx="20" cy="22" r="3"/><circle cx="9" cy="21" r="2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #0a0a0a; } .fg { fill: #fafafa; }
+    @media (prefers-color-scheme: light) { .bg { fill: #fafafa; stroke: #0a0a0a; } .fg { fill: #0a0a0a; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="7" stroke-width="1.5"/>
+  <path class="fg" d="M10 8.5h12v3H13.6v3h7.4v3h-7.4v3H22v3H10z"/>
+</svg>
