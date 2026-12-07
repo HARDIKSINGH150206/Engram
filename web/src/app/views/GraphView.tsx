@@ -65,6 +65,7 @@ export default function GraphView() {
   const fg = useRef<ForceGraphMethods<N, L> | undefined>(undefined);
   const [wrap, size] = useSize<HTMLDivElement>();
   const mounted = size.w > 0;
+  const fitted = useRef<unknown>(null);
 
   const [stress, setStress] = useState(false);
   const [local, setLocal] = useState(false);
@@ -137,6 +138,13 @@ export default function GraphView() {
     [kinds, time, showSuperseded, orphans, adj, entityFrom],
   );
 
+  // fit to linked, visible nodes; orphans stay drawn but don't shrink the view
+  const connected = useCallback((n: N) => visible(n as GraphNode) && (adj.degree.get(n.id as string) ?? 0) > 0, [visible, adj]);
+  const connectedRef = useRef(connected);
+  useEffect(() => {
+    connectedRef.current = connected;
+  }, [connected]);
+
   const matches = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return null;
@@ -162,7 +170,7 @@ export default function GraphView() {
   }, [charge, distance, gravity, data, mounted]);
 
   useEffect(() => {
-    const t = setTimeout(() => fg.current?.zoomToFit(prefersReducedMotion() ? 0 : 400, 48), stress ? 1600 : 700);
+    const t = setTimeout(() => fg.current?.zoomToFit(prefersReducedMotion() ? 0 : 400, 48, connectedRef.current), stress ? 1600 : 700);
     return () => clearTimeout(t);
   }, [data, stress, mounted]);
 
@@ -308,6 +316,11 @@ export default function GraphView() {
             onNodeHover={(n: N | null) => setHover(n ? (n.id as string) : null)}
             onNodeClick={onNodeClick}
             onBackgroundClick={() => dispatch({ type: "select", id: null })}
+            onEngineStop={() => {
+              if (fitted.current === data) return;
+              fitted.current = data;
+              fg.current?.zoomToFit(prefersReducedMotion() ? 0 : 400, 40, connected);
+            }}
             cooldownTicks={stress ? 160 : 220}
             warmupTicks={stress ? 40 : 0}
             d3AlphaDecay={0.03}
@@ -436,7 +449,7 @@ export default function GraphView() {
           ))}
         </ul>
         {range && !stress && (
-          <div className="glass pointer-events-auto flex min-w-0 flex-1 items-center gap-2 rounded-control border border-line px-3 py-2 text-[12px] md:max-w-xl">
+          <div className="glass pointer-events-auto order-first flex w-full min-w-0 items-center gap-2 rounded-control border border-line px-3 py-2 text-[12px] md:order-none md:w-auto md:max-w-xl md:flex-1">
             <IconButton label={playing ? "Pause timeline" : "Play timeline"} className="size-7" onClick={() => { if (!playing && time === null) setTime(range[0]); setPlaying((p) => !p); }}>
               {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
             </IconButton>
@@ -464,7 +477,7 @@ export default function GraphView() {
           <IconButton label="Zoom out" className="size-8" onClick={() => fg.current?.zoom((fg.current?.zoom() ?? 1) / 1.4, 200)}>
             <Minus className="size-4" />
           </IconButton>
-          <IconButton label="Fit to screen" className="size-8" onClick={() => fg.current?.zoomToFit(300, 48)}>
+          <IconButton label="Fit to screen" className="size-8" onClick={() => fg.current?.zoomToFit(300, 48, connected)}>
             <Maximize2 className="size-4" />
           </IconButton>
           {local && (

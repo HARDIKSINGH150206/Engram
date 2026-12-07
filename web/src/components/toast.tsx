@@ -36,7 +36,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed right-4 bottom-12 z-[60] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2">
+      <div aria-live="polite" className="pointer-events-none fixed top-3 right-4 z-[60] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2 sm:top-auto sm:bottom-12">
         <AnimatePresence initial={false}>
           {toasts.map((t) => {
             const Icon = ICON[t.tone];
