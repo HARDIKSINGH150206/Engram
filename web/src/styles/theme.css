@@ -1,0 +1,180 @@
+/*
+ * Engram design tokens: the single source of colour, type, spacing, radius and motion.
+ * Components use the Tailwind utilities these generate (bg-panel, text-muted, rounded-card…);
+ * canvas code reads the same CSS variables through src/lib/tokens.ts. No raw hex elsewhere.
+ */
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* surfaces */
+  --color-base: #1e1e1e;
+  --color-deep: #161616;
+  --color-panel: #202020;
+  --color-raised: #262626;
+  --color-hover: #2a2a2a;
+  --color-line: #2d2d2d;
+  --color-line-strong: #3a3a3a;
+
+  /* text (AA on base/deep/panel: fg 12.6:1, muted 6.0:1, faint 4.6:1) */
+  --color-fg: #dadada;
+  --color-fg-strong: #f4f4f5;
+  --color-muted: #999999;
+  --color-faint: #8a8a8a;
+
+  /* the one accent */
+  --color-accent: #7c3aed;
+  --color-accent-soft: #a78bfa;
+  --color-accent-ink: #ffffff;
+
+  /* status */
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+
+  /* graph node kinds / entity types */
+  --color-node-person: #a78bfa;
+  --color-node-org: #60a5fa;
+  --color-node-identifier: #f472b6;
+  --color-node-place: #34d399;
+  --color-node-other: #c4b5fd;
+  --color-node-fact: #fbbf24;
+  --color-node-episode: #6b7280;
+  --color-node-topic: #2dd4bf;
+  --color-node-superseded: #52525b;
+
+  /* type */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  /* 8px grid: Tailwind's spacing step is 4px, so use even steps (p-2 = 8px, p-4 = 16px…) */
+  --spacing: 4px;
+
+  /* radii */
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  /* shadows / glows */
+  --shadow-glow: 0 0 0 1px rgb(124 58 237 / 0.35), 0 8px 40px -8px rgb(124 58 237 / 0.45);
+  --shadow-panel: 0 16px 48px -16px rgb(0 0 0 / 0.7);
+
+  /* motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+
+  --animate-beam: beam 7s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-caret: caret 1s step-end infinite;
+
+  @keyframes beam {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--color-deep);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(124 58 237 / 0.45);
+    color: var(--color-fg-strong);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@utility transition-soft {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out-soft);
+}
+
+@utility text-gradient {
+  background: linear-gradient(180deg, var(--color-fg-strong) 20%, var(--color-accent-soft) 70%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility glass {
+  background: rgb(22 22 22 / 0.72);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Note preview typography (Obsidian-like reading view), tokens only. */
+@utility prose-engram {
+  color: var(--color-fg);
+  font-size: 15px;
+  line-height: 1.7;
+  & h1 { font-size: 1.6em; font-weight: 600; color: var(--color-fg-strong); margin: 1.6em 0 0.6em; }
+  & h2 { font-size: 1.25em; font-weight: 600; color: var(--color-fg-strong); margin: 1.8em 0 0.6em; padding-bottom: 0.3em; border-bottom: 1px solid var(--color-line); }
+  & h3 { font-size: 1.05em; font-weight: 600; color: var(--color-fg-strong); margin: 1.4em 0 0.4em; }
+  & p { margin: 0.8em 0; }
+  & ul { list-style: disc; padding-left: 1.4em; margin: 0.6em 0; }
+  & ol { list-style: decimal; padding-left: 1.4em; margin: 0.6em 0; }
+  & li { margin: 0.3em 0; }
+  & li::marker { color: var(--color-faint); }
+  & strong { color: var(--color-fg-strong); font-weight: 600; }
+  & del { color: var(--color-faint); }
+  & blockquote { border-left: 2px solid var(--color-accent); padding-left: 1em; color: var(--color-muted); }
+  & hr { border-color: var(--color-line); margin: 2em 0; }
+  & table { width: 100%; font-size: 0.9em; border-collapse: collapse; }
+  & th, & td { border: 1px solid var(--color-line); padding: 0.4em 0.6em; text-align: left; }
+  & pre { background: var(--color-deep); border: 1px solid var(--color-line); border-radius: var(--radius-control); padding: 0.8em 1em; overflow-x: auto; }
+}

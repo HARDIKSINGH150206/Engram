@@ -179,6 +179,18 @@ FastAPI, bound to `127.0.0.1:8000` only (`python -m engram.http` refuses non-loo
 | POST | `/v1/{ns}/conflicts/{id}` | `{decision}` | `ConflictView` |
 | GET | `/v1/{ns}/stats` | — | `StatsView` |
 
+**Web UI read endpoints** (`engram/webapi.py`, ADR-0035). `make api` serves `engram.webapi:app`, which is the app above plus these read-only routes and a CORS rule for the Vite dev/preview servers (`localhost`/`127.0.0.1` on ports 5173 and 4173 only). Everything goes through `engram.api.Engram`.
+
+| Method | Path | Body / query | Returns |
+|---|---|---|---|
+| GET | `/v1/meta` | — | `{mode: "live" \| "offline", answer_model, cached_answers}` (`offline` = `FAKE_LLM=1`) |
+| GET | `/v1/{ns}/graph` | — | `{nodes, links}` from `graph_snapshot` (node attributes as in the NetworkX view; datetimes ISO-8601) |
+| GET | `/v1/{ns}/entities` | — | `list[Entity]` (JSON) |
+| GET | `/v1/{ns}/episodes/{id}` | — | `Episode` (JSON, redacted text only) |
+| GET | `/v1/{ns}/audit` | `limit?` (1–500) | `list[AuditRow]` |
+| GET | `/v1/{ns}/notes` | — | `list[{path, text}]`: the namespace's OKF Markdown files, paths relative to the bundle (404 if not exported) |
+| GET | `/v1/{ns}/cached` | — | cached real-model answers for the namespace from `data/seed/cached_answers.json` |
+
 Error mapping: `ValidationError → 422`, `NotFound → 404`, `ConfirmationRequired → 409`, `LMUnavailable → 503`, `NamespaceError → 400`. Request body size capped at 64 KB (except documents, 2 MB).
 
 ## 3. CLI (`python -m engram …`, implemented with Typer)
