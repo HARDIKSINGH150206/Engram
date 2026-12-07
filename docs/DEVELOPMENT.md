@@ -56,7 +56,12 @@ python3.11 -m venv .venv
 | `make data` | `python -m eval.download && python eval/sample_questions.py` | LongMemEval-S + sample |
 | `make demo-seed` | `python -m engram seed-demo` | load seeded Scam Shield namespace |
 | `make demo` | `streamlit run app/streamlit_app.py` | UI on :8501 |
-| `make api` | `uvicorn engram.http:app --host 127.0.0.1 --port 8000` | HTTP API |
+| `make api` | `uvicorn engram.webapi:app --host 127.0.0.1 --port 8000` | HTTP API + web UI read endpoints |
+| `make api-offline` | same with `FAKE_LLM=1` and the `data/demo/` store | API on the seeded demo store, no models (run `make demo-offline` once first) |
+| `make web` | `cd web && npm ci && npm run dev` | web UI on http://localhost:5173 (falls back to the offline snapshot without the API) |
+| `make web-check` | `cd web && npm run lint && npm run test && npm run build` | frontend lint, typecheck, unit tests, build |
+| `make web-snapshot` | `python scripts/export_web_snapshot.py` | rebuild `web/public/demo/snapshot.json` in a fresh temp store (days 1–3, FakeLLM extractor, real cached answers) |
+| — | `cd web && npm run screenshots` (dev server running) | README screenshots → `docs/screenshots/` |
 | `make mcp` | `python -m engram.mcp_server` | MCP stdio server (normally spawned by Claude Desktop) |
 | `make eval-ingest` | `python eval/run_eval.py ingest` | ingest eval namespaces (cached) |
 | `make eval-answer` | `python eval/run_eval.py answer --systems okf,rag,engram` | |
